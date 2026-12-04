@@ -1346,3 +1346,81 @@ Speer,DeepCurl HP #4493,0.500,300,0.155,Hunting,handgun
 Speer,DeepCurl SP/CANN #4491,0.500,350,0.178,Hunting,handgun
 Speer,JHP #4495,0.500,325,0.169,Hunting,handgun
 Speer,TMJ FN #4490,0.500,300,0.157,Target,handgun
+Berry's,Superior Jacketed FMJ-BT,0.224,55,0.249,Target,rifle
+Berry's,Superior Jacketed FMJ-BT,0.224,62,0.276,Target,rifle
+Berry's,Superior Plated RN,0.308,110,0.151,Target,both
+Berry's,Superior Plated RS,0.308,150,0.205,Target,rifle
+Berry's,Superior Plated Spire Point,0.308,150,0.348,Target,rifle
+Berry's,Superior Plated Spire Point,0.308,180,0.417,Target,rifle
+Berry's,Superior Plated Spire Point,0.308,200,0.463,Target,rifle
+Berry's,Superior Plated Spire Point,0.308,220,0.510,Target,rifle
+Berry's,Superior Plated Spire Point,0.311,123,0.279,Target,rifle
+Berry's,Superior Plated RN,0.312,71,0.110,Target,handgun
+Berry's,Superior Plated RS,0.312,100,0.140,Target,handgun
+Berry's,Plated Hybrid Hollow Point,0.356,100,0.107,Defense,handgun
+Berry's,Superior Plated HBRN,0.356,100,0.119,Target,handgun
+Berry's,Superior Plated RN,0.356,100,0.119,Target,handgun
+Berry's,Superior Plated RS,0.356,100,0.107,Target,handgun
+Berry's,Superior Plated FP,0.356,115,0.123,Target,handgun
+Berry's,Superior Plated HBRN Thick Plate,0.356,115,0.136,Target,handgun
+Berry's,Superior Plated RN,0.356,115,0.136,Target,handgun
+Berry's,Superior Plated HBHP,0.356,121,0.130,Target,handgun
+Berry's,Plated Hybrid Hollow Point,0.356,124,0.133,Defense,handgun
+Berry's,Superior Plated FP,0.356,124,0.133,Target,handgun
+Berry's,Superior Plated HBFP Thick Plate,0.356,124,0.133,Target,handgun
+Berry's,Superior Plated HBRN Thick Plate,0.356,124,0.147,Target,handgun
+Berry's,Superior Plated RN,0.356,124,0.147,Target,handgun
+Berry's,Superior Plated THP,0.356,124,0.133,Target,handgun
+Berry's,Superior Plated RN,0.356,130,0.154,Target,handgun
+Berry's,Superior Plated HBFP,0.356,135,0.145,Target,handgun
+Berry's,Superior Plated RN,0.356,135,0.160,Target,handgun
+Berry's,Plated Hybrid Hollow Point,0.356,147,0.158,Defense,handgun
+Berry's,Superior Plated FP,0.356,147,0.158,Target,handgun
+Berry's,Superior Plated RN,0.356,147,0.174,Target,handgun
+Berry's,Plated Hybrid Hollow Point,0.357,125,0.133,Defense,handgun
+Berry's,Superior Plated FP Thick Plate,0.357,125,0.133,Target,handgun
+Berry's,Superior Plated FP,0.357,125,0.133,Target,handgun
+Berry's,Superior Plated THP,0.357,125,0.133,Target,handgun
+Berry's,Superior Plated DEWC,0.357,148,0.050,Target,handgun
+Berry's,Superior Plated HBWC,0.357,148,0.050,Target,handgun
+Berry's,Superior Plated FP Thick Plate,0.357,158,0.169,Target,handgun
+Berry's,Superior Plated FP,0.357,158,0.169,Target,handgun
+Berry's,Superior Plated RN,0.357,158,0.186,Target,handgun
+Berry's,Superior Plated THP,0.357,158,0.169,Target,handgun
+Berry's,Superior Plated RN,0.364,95,0.108,Target,handgun
+Berry's,Superior Plated FP,0.401,155,0.131,Target,handgun
+Berry's,Superior Plated HBFP,0.401,155,0.131,Target,handgun
+Berry's,Superior Plated HBRN,0.401,155,0.145,Target,handgun
+Berry's,Superior Plated RS,0.401,155,0.131,Target,handgun
+Berry's,Superior Plated FP,0.401,165,0.140,Target,handgun
+Berry's,Superior Plated HBFP Thick Plate,0.401,165,0.140,Target,handgun
+Berry's,Plated Hybrid Hollow Point,0.401,180,0.152,Defense,handgun
+Berry's,Superior Plated FP Thick Plate,0.401,180,0.152,Target,handgun
+Berry's,Superior Plated FP,0.401,180,0.152,Target,handgun
+Berry's,Superior Plated RN,0.401,180,0.168,Target,handgun
+Berry's,Superior Plated RS,0.401,180,0.152,Target,handgun
+Berry's,Superior Plated THP,0.401,180,0.152,Target,handgun
+Berry's,Superior Plated FP Thick Plate,0.401,200,0.169,Target,handgun
+Berry's,Superior Plated FP,0.401,200,0.169,Target,handgun
+Berry's,Superior Plated FP Thick Plate,0.401,220,0.186,Target,handgun
+Berry's,Superior Plated FP,0.410,210,0.170,Target,handgun
+Berry's,Superior Plated FP,0.429,220,0.163,Target,handgun
+Berry's,Superior Plated FP,0.429,240,0.177,Target,handgun
+Berry's,Superior Plated THP,0.429,240,0.177,Target,handgun
+Berry's,Plated Hybrid Hollow Point,0.452,185,0.123,Defense,handgun
+Berry's,Superior Plated FP,0.452,185,0.123,Target,handgun
+Berry's,Superior Plated HBRN,0.452,185,0.136,Target,handgun
+Berry's,Superior Plated SWC,0.452,185,0.100,Target,handgun
+Berry's,Plated Hybrid Hollow Point,0.452,200,0.133,Defense,handgun
+Berry's,Superior Plated FP,0.452,200,0.133,Target,handgun
+Berry's,Superior Plated HBFP,0.452,200,0.133,Target,handgun
+Berry's,Superior Plated RN,0.452,200,0.147,Target,handgun
+Berry's,Superior Plated RS,0.452,200,0.133,Target,handgun
+Berry's,Superior Plated SWC,0.452,200,0.108,Target,handgun
+Berry's,Superior Plated THP,0.452,200,0.133,Target,handgun
+Berry's,Plated Hybrid Hollow Point,0.452,230,0.153,Defense,handgun
+Berry's,Superior Plated RN,0.452,230,0.169,Target,handgun
+Berry's,Superior Plated FP,0.452,250,0.166,Target,handgun
+Berry's,Superior Plated RS,0.458,350,0.217,Target,rifle
+Berry's,Superior Plated RS,0.500,300,0.163,Target,handgun
+Berry's,Superior Plated RS,0.500,350,0.190,Target,handgun

@@ -363,10 +363,13 @@ into web/www.
   weight from the same line), in research/bullet_catalog_sources.tsv. Ten older Hornady rows not in the 2026
   catalog (e.g. .25 ACP / 9x18 XTPs, .348 / .375 FTX) were kept. Diameter match (Nov 7 2026): within 0.0015 in
   (a .311 bullet is not listed for .308, .357 not for 9mm), lead / plated bullets (LEAD_BULLET: "Lead" or
-  "Plated" in the name) up to 0.0035 over (sized .358 for 9mm, Speer's .360 wadcutter for .357), .44-40
+  "Plated" in the name, handgun / both use only: a .311 plated 7.62x39mm bullet is not listed for .308) up to 0.0035 over (sized .358 for 9mm, Speer's .360 wadcutter for .357), .44-40
   (.427) up to .4305 and .350 Legend (.355) up to .3575 (FIT_SPAN, by cartridge: Uberti / Marlin .44-40 barrels
   shoot .429-.430; Hornady sells its .357 Sub-X for .350 Legend). The .30 Carbine bullets (Sierra #2100, Speer
-  #1846) are "both", so 7.62x25mm Tokarev lists them. MAX_BULLET_GR caps a cartridge's bullet weight: 5.7x28mm lists only .224 bullets of
+  #1846) are "both", so 7.62x25mm Tokarev lists them. Berry's (Zeke, Dec 4 2026): every bullet on berrysmfg.com's store (78 rows, "Superior Plated FP" /
+  "Plated Hybrid Hollow Point" / "Superior Jacketed FMJ-BT"; no part numbers; same name + weight + diameter counted once,
+  muzzleloader left out). Berry's prints a BC only for its two .224 FMJ-BTs; the others are estimated from the median
+  form factor of the same nose shape in bullets.csv (research/berrys_bullets_sources.tsv). MAX_BULLET_GR caps a cartridge's bullet weight: 5.7x28mm lists only .224 bullets of
   55 gr or less (Zeke, Nov 7 2026: 5.7 loads are light, nothing over 55 gr).
   bullets.csv "use" column (rifle / handgun / both; Zeke, Nov 7 2026): handgun cartridges (Category.group
   Handgun: Pistol / Revolver and PCC, or a new cartridge of that type) skip rifle bullets unless no handgun
