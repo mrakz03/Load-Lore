@@ -1,0 +1,82 @@
+site_name	bullets_csv_row	bc_method	source
+.223/5.56 Cal.(.224) 62gr FMJ-BT	Berry's,Superior Jacketed FMJ-BT,0.224,62	BC printed on berrysmfg.com	https://www.berrysmfg.com/product/ber-223-5-56-cal-224-62gr/
+.223/5.56mm (.224) 55gr FMJ-BT	Berry's,Superior Jacketed FMJ-BT,0.224,55	BC printed on berrysmfg.com	https://www.berrysmfg.com/product/berrys-223-bullet-865/
+.30 Super Carry (.312) 100gr Round Shoulder	Berry's,Superior Plated RS,0.312,100	BC estimated: form factor 1.05 (FP shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+.300 Blackout 150gr (.308) Spire Point	Berry's,Superior Plated Spire Point,0.308,150	BC estimated: form factor 0.65 (SP shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+.300 Blackout 180gr (.308) Spire Point	Berry's,Superior Plated Spire Point,0.308,180	BC estimated: form factor 0.65 (SP shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+.300 Blackout 200gr (.308) Spire Point	Berry's,Superior Plated Spire Point,0.308,200	BC estimated: form factor 0.65 (SP shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+.300 Blackout 220gr (.308) Spire Point	Berry's,Superior Plated Spire Point,0.308,220	BC estimated: form factor 0.65 (SP shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+.32 (.312) 71 gr Round Nose	Berry's,Superior Plated RN,0.312,71	BC estimated: form factor 0.95 (RN shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+.357 SIG (.356) 124gr HBFP-TP	Berry's,Superior Plated HBFP Thick Plate,0.356,124	BC estimated: form factor 1.05 (FP shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+.38 SPL (.357) 125gr Hybrid Hollow Point	Berry's,Plated Hybrid Hollow Point,0.357,125	BC estimated: form factor 1.05 (HP shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+.38 SPL (.357) 158gr Round Nose	Berry's,Superior Plated RN,0.357,158	BC estimated: form factor 0.95 (RN shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+.38/.357 (.357) 125gr Flat Point	Berry's,Superior Plated FP,0.357,125	BC estimated: form factor 1.05 (FP shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+.38/.357 (.357) 125gr Flat Point-Thick Plate	Berry's,Superior Plated FP Thick Plate,0.357,125	BC estimated: form factor 1.05 (FP shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+.38/.357 (.357) 125gr Target Hollow Point	Berry's,Superior Plated THP,0.357,125	BC estimated: form factor 1.05 (HP shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+.38/.357 (.357) 148gr Double-Ended Wad-Cutter	Berry's,Superior Plated DEWC,0.357,148	BC estimated: form factor 3.3 (WC shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+.38/.357 (.357) 158gr Flat Point	Berry's,Superior Plated FP,0.357,158	BC estimated: form factor 1.05 (FP shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+.38/.357 (.357) 158gr Flat Point-Thick Plate	Berry's,Superior Plated FP Thick Plate,0.357,158	BC estimated: form factor 1.05 (FP shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+.38/.357 (.357) 158gr Target Hollow Point	Berry's,Superior Plated THP,0.357,158	BC estimated: form factor 1.05 (HP shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+.380 (.356) 100 gr Flat Base Round Nose	Berry's,Superior Plated RN,0.356,100	BC estimated: form factor 0.95 (RN shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+.380 (.356) 100gr Round Shoulder	Berry's,Superior Plated RS,0.356,100	BC estimated: form factor 1.05 (FP shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+.380 Cal. (.356) 100 gr Hollow Base Round Nose	Berry's,Superior Plated HBRN,0.356,100	BC estimated: form factor 0.95 (RN shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+.380 Cal. 100gr HHP	Berry's,Plated Hybrid Hollow Point,0.356,100	BC estimated: form factor 1.05 (HP shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+.40 (.401) 155 gr Flat Point	Berry's,Superior Plated FP,0.401,155	BC estimated: form factor 1.05 (FP shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+.40 (.401) 155 gr Hollow Base Flat Point	Berry's,Superior Plated HBFP,0.401,155	BC estimated: form factor 1.05 (FP shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+.40 (.401) 155 gr Hollow Base Round Nose	Berry's,Superior Plated HBRN,0.401,155	BC estimated: form factor 0.95 (RN shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+.40 (.401) 155 gr Round Shoulder	Berry's,Superior Plated RS,0.401,155	BC estimated: form factor 1.05 (FP shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+.40 (.401) 165 gr Flat Point	Berry's,Superior Plated FP,0.401,165	BC estimated: form factor 1.05 (FP shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+.40 (.401) 165 gr Hollow Base Flat Point-Thick Plate	Berry's,Superior Plated HBFP Thick Plate,0.401,165	BC estimated: form factor 1.05 (FP shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+.40 (.401) 180 gr Flat Point	Berry's,Superior Plated FP,0.401,180	BC estimated: form factor 1.05 (FP shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+.40 (.401) 180 gr Hybrid Hollow Point	Berry's,Plated Hybrid Hollow Point,0.401,180	BC estimated: form factor 1.05 (HP shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+.40 (.401) 180 gr Round Nose	Berry's,Superior Plated RN,0.401,180	BC estimated: form factor 0.95 (RN shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+.40 (.401) 180 gr Target Hollow Point	Berry's,Superior Plated THP,0.401,180	BC estimated: form factor 1.05 (HP shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+.40 (.401) 200 gr Flat Point	Berry's,Superior Plated FP,0.401,200	BC estimated: form factor 1.05 (FP shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+.40 S&W/ 10mm (.401) 180 gr Round Shoulder	Berry's,Superior Plated RS,0.401,180	BC estimated: form factor 1.05 (FP shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+.40/10mm (.401) 180gr Flat Point Thick Plate	Berry's,Superior Plated FP Thick Plate,0.401,180	BC estimated: form factor 1.05 (FP shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+.40/10mm (.401) 200gr Flat Point Thick Plate	Berry's,Superior Plated FP Thick Plate,0.401,200	BC estimated: form factor 1.05 (FP shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+.41 (.410) 210 gr FP	Berry's,Superior Plated FP,0.410,210	BC estimated: form factor 1.05 (FP shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+.44 (.429) 220gr Flat Point	Berry's,Superior Plated FP,0.429,220	BC estimated: form factor 1.05 (FP shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+.44 (.429) 240gr Flat Point	Berry's,Superior Plated FP,0.429,240	BC estimated: form factor 1.05 (FP shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+.44 (.429) 240gr Target Hollow Point	Berry's,Superior Plated THP,0.429,240	BC estimated: form factor 1.05 (HP shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+.45 (.452) 185 gr Hybrid Hollow Point	Berry's,Plated Hybrid Hollow Point,0.452,185	BC estimated: form factor 1.05 (HP shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+.45 (.452) 185gr Flat Point	Berry's,Superior Plated FP,0.452,185	BC estimated: form factor 1.05 (FP shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+.45 (.452) 185gr Hollow Base Round Nose	Berry's,Superior Plated HBRN,0.452,185	BC estimated: form factor 0.95 (RN shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+.45 (.452) 185gr Semi Wad Cutter	Berry's,Superior Plated SWC,0.452,185	BC estimated: form factor 1.3 (SWC shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+.45 (.452) 200 gr Hybrid Hollow Point	Berry's,Plated Hybrid Hollow Point,0.452,200	BC estimated: form factor 1.05 (HP shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+.45 (.452) 200gr Flat Point	Berry's,Superior Plated FP,0.452,200	BC estimated: form factor 1.05 (FP shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+.45 (.452) 200gr Hollow Base Flat Point	Berry's,Superior Plated HBFP,0.452,200	BC estimated: form factor 1.05 (FP shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+.45 (.452) 200gr Round Nose	Berry's,Superior Plated RN,0.452,200	BC estimated: form factor 0.95 (RN shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+.45 (.452) 200gr Round Shoulder	Berry's,Superior Plated RS,0.452,200	BC estimated: form factor 1.05 (FP shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+.45 (.452) 200gr Semi Wad Cutter	Berry's,Superior Plated SWC,0.452,200	BC estimated: form factor 1.3 (SWC shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+.45 (.452) 200gr Target Hollow Point	Berry's,Superior Plated THP,0.452,200	BC estimated: form factor 1.05 (HP shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+.45 (.452) 230 gr Hybrid Hollow Point	Berry's,Plated Hybrid Hollow Point,0.452,230	BC estimated: form factor 1.05 (HP shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+.45 (.452) 230gr Round Nose	Berry's,Superior Plated RN,0.452,230	BC estimated: form factor 0.95 (RN shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+.45 Long Colt (.452) 250gr FP	Berry's,Superior Plated FP,0.452,250	BC estimated: form factor 1.05 (FP shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+.458 SOCOM (.458) 350gr RS	Berry's,Superior Plated RS,0.458,350	BC estimated: form factor 1.1 (rRN shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+.500 (.500) 300gr Round Shoulder	Berry's,Superior Plated RS,0.500,300	BC estimated: form factor 1.05 (FP shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+.500 (.500) 350gr Round Shoulder	Berry's,Superior Plated RS,0.500,350	BC estimated: form factor 1.05 (FP shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+10mm (.401) 220gr Flat Point Thick Plate	Berry's,Superior Plated FP Thick Plate,0.401,220	BC estimated: form factor 1.05 (FP shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+30 Carbine (.308) 110gr Round Nose	Berry's,Superior Plated RN,0.308,110	BC estimated: form factor 1.1 (rRN shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+30-30 (.308) 150gr Round Shoulder	Berry's,Superior Plated RS,0.308,150	BC estimated: form factor 1.1 (rRN shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+38 Super (.356) 130 gr Round Nose	Berry's,Superior Plated RN,0.356,130	BC estimated: form factor 0.95 (RN shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+45-70 (.458) 350gr Round Shoulder	same bullet as: .458 SOCOM (.458) 350gr RS		
+7.62 x 39mm (.311) 123gr Spire Point	Berry's,Superior Plated Spire Point,0.311,123	BC estimated: form factor 0.65 (SP shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+9 x 18 (.364) Makarov 95gr Round Nose	Berry's,Superior Plated RN,0.364,95	BC estimated: form factor 0.95 (RN shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+9mm (.356) 100gr Hollow Base Round Nose	same bullet as: .380 Cal. (.356) 100 gr Hollow Base Round Nose		
+9mm (.356) 115 gr Hollow Base Round Nose Thick Plate	Berry's,Superior Plated HBRN Thick Plate,0.356,115	BC estimated: form factor 0.95 (RN shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+9mm (.356) 115gr Flat Point	Berry's,Superior Plated FP,0.356,115	BC estimated: form factor 1.05 (FP shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+9mm (.356) 115gr Round Nose	Berry's,Superior Plated RN,0.356,115	BC estimated: form factor 0.95 (RN shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+9mm (.356) 121gr Hollow Base Hollow Point	Berry's,Superior Plated HBHP,0.356,121	BC estimated: form factor 1.05 (HP shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+9mm (.356) 124gr Flat Point	Berry's,Superior Plated FP,0.356,124	BC estimated: form factor 1.05 (FP shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+9mm (.356) 124gr Hollow Base Round Nose Thick Plate	Berry's,Superior Plated HBRN Thick Plate,0.356,124	BC estimated: form factor 0.95 (RN shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+9mm (.356) 124gr Hybrid Hollow Point	Berry's,Plated Hybrid Hollow Point,0.356,124	BC estimated: form factor 1.05 (HP shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+9mm (.356) 124gr Round Nose	Berry's,Superior Plated RN,0.356,124	BC estimated: form factor 0.95 (RN shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+9mm (.356) 124gr Target Hollow Point	Berry's,Superior Plated THP,0.356,124	BC estimated: form factor 1.05 (HP shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+9mm (.356) 135gr Hollow Base Flat Point	Berry's,Superior Plated HBFP,0.356,135	BC estimated: form factor 1.05 (FP shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+9mm (.356) 135gr Round Nose	Berry's,Superior Plated RN,0.356,135	BC estimated: form factor 0.95 (RN shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+9mm (.356) 147 gr Hybrid Hollow Point	Berry's,Plated Hybrid Hollow Point,0.356,147	BC estimated: form factor 1.05 (HP shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+9mm (.356) 147gr Flat Point	Berry's,Superior Plated FP,0.356,147	BC estimated: form factor 1.05 (FP shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+9mm (.356) 147gr Round Nose	Berry's,Superior Plated RN,0.356,147	BC estimated: form factor 0.95 (RN shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
+9mm 124gr Hollow Base Flat Point Thick Plate	same bullet as: .357 SIG (.356) 124gr HBFP-TP		
+BFB .38/.357 (.357) 148gr Hollow-Base Wad-Cutter	Berry's,Superior Plated HBWC,0.357,148	BC estimated: form factor 3.3 (WC shape median in bullets.csv)	https://www.berrysmfg.com/category/bullets/
