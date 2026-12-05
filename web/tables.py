@@ -3,8 +3,7 @@
 The app itself (scoring, ballistics, every page) is web/template.html; this file holds what
 build_web.py hands it as DATA: the categories, themes, gun weights, barrel and twist limits,
 product lines, powders, primers, cartridge renames and the handload fields. Python standard
-library only. (Until v1.15 these lived in src/load_lore.py, the Windows / Linux desktop app, which is
-kept on the desktop branch.)
+library only.
 """
 
 import csv
@@ -18,7 +17,7 @@ APP_TITLE = "In Like Flint - Load Lore"
 
 APP_VERSION = "dev"             # the release build sets this from the git tag (v1.5 -> "1.5")
 
-# Shown on the Settings page (web too, via build_web.py); the full text is LEGAL.md
+# Shown on the Settings page (via build_web.py); the full text is LEGAL.md
 ABOUT_TEXT = ("Calculated figures are estimates from makers' published velocities, approximate BCs "
               "and prices, and a simple ballistic model. Powder charges are NOT reloading data. Always "
               "confirm with the manufacturer's data and a current load manual before shooting or "
@@ -621,7 +620,5 @@ MOVED_LOADS = {
            ('3" 4 Buck · 9 pellets', 'Federal Personal Defense .410 Handgun 3" 4 Buck (9 pellets)', 181))},
 }
 
-# ---- the GitHub repo (Settings > Source code) ---- #
-UPDATE_REPO = "mrakz03/Load-Lore"
-
-REPO_PAGE = f"https://github.com/{UPDATE_REPO}"      # Settings > Source code (web too)
+# the GitHub repo (Settings > About)
+REPO_PAGE = "https://github.com/mrakz03/Load-Lore"

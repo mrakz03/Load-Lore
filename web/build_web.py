@@ -1,4 +1,4 @@
-"""Regenerates www/index.html (the phone/web version) from the CSV files.
+"""Builds web/www/index.html (the app) from web/template.html, web/tables.py and the CSV files.
 Run after editing any data/*.csv or web/template.html:   python3 web/build_web.py
 """
 import json, os, shutil

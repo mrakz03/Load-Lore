@@ -112,7 +112,7 @@ button.hgh{cursor:pointer}.hgh .chev{color:var(--muted);font-weight:400}
   .wrap.wide{max-width:1040px}.wrap{margin:0}
   .wrap.home,.wrap.picker{max-width:560px}
   /* PC (Zeke, Oct 25 2026): Load Dictionary above Head to Head in the sidebar (phones keep NAVS),
-     Home and category cards in one column at the desktop app's sizes; fitMenu zooms the page */
+     Home and category cards in one column; fitMenu zooms the page */
   .nav>*,.nav>[data-nav]{order:0}   /* the sidebar keeps the page order: Loads, then My Bench */
   .nav .pc{display:flex}.nav .ph{display:none}
   .nav .nh{display:block;background:none;border:0;font:inherit;font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;padding:14px 12px 4px;cursor:default}
@@ -142,9 +142,9 @@ button.hgh{cursor:pointer}.hgh .chev{color:var(--muted);font-weight:400}
 .chip{display:inline-block;font-size:.68rem;font-weight:700;color:var(--accent);border:1px solid var(--border);border-radius:99px;padding:1px 8px;margin-left:6px;vertical-align:middle}
 @media(max-width:899px){.lc .nm .chip{display:table;margin:4px 0 0}}   /* phones: purpose / Handload tag on its own line, flush with the name */
 .lhead,.lc .trow,.lc .pdet{display:none}
-@media(min-width:900px){   /* PC: the load list is one table like the desktop app's (phones keep the cards);
+@media(min-width:900px){   /* PC: the load list is one table (phones keep the cards);
                               the rows share the list's columns (subgrid), so each column fits its widest figure */
-  :is(#lres,#hlist .lgrid,#flist .lgrid){display:grid;grid-template-columns:var(--lcols);gap:0 16px;padding:0 14px;background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow-x:auto;font-size:.9rem}   /* a narrow window scrolls the table sideways, like the desktop app */
+  :is(#lres,#hlist .lgrid,#flist .lgrid){display:grid;grid-template-columns:var(--lcols);gap:0 16px;padding:0 14px;background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow-x:auto;font-size:.9rem}   /* a narrow window scrolls the table sideways */
   #lres>.muted{grid-column:1/-1;padding:12px 0}
   :is(#lres,#hlist .lgrid,#flist .lgrid) .lhead,:is(#lres,#hlist .lgrid,#flist .lgrid) .lc,:is(#lres,#hlist .lgrid,#flist .lgrid) .lc .trow{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:center}
   :is(#lres,#hlist .lgrid,#flist .lgrid) .lhead{margin:0 -14px;padding:8px 14px;background:var(--surface2);font-size:.78rem;font-weight:700;color:var(--muted)}
@@ -254,7 +254,7 @@ h2{font-size:1.45rem;margin:6px 0 0}
 @media(hover:hover){.cat:hover{background:var(--surface2);border-color:var(--accent)}}   /* phones: no hover left stuck on a tapped card */
 .cat.child{margin-left:28px}   /* Pistol / Revolver and Pistol Caliber Carbine, under Handgun */
 .cat b{font-size:1.05rem}.cat span.b{color:var(--muted);font-size:.85rem}.cat span.c{color:var(--accent);font-size:.78rem;font-weight:700;margin-top:6px}
-@media(min-width:900px){   /* PC: compact category cards like the desktop app's */
+@media(min-width:900px){   /* PC: compact category cards */
   .cat{padding:14px 18px}
   .cat b{font-size:1rem}.cat span.c{font-size:.76rem;margin-top:8px}
 }
@@ -613,7 +613,7 @@ details.btab table td:first-child,details.btab table th:first-child{text-align:l
 "use strict";
 const DATA = __DATA__;
 const APP_TITLE = "In Like Flint - Load Lore" + (DATA.beta ? " (beta)" : "");  // DATA.beta: the beta site (build_web.py LOADLORE_BETA)
-// ---------- color themes (same table as the desktop app) ----------
+// ---------- color themes (THEMES in web/tables.py) ----------
 const THEMES = DATA.themes || {}, THEME_KEY = "cartridge_calc_theme";
 const THEME_VARS = {bg:"--bg",surface:"--surface",surface_2:"--surface2",border:"--border",text:"--text",muted:"--muted",
   accent:"--accent",accent_hover:"--accent-h",on_accent:"--on-accent",side:"--side",danger:"--danger",hand:"--hand"};
@@ -718,14 +718,14 @@ function fly(fps,bc,y0,ang,marks){
   }
   return out;
 }
-// [time s, path in] at each distance (trajectory in the desktop app), null past the stop point
+// [time s, path in] at each distance, null past the stop point
 function trajectory(fps,bc,sightIn,zeroYd,dists){
   const marks=dists.map(d=>d/YD_PER_M),zm=zeroYd/YD_PER_M,y0=-sightIn/IN_PER_M;let ang=0;
   for(let n=0;n<4;n++){const hit=fly(fps,bc,y0,ang,[zm]).get(zm);if(!hit)break;ang-=hit[1]/zm;}
   const f=fly(fps,bc,y0,ang,marks);
   return marks.map(m=>f.has(m)?[f.get(m)[0],f.get(m)[1]*IN_PER_M]:null);
 }
-// [yards, velocity, energy, path in, 10 mph drift in] out to 5 x step (ballistic_table in the desktop app)
+// [yards, velocity, energy, path in, 10 mph drift in] out to 5 x step
 function ballisticTable(it,cat){
   const yards=[];for(let n=0;n<6;n++){const yd=Math.min(n*cat.step_yd,cat.max_distance);if(yards.length&&yd===yards[yards.length-1])break;yards.push(yd);}
   const tr=trajectory(it.muzzle_fps,it.bc_g1,cat.sight_in,cat.zero_yd,yards),v0=it.muzzle_fps/FT_PER_M,rows=[];
@@ -741,10 +741,10 @@ function ballisticHTML(it,cat,open){
     ballisticTable(it,cat).map(([yd,v,e,p,w])=>`<tr><td>${g(yd)}</td><td>${Math.round(v).toLocaleString("en-US")}</td><td>${Math.round(e).toLocaleString("en-US")}</td><td>${Math.abs(p)<0.05?"0.0":(p>0?"+":"−")+Math.abs(p).toFixed(1)}</td><td>${w.toFixed(1)}</td></tr>`).join("")
   }</tbody></table></div><div class="note">Zeroed at ${g(cat.zero_yd)} yd with the sight ${g(cat.sight_in)} in above the bore; wind is a ${WIND_MPH} mph crosswind. Drop and drift are estimates from the G1 BC in sea-level air.</div></details>`;
 }
-// typical gun weight for cartridges far from their category's default (GUN_LB in the desktop app)
+// typical gun weight for cartridges far from their category's default (GUN_LB in web/tables.py)
 const GUN_LB=DATA.gun_lb||{},GUN_MAX=DATA.gun_max||60;
 const typicalGun=(cat,cart)=>{const t=GUN_LB[cat.title]||{};return t[cart]!=null?t[cart]:cat.default_gun_lb;};
-// barrel length switch (at_barrel in the desktop app): v x (length / test barrel)^n, the test
+// barrel length switch: v x (length / test barrel)^n, the test
 // barrel being the category's usual one when none is listed; the copy keeps .base, the listed load
 const BARREL=DATA.barrel;
 function barrelExp(cat,it){
@@ -766,7 +766,7 @@ function atBarrel(it,cat,len){
   if(!cat.barrel_in||!len||Math.abs(len-test)<1e-9)return it;
   return Object.assign({},it,{muzzle_fps:it.muzzle_fps*Math.pow(len/test,barrelExp(cat,it)),base:it,at_in:len});
 }
-// twist rate (stability / at_firearm in the desktop app): Miller's stability factor from an
+// twist rate: Miller's stability factor from an
 // estimated bullet length; below 1.5 the BC drops 3% per 0.1 (Litz), below 1.0 it won't stabilise
 const TWIST=DATA.twist,FIRE_NOTES=DATA.fire_notes,TW_RE={copper:new RegExp(TWIST.copper,"i"),long:new RegExp(TWIST.long,"i"),blunt:new RegExp(TWIST.blunt,"i")};
 const parseTwist=t=>{const m=String(t==null?"":t).match(/\d+(?:\.\d+)?/g);return m?parseFloat(m[m.length-1]):null;};
@@ -802,7 +802,7 @@ function firearmText(cat,gun,barrel,twist){
   return own.length?["Estimate"].concat(own,[w]).join("  ·  "):`Manufacturer data  ·  ${w}\u00a0gun`;
 }
 // the line over the dictionary's load list: where its figures come from, and that a barrel or
-// twist of your own makes them estimates (Zeke, Oct 30 2026; source_line in the desktop app)
+// twist of your own makes them estimates (Zeke, Oct 30 2026)
 function sourceLine(cat,barrel,twist,hand){
   const pcc=cat.title==="Pistol Caliber Carbine";
   const own=(barrel&&cat.barrel_in?[g(barrel)+" in barrel"]:[]).concat(twist&&cat.barrel_in?[`1:${g(twist)} twist`]:[]);
@@ -919,14 +919,13 @@ const BUCK_IN={"000":.36,"00":.33,"0":.32,"1":.30,"2":.27,"3":.25,"4":.24},SHOT_
 // [size in inches, pellet count or 0, short text] of a shotshell's largest shot (shot_size); slugs come out biggest
 // Sort: brand (Zeke, Oct 31 2026): the name's first word (every factory load name starts with its
 // brand; no two brands share one), then bullet weight / payload lightest first, then the name.
-// brand_of / brand_sort_key on desktop. With grades off it is the dictionary's default order.
+// With grades off it is the dictionary's default order.
 const brandOf=it=>((it.load||it.label||"").split(/\s+/)[0]||"").toLowerCase();
 const brandCmp=(a,b)=>{const x=brandOf(a.it),y=brandOf(b.it);return (x<y?-1:x>y?1:0)||a.it.bullet_gr-b.it.bullet_gr||cmpStr((a.it.load||a.it.label).toLowerCase(),(b.it.load||b.it.label).toLowerCase());};
 const cmpStr=(x,y)=>x<y?-1:x>y?1:0;
 const DEFAULT_SORT=()=>GRADES?"score":"brandl";   // grades off: brand (product line) (Zeke, Oct 31 2026)
 // Sort: brand (product line) (Zeke, Oct 31 2026): DATA.lines = PRODUCT_LINES as [lowercase prefix,
 // line], longest first; unlined loads after the lines, then bullet weight / payload lightest first.
-// product_line / line_sort_key on desktop.
 const productLine=it=>{const n=(it.load||it.label||"").toLowerCase();for(const [p,l] of DATA.lines)if(n.startsWith(p)&&(n.length===p.length||n[p.length]===" "))return l;return "";};
 const lineCmp=(a,b)=>{const x=brandOf(a.it),y=brandOf(b.it);if(x!==y)return x<y?-1:1;const p=productLine(a.it),q=productLine(b.it);
   return (p==="")-(q==="")||cmpStr(p,q)||a.it.bullet_gr-b.it.bullet_gr||cmpStr((a.it.load||a.it.label).toLowerCase(),(b.it.load||b.it.label).toLowerCase());};
@@ -1022,7 +1021,7 @@ const ICON={
   range:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>',
   favs:'<svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/></svg>'};
 // Settings (theme, text size, S-F grades): a tab on phones, the bottom of the sidebar on wide screens
-// the tools: key, title, Home-screen blurb (same as TOOLS in the desktop app)
+// the tools: key, title, Home-screen blurb
 const TOOLS=[["loads","Load Dictionary","Every load of a cartridge, factory or your own handload, in one sortable list."],
   ["h2h","Head to Head","Put 2 to 5 loads side by side, even from different cartridges or categories."],
   ["favs","Favorite loads","Loads you starred in the Load Dictionary."],
@@ -1143,8 +1142,8 @@ function navigate(mode,cat,hid,how){   // hid: the handload the Handloads tab op
   window.scrollTo(0,0);
   fitMenu();
 }
-// PC: Home, the category list and Settings zoom with the window (up to 1.15x, steps of 5%),
-// like the desktop app's App._menu_layout; the rest of the app keeps its size
+// PC: Home, the category list and Settings zoom with the window (up to 1.15x, steps of 5%);
+// the rest of the app keeps its size
 const MENU_W={home:560,picker:560,settings:680,bench:560};
 function fitMenu(){
   const page=NAV.mode==="home"||NAV.mode==="settings"||NAV.mode==="bench"?NAV.mode:NAV.mode==="loads"&&!NAV.cat?"picker":null;
@@ -1341,8 +1340,8 @@ function listBox(sel,touch,list,brand,noun){
 const PURPOSES=["Hunting","Varmint","Target","Match","Defense","Subsonic"];
 function readHand(){try{return canonRows(JSON.parse(localStorage.getItem(HAND_KEY)||"[]"));}catch(e){return [];}}
 function writeHand(a){try{localStorage.setItem(HAND_KEY,JSON.stringify(a));syncSoon();return true;}catch(e){return false;}}
-// a handload's name: its own, else maker + bullet + weight (+ powder), like handload_label in the
-// desktop app (a backup from there can have no name)
+// a handload's name: its own, else maker + bullet + weight (+ powder), (an old
+// backup can have no name)
 const handName=r=>r.name||([r.bullet_maker,r.bullet].filter(Boolean).join(" ")||"Handload")+` ${g(+r.bullet_gr)} gr`+(r.powder?` + ${r.powder} ${g(+r.powder_gr)} gr`:"");
 function handItem(r,cat){
   const it={cartridge:r.cartridge,load:handName(r),bullet_gr:+r.bullet_gr,muzzle_fps:+r.muzzle_fps,bc_g1:+r.bc_g1,powder_gr:+r.powder_gr,
@@ -1462,7 +1461,7 @@ function showHand(openId){
   $("#hgob").onclick=()=>navigate("bench");
   draw();
 }
-// Restore still reads a handloads CSV (my_handloads.csv from older backups and the old desktop app)
+// Restore still reads a handloads CSV (my_handloads.csv from older backups)
 function parseCSV(text){
   const out=[];let row=[],cell="",q=false;
   text=text.replace(/^\ufeff/,"");
@@ -1505,7 +1504,7 @@ function mergeHandRows(list){
   return [add,rep,skip];
 }
 // Back up (Settings > Data, Zeke Nov 19 2026): handloads, ladder tests and the range log in one
-// Load Lore backup file (JSON); Restore takes it, or a handloads CSV (older backups, the old desktop app)
+// Load Lore backup file (JSON); Restore takes it, or a handloads CSV (older backups)
 const backupData=()=>({app:"Load Lore",v:1,saved:new Date().toISOString().slice(0,10),hand:readHand(),ladders:readLadders(),range:readRange()});
 const backupCounts=d=>{const n=(x,w,ws)=>`${x} ${x===1?w:ws}`;return [n(d.hand.length,"handload","handloads"),n(d.ladders.length,"ladder test","ladder tests"),n(d.range.length,"range log entry","range log entries")];};
 const andList=a=>a.length>1?a.slice(0,-1).join(", ")+" and "+a[a.length-1]:a.join("");
@@ -1740,7 +1739,7 @@ function handCarts(){
 }
 // a cartridge that isn't in the list (older / obsolete ones, Zeke Nov 2026): the handload form
 // asks its name, type (category) and bullet diameter, and it is saved with its handloads
-// (category, cartridge, diameter_in), so nothing else stores it. Same as the desktop app.
+// (category, cartridge, diameter_in), so nothing else stores it.
 const NEWC="__newcart__";
 const HAND_KINDS=CATEGORIES.filter(c=>c.grain_style);
 // a cartridge's bullet diameter: DIAMETERS, else (one the user added) its handloads'
@@ -1761,7 +1760,7 @@ function newCartridge(opts,name,cat){
   if(same.length)throw new Error(`${same[0].cart} is already in the list (${catName(same[0].cat)}). Pick it there, or choose that type.`);
   return {cat,cart:name};
 }
-// a library bullet for a cartridge of diameter d (desktop bullet_fits): same diameter within 0.0015 in,
+// a library bullet for a cartridge of diameter d: same diameter within 0.0015 in,
 // lead / plated handgun bullets up to .0035 over (not rifle ones: a .311 plated 7.62x39mm bullet is not for .308), FIT_SPAN widens it per cartridge (.44-40, .350 Legend); handgun cartridges
 // skip rifle bullets unless no handgun bullet of that size exists
 const LEAD_BULLET=/\bLead\b(?!-)|Plated/,FIT_SPAN={".44-40 Winchester":0.0035,".350 Legend":0.0025},MAX_BULLET_GR={"5.7x28mm":55};
@@ -2582,7 +2581,7 @@ function openLoads(cat,pane){
       cost:(a,b)=>(a.st.cost==null)-(b.st.cost==null)||a.st.cost-b.st.cost,velocity:(a,b)=>b.st.velocity-a.st.velocity,energy:(a,b)=>b.st.energy-a.st.energy,taylor:(a,b)=>(a.st.taylor==null)-(b.st.taylor==null)||b.st.taylor-a.st.taylor,hits:(a,b)=>(a.st.hits==null)-(b.st.hits==null)||b.st.hits-a.st.hits,recoil:(a,b)=>a.st.recoil-b.st.recoil}[key];
     rows.sort(cmp);
     $$("#lcnt").textContent=`${rows.length} of ${out.rows.length} loads at ${g(out.dist)} yards`+(L.purpose!=="All"?` · ${L.purpose} only`:"")+(out.multi&&GRADES?" · ranked within each load type":"");
-    // PC (>=900 px): the list reads as a table like the desktop app's, one row per load with its
+    // PC (>=900 px): the list reads as a table, one row per load with its
     // figures in columns; phones keep the cards (.top) and never show .lhead / .trow
     const tcols=[GRADES&&["#","score",r=>r.rank,"auto"],["Load","brand",r=>`${r.it.peek?esc(r.it.load):starName(cat.grain_style?r.it.load:makeLabel(r.it,cat),pickKey(cat,r.it))}${r.it.handload?`<span class="chip">${r.it.peek?"Shared handload":"Handload"}</span>`:""}${warn(r.it)}`,"minmax(9em,1fr)"]]
       .concat(cat.grain_style?[["Grains","grain",r=>g(r.it.bullet_gr),"auto"],["Barrel",null,r=>out.barrel||r.it.barrel_in?g(out.barrel||r.it.barrel_in)+'"':"—","auto"],["Use",null,r=>esc(purposeOf(r.it)||"—"),"auto"]]

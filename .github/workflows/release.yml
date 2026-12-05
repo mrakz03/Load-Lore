@@ -1,8 +1,7 @@
 name: Build and release
 # Push a tag like v1.0 to publish a GitHub Release; the website deploys after it (pages.yml).
-# The web check (check.yml) runs first, so a broken build is never released. Windows / Linux builds
-# ended with v1.14.x (Nov 2026; the desktop branch keeps them), the Android app in Nov 2026 (
-# the android branch keeps it). Run manually (Actions tab > Run workflow) to just run the check.
+# The web check (check.yml) runs first, so a broken build is never released.
+# Run manually (Actions tab > Run workflow) to just run the check.
 on:
   push:
     tags: ["v*"]
