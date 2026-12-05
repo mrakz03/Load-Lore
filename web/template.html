@@ -445,6 +445,7 @@ button.lcart.ph{color:var(--muted)}.gpr{margin-top:14px}button.lcart:focus-visib
 .hdet{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:7px 16px;margin-top:10px;border-top:1px solid var(--border);padding-top:10px;font-size:.92rem}
 .hdet>span:nth-child(odd){color:var(--muted)}
 .hdet>span:nth-child(even){font-weight:600;min-width:0;overflow-wrap:anywhere}
+.hdet.hinfo{margin-top:0;border-top:0;padding-top:0;grid-template-columns:7.5em minmax(0,1fr)}.hdet.hinfo .hcost{font-weight:600}
 .hcost{display:grid;grid-template-columns:max-content max-content;gap:2px 14px;font-weight:600}
 .hcost span:nth-child(even){text-align:right}
 .hcost .t{border-top:1px solid var(--border);padding-top:3px;font-weight:800}
@@ -1425,7 +1426,6 @@ function showHand(openId){
           <span>Bullet</span><span>${esc(bullet)} · ${g(it.bullet_gr)} gr${rec.diameter_in?` · ${g(+rec.diameter_in)} in`:""} · BC ${g(it.bc_g1)}</span>
           <span>Powder</span><span>${rec.powder?esc(rec.powder)+" · ":""}${g(it.powder_gr)} gr</span>
           ${rec.primer?`<span>Primer</span><span>${esc(rec.primer)}</span>`:""}
-          ${chargeRange(rec)?`<span>Charge range</span><span>${chargeRange(rec)}</span>`:""}
           ${+rec.col_in?`<span>C.O.L.</span><span>${(+rec.col_in).toFixed(3)} in</span>`:""}
           <span>Velocity</span><span>${g(it.muzzle_fps)} fps${it.barrel_in?` from a ${g(it.barrel_in)} in barrel`:""}</span>
           ${it.purpose?`<span>Purpose</span><span>${esc(it.purpose)}</span>`:""}
@@ -1433,7 +1433,7 @@ function showHand(openId){
           ${rec.notes?`<span>Notes</span><span style="font-weight:500">${esc(rec.notes)}</span>`:""}
           ${GRADES?`<span>Grade</span><span style="font-weight:500">${r.grade} · ${r.overall.toFixed(0)}, ranks #${r.rank} of ${r.peers} ${esc(it.cartridge)} loads in the Load Dictionary</span>`:""}
         </div>
-        <div class="hbtns"><button class="btn p hedit">Edit</button><button class="btn hdup">Duplicate</button><button class="btn hshare">Share</button><button class="btn d hdel">Delete</button></div>
+        <div class="hbtns"><button class="btn p hedit">Edit</button><button class="btn hinfo">All details</button><button class="btn hdup">Duplicate</button><button class="btn hshare">Share</button><button class="btn d hdel">Delete</button></div>
         <div class="hlinks"><button class="link hdict">Open in Load Dictionary ›</button><button class="link hh2h">${esc(h2hText(c,it))}</button><button class="link hlad">Start ladder test ›</button><button class="link hrng">Add to range log ›</button></div>`:""}
       </div>`;}).join("")}</div>`).join("");
     $("#hlist").querySelectorAll(".lc").forEach(el=>{
@@ -1441,6 +1441,7 @@ function showHand(openId){
       el.onclick=e=>{if(e.target.closest(".hbtns,.hlinks"))return;H.open=H.open===id?null:id;draw();};
       if(H.open!==id)return;
       el.querySelector(".hedit").onclick=()=>handDialog(rows.find(x=>x.id===id),r=>{H.open=r.id;draw();});
+      el.querySelector(".hinfo").onclick=()=>handInfo(c,it,()=>handDialog(rows.find(x=>x.id===id),r=>{H.open=r.id;draw();}));
       el.querySelector(".hdup").onclick=()=>{const all2=readHand(),n=Object.assign({},it.rec,{id:newHid(),name:(it.rec.name||it.load)+" (copy)"});all2.push(n);writeHand(all2);H.open=n.id;draw();};
       el.querySelector(".hdel").onclick=()=>{if(!confirm(`Delete "${it.label}"?`))return;writeHand(readHand().filter(x=>x.id!==id));const k=pickKey(c,it),i=H2H.indexOf(k);if(i>=0)H2H.splice(0,H2H.length,...H2H.filter(x=>x!==k));H.open=null;draw();};
       el.querySelector(".hshare").onclick=()=>shareLoad(c,it);
@@ -1460,6 +1461,26 @@ function showHand(openId){
   $("#hsync").onclick=()=>syncDialog(hsyt);hsyt();
   $("#hgob").onclick=()=>navigate("bench");
   draw();
+}
+// every saved field of a handload on one page (Zeke, Dec 5 2026: the card shows a summary), in the form's sections;
+// a row is left out when its box was left empty
+function handInfo(c,it,edit){
+  const rec=it.rec,r=handGrade(c,it),cp=costParts(rec),hasP=cp.b||cp.p||cp.pr||cp.br;
+  const row=(l,v)=>v===""||v==null?"":`<span>${l}</span><span>${v}</span>`;
+  const sec=(h,rows)=>rows.join("")?`<div class="hsec"><h4>${h}</h4><div class="hdet hinfo">${rows.join("")}</div></div>`:"";
+  const n=(v,u,d)=>+v?`${d!=null?(+v).toFixed(d):g(+v)} ${u}`:"";
+  const [m,close]=modal(`<p class="muted" style="margin:0;font-size:.85rem">${esc(it.cartridge)} · ${esc(catName(c))}</p><h3 style="margin:2px 0 0">${esc(it.load)}</h3>
+    ${sec(`Figures <span class="opt">(at ${g(r.dist)} yd)</span>`,[r.dist>0?row("Velocity",`${fmt0(r.st.velocity)} fps`):"",row("Energy",`${fmt0(r.st.energy)} ft-lbs`),row("Recoil",`${r.st.recoil.toFixed(1)} ft-lbs`),
+      row("Price",r.st.cost==null?"no cost given":`${money(r.st.cost)} a round`),GRADES?row("Grade",`${r.grade} · ranks #${r.rank} of ${r.peers}`):""])}
+    ${sec("Bullet",[row("Maker",esc(rec.bullet_maker||"")),row("Bullet",esc(rec.bullet||"")),row("Weight",n(it.bullet_gr,"gr")),row("Diameter",n(rec.diameter_in,"in",3)),row("BC (G1)",+it.bc_g1?g(+it.bc_g1):"")])}
+    ${sec("Powder, primer and seating",[row("Powder",esc(rec.powder||"")),row("Charge",n(it.powder_gr,"gr")),row("Charge range",chargeRange(rec)),row("Primer",esc(rec.primer||"")),row("C.O.L.",n(rec.col_in,"in",3))])}
+    ${sec("Velocity",[row("Velocity",+it.muzzle_fps?fmt0(+it.muzzle_fps)+" fps":""),row("Barrel",n(rec.barrel_in,"in"))])}
+    ${sec("More details",[row("Purpose",esc(it.purpose||"")),
+      row("Cost",hasP?`<span class="hcost"><span>Bullet</span><span>${money(cp.b)}</span><span>Powder</span><span>${money(cp.p)}</span><span>Primer</span><span>${money(cp.pr)}</span><span>Brass${+rec.brass_reuse>1?` (÷${g(+rec.brass_reuse)} reloads)`:""}</span><span>${money(cp.br)}</span><span class="t">Per round</span><span class="t">${money(it.default_cost)}</span></span>`:it.default_cost>0?`${money(it.default_cost)} a round`:""),
+      row("Notes",esc(rec.notes||""))])}
+    <div class="btns"><button class="btn p" id="hiedit">Edit</button><button class="btn" id="hiclose">Close</button></div>`,"full");
+  $("#hiclose",m).onclick=close;
+  $("#hiedit",m).onclick=()=>{close();edit();};
 }
 // Restore still reads a handloads CSV (my_handloads.csv from older backups)
 function parseCSV(text){

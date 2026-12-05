@@ -236,7 +236,9 @@ into web/www.
   and share (they use HAND_FIELDS / whole rows). The desktop form has no box but keeps col_in / primer on save.
   Charge range (Zeke, Dec 5 2026): optional "powder_min" / "powder_max" (the last two HANDLOAD_FIELDS columns, gr) in a
   "Charge range (optional)" section of More details (MIN / MAX CHARGE (GR); min <= max), the manual's start and max, for
-  reference; shown as "Charge range" in the opened handload (chargeRange). A new ladder test copied from a handload with
+  reference; shown only in All details (chargeRange), not on the card (Zeke). "All details" (Zeke, Dec 5 2026: handInfo) is a
+  button after Edit on an opened handload: a dialog (full screen on phones) with every saved field in the form's sections
+  (Figures at the dictionary distance, Bullet, Powder primer and seating, Velocity, More details; empty boxes left out), Edit / Close. A new ladder test copied from a handload with
   both fills its charges: first = min, step = the smallest of 0.1 / 0.2 / 0.3 / 0.5 / 1 / 2 gr giving at most 10 charges,
   never past max (min alone fills just the first charge). Carried by backups, sync and share (whole rows / HAND_FIELDS).
   The Handloads page has a "Sync" button beside "+ New handload" (Zeke, Nov 17 2026), the same syncDialog as
