@@ -205,8 +205,7 @@ into web/www.
   Load cell there shows just the name (cards and labels keep "· 150 gr").
 - Load labels read "Load  ·  150 gr" (make_label / makeLabel). Saved prices are keyed by label;
   keys from the old weight-first format are converted on read (_rename_price_key / readPrices).
-- Handloads: my_handloads.csv (desktop) / localStorage (web). Never commit user files
-  (my_calibers.csv, my_handloads.csv, settings.json).
+- Handloads: localStorage (my_handloads.csv was the desktop app's file; Restore still reads it).
 - Handloads tab (Oct 2026: HandloadsView / show_hand, showHand in web): every handload of every
   bullet category; adding / editing / duplicating / deleting happen ONLY there (Zeke's call; the
   dictionary has a "Your handloads ›" link and "Edit in Handloads ›" on an open handload). The form
@@ -334,8 +333,8 @@ into web/www.
   bottom sheet, both with category headings (Zeke, Oct 28 2026; he tried the plain drop-down and preferred the pop-up).
 - Before the public web launch (Oct 28 2026, Zeke): no "Development Build" text anywhere (version_text /
   VERSION_TEXT read "v1.10", or "dev" from source); Home ends with "Figures are estimates. Nothing you see
-  here is reloading data. Disclaimer in Settings ›" (the Home line says "over 3,500 commercially available
-  rounds": 3,685 loads in Oct 2026, update it if the count changes a lot) (desktop + web); the web page has a meta description and link-preview
+  here is reloading data. Disclaimer in Settings ›" (the Home line says "over 3,800 commercially available
+  rounds": 3,880 factory loads in Dec 2026, not counting PCC "(est.)" rows; 3,685 in Oct 2026; update it if the count changes a lot) (desktop + web); the web page has a meta description and link-preview
   (og:) tags whose address is SITE in build_web.py (https://loadlore.net/, Zeke's custom domain for Pages), an apple-touch-icon and a
   manifest with display "browser" (a plain home-screen shortcut, no install prompt; Zeke wanted it
   unobtrusive). make_icons.py draws those icons into assets/web/; build_web.py copies them into www.
@@ -360,7 +359,7 @@ into web/www.
   LoadSearch pop-ups too, maker / bullet / powder with own=True, a last row 'Use "typed text"'). Oct 2026: 61 bullets added for the diameters that had none
   (.257, .311/.312, .321, .323, .348, .365, .366, .410, .416, .475, .500, .510, .251), sources in
   research/added_bullets_sources.tsv (Nosler 2024 and Speer charts, Sierra pages, or the BC printed
-  for the factory load with the same bullet). .221 (5.45x39mm) still has none.
+  for the factory load with the same bullet). 5.45x39mm (.221) has Hornady's .2215 V-MAX.
   Nov 2026 (Zeke): the Sierra, Speer, Barnes, Berger, Nosler, Hornady and Swift bullets are their catalogs' full lists (Sierra 2026
   Bullet Guide, Speer 2026 catalog, Barnes 2026 bullet poster, Berger 2024 catalog, Nosler 2026 Product Guide,
   Hornady 2026 catalog pp. 72-101, swiftbullets.com product pages (Swift has no part numbers: names are the line);
@@ -529,7 +528,7 @@ Pull main first so the tag lands on the latest commit.
   Zeke wanted them as their own rows), Winchester Supreme Long Range .308 / .30-06, Barnes Harvest Collection
   (velocities from retailer listings: barnesbullets.com loads specs by script), Nosler Whitetail Country
   (BC from nosler.com, velocity from retailer listings: nosler.com shows none), Black Hills 6mm ARC MKX.
-  Not added (no published velocity found): Remington Hard Cast / Core-Lokt 2026 loads, Barnes Harvest .223 and
+  Not added then (no published velocity found; most came in Dec 5 2026, below): Remington Hard Cast / Core-Lokt 2026 loads, Barnes Harvest .223 and
   2026 additions, Black Hills 6.5 / .308 MKX, other Nosler Whitetail Country loads, rest of Hornady Backcountry
   Defense. .400 Legend was added Nov 18 2026 (below).
   List: /mnt/project-files/catalogs/new-loads-2026-11-01.md (not in the repo).
@@ -563,6 +562,21 @@ Pull main first so the tag lands on the latest commit.
   prints no BC: fitted to its 100 yd steps; Nosler NCA / TGA rows with the same bullet and speed are one load. New
   Nosler lines Ballistic Tip and Varmageddon. Not added (no catalog figures): 7mm Weatherby Magnum, 6.5 Weatherby
   RPM, and Weatherby's own loads (weatherby.com).
+- Dec 5 2026 (Zeke: "check for new loads/products"): 75 loads. Nosler ASP (the old Match Grade handgun JHPs
+  renamed, plus the 2026 revolver loads; nosler.com product pages, BCs from the ASP bullets; the 9mm 115 and .40 180
+  pages are gone, so those two are out), Remington Core-Lokt Handgun (5, remington.com, now readable) and 7mm Backcountry
+  (Core-Lokt PSP, Core-Lokt Tipped, Premier Long Range Speer Impact), Barnes Harvest Collection 2026 additions (6mm ARC,
+  7mm-08, 7mm PRC, .223, the straight-wall Sierra Pro-Hunter loads, Big Woods Bucks .308 / .30-06 180 RN; velocities from
+  retailer listings, BCs from the Sierra bullets), Federal Subsonic Fusion Tipped 6.5 Creedmoor, Buffalo Bore for the
+  thin cartridges (.32-20, .38-40, .405, .450 Marlin), Fiocchi Cowboy Action .38 S&W (Fiocchi calls it "38 S&W Short").
+  Weatherby Select / Select Plus from Weatherby's ballistic chart (weatherby.com, 9/30/20 price list: the newest
+  one published; 26 in barrels; price = its list price x1.3, an estimate) for .257 / .270 / .300 Wby and three new
+  cartridges, 7mm Weatherby Magnum, 6.5 Weatherby RPM and 6.5-300 Weatherby Magnum (Weatherby-only so far). PCC
+  "(est.)" rows for the new handgun loads of carbine cartridges. Product lines: Nosler ASP, Remington Core-Lokt
+  Handgun / Premier Long Range, Weatherby Select / Select Plus. Sierra #2755 (155 gr FN Pro-Hunter) is .355, not .358.
+  Not added: Winchester Supreme Long Range 7mm PRC 180 and Remington Hard Cast .357 / .44 / 9mm (no published
+  velocity found), Weatherby's other cartridges (.240, .30-378, .340, .378, .416, .460, .224 Wby) and Fiocchi
+  Heritage 7.62x25mm Tokarev / .30 Luger (not app cartridges).
 - Still Hornady-only (no other maker in the catalogs): .22 ARC, .25 Creedmoor, .30 T/C, .338 ARC,
   7mm STW. .480 Ruger could use Buffalo Bore data.
 

@@ -173,6 +173,8 @@ cartridge,load,bullet_gr,muzzle_fps,bc_g1,powder_gr,default_cost,default,source,
 9mm Luger,PPU Subsonic FMJ (est.),158,1065,0.170,4.4,0.70,,estimate,,16,Subsonic
 9mm Luger,Speer Gold Dot Personal Protection Hollow Point (est.),147,1065,0.168,4.2,1.30,,estimate,,16,Defense
 9mm Luger,Speer Lawman Training Total Metal Jacket (est.),115,1300,0.182,4.9,0.34,,estimate,,16,Target
+9mm Luger,Nosler ASP JHP (est.),124,1245,0.118,4.8,1.15,,estimate,,16,Defense
+9mm Luger,Nosler ASP JHP (est.),147,1030,0.156,3.9,1.15,,estimate,,16,Defense
 .40 S&W,Black Hills HoneyBadger (est.),115,1425,0.098,5.6,1.95,,estimate,,16,Defense
 .40 S&W,Winchester Super Clean Zinc FMJ (est.),120,1355,0.127,5.2,0.41,,estimate,,16,Target
 .40 S&W,Buffalo Bore Barnes TAC-XP (lead-free) (est.),125,1540,0.107,7.0,2.46,,estimate,,16,Defense
@@ -264,6 +266,7 @@ cartridge,load,bullet_gr,muzzle_fps,bc_g1,powder_gr,default_cost,default,source,
 .40 S&W,Federal Syntech Action Pistol TSJ (est.),205,900,0.174,3.9,0.60,,estimate,,16,Target
 .40 S&W,Speer Lawman Training Total Metal Jacket (1050 fps) (est.),165,1135,0.139,5.1,0.40,,estimate,,16,Target
 .40 S&W,Speer Lawman Clean-Fire Training Total Metal Jacket (est.),165,1135,0.139,5.1,0.50,,estimate,,16,Target
+.40 S&W,Nosler ASP JHP (est.),150,1200,0.106,5.2,1.15,,estimate,,16,Defense
 10mm Auto,Black Hills HoneyBadger (est.),115,1710,0.098,9.8,2.10,,estimate,,16,Defense
 10mm Auto,Sellier & Bellot XRG Defense (est.),130,1455,0.110,8.1,1.00,,estimate,,16,Defense
 10mm Auto,Hornady Handgun Hunter MonoFlex (est.),135,1405,0.103,7.8,1.90,,estimate,,16,Hunting
@@ -331,6 +334,8 @@ cartridge,load,bullet_gr,muzzle_fps,bc_g1,powder_gr,default_cost,default,source,
 10mm Auto,Buffalo Bore Outdoorsman Hard Cast FN (est.),220,1280,0.188,10.6,1.86,,estimate,,16,Hunting
 10mm Auto,Buffalo Bore Tactical Low Recoil Hard Cast FN (est.),220,1120,0.188,8.1,2.10,,estimate,,16,Hunting
 10mm Auto,Underwood Hard Cast Flat Nose (est.),220,1280,0.188,10.6,1.35,,estimate,,16,Hunting
+10mm Auto,Nosler ASP JHP (est.),180,1230,0.147,8.0,1.75,,estimate,,16,Defense
+10mm Auto,Remington Core-Lokt Handgun Hollow Point (est.),200,1185,0.228,8.3,2.30,,estimate,,16,Hunting
 .45 ACP,Black Hills HoneyBadger (est.),135,1335,0.090,6.6,1.90,,estimate,,16,Defense
 .45 ACP,Buffalo Bore Barnes TAC-XP +P (lead-free) (est.),160,1335,0.107,7.9,2.48,,estimate,,16,Defense
 .45 ACP,Buffalo Bore Barnes TAC-XP Low Recoil (lead-free) (est.),160,1015,0.107,4.5,2.52,,estimate,,16,Defense
@@ -426,6 +431,8 @@ cartridge,load,bullet_gr,muzzle_fps,bc_g1,powder_gr,default_cost,default,source,
 .45 ACP,Buffalo Bore Outdoorsman Hard Cast FN +P (est.),255,990,0.173,6.9,1.94,,estimate,,16,Hunting
 .45 ACP,Speer Gold Dot Personal Protection Hollow Point (est.),230,950,0.147,5.7,1.80,,estimate,,16,Defense
 .45 ACP,Speer Lawman Clean-Fire Training Total Metal Jacket (est.),230,905,0.157,5.2,0.61,,estimate,,16,Target
+.45 ACP,Nosler ASP JHP (est.),185,1045,0.142,5.6,1.15,,estimate,,16,Defense
+.45 ACP,Nosler ASP JHP (est.),230,910,0.175,5.2,1.15,,estimate,,16,Defense
 5.7x28mm,Fiocchi Jacketed Frangible (est.),35,2285,0.128,4.0,1.00,,estimate,,16,Target
 5.7x28mm,Federal American Eagle TMJ (est.),40,2140,0.137,3.4,0.60,,estimate,,16,Target
 5.7x28mm,Fiocchi Range Dynamics FMJ (est.),40,2220,0.146,4.3,0.83,,estimate,,16,Target
@@ -515,6 +522,7 @@ cartridge,load,bullet_gr,muzzle_fps,bc_g1,powder_gr,default_cost,default,source,
 .38 Special,Speer Lawman Training Total Metal Jacket +P (est.),158,1080,0.168,4.7,0.46,,estimate,,16,Target
 .38 Special,Winchester USA Lead (est.),158,960,0.135,3.7,0.36,,estimate,,16,Target
 .38 Special,Speer Gold Dot Personal Protection Hollow Point +P (est.),125,1135,0.143,4.1,1.49,,estimate,,16,Defense
+.38 Special,Nosler ASP JHP (est.),125,1115,0.130,4.0,1.50,,estimate,,16,Defense
 .357 Magnum,Remington HTP Semi-Jacketed Hollow Point (est.),110,1760,0.098,10.3,1.40,,estimate,,16,Defense
 .357 Magnum,Sellier & Bellot XRG Defense (est.),110,1975,0.135,15.5,1.37,,estimate,,16,Defense
 .357 Magnum,Winchester USA Jacketed Hollow Point (est.),110,1760,0.102,10.3,0.80,,estimate,,16,Defense
@@ -591,6 +599,8 @@ cartridge,load,bullet_gr,muzzle_fps,bc_g1,powder_gr,default_cost,default,source,
 .357 Magnum,Federal Premium Hunting Handgun Swift A-Frame (est.),180,1405,0.186,12.9,2.50,,estimate,,16,Hunting
 .357 Magnum,Remington HTP Semi-Jacketed Hollow Point (est.),180,1555,0.163,13.2,1.25,,estimate,,16,Hunting
 .357 Magnum,Remington Semi-Jacketed Hollow Point (est.),180,1465,0.210,11.7,1.43,,estimate,,16,Hunting
+.357 Magnum,Nosler ASP JHP (est.),125,1970,0.130,14.7,1.55,,estimate,,16,Defense
+.357 Magnum,Remington Core-Lokt Handgun Hollow Point (est.),180,1480,0.212,12.0,2.40,,estimate,,16,Hunting
 .327 Federal Magnum,Hornady Critical Defense FTX (est.),80,1905,0.138,5.5,1.52,yes,estimate,,16,Defense
 .327 Federal Magnum,Federal American Eagle JSP (est.),85,1900,0.143,6.2,1.70,,estimate,,16,Target
 .327 Federal Magnum,Federal Premium Personal Defense Hydra-Shok (est.),85,1900,0.143,6.2,1.60,,estimate,,16,Defense
@@ -611,6 +621,7 @@ cartridge,load,bullet_gr,muzzle_fps,bc_g1,powder_gr,default_cost,default,source,
 .41 Magnum,Remington HTP Semi-Jacketed Hollow Point (est.),210,1685,0.180,12.0,2.62,,estimate,,16,Hunting
 .41 Magnum,Buffalo Bore Outdoorsman Keith (est.),230,1970,0.204,15.2,2.68,,estimate,,16,Hunting
 .41 Magnum,Buffalo Bore Outdoorsman LWN (est.),265,1835,0.214,15.2,2.68,,estimate,,16,Hunting
+.41 Magnum,Remington Core-Lokt Handgun Hollow Point (est.),210,1685,0.182,10.2,3.00,,estimate,,16,Hunting
 .44 Special,Black Hills HoneyBadger (est.),125,1465,0.092,6.1,2.20,,estimate,,16,Defense
 .44 Special,Hornady Critical Defense FTX (est.),165,1185,0.128,4.2,1.50,yes,estimate,,16,Defense
 .44 Special,Buffalo Bore JHP (est.),180,1380,0.143,8.8,1.86,,estimate,,16,Defense
@@ -689,6 +700,8 @@ cartridge,load,bullet_gr,muzzle_fps,bc_g1,powder_gr,default_cost,default,source,
 .44 Magnum,PPU Semi-Jacketed Flat Point (est.),300,1480,0.250,31.3,0.92,,estimate,,16,Hunting
 .44 Magnum,Buffalo Bore LBT-LFN,305,1779,0.254,34.1,1.61,,partial,,18.5,Hunting
 .44 Magnum,Buffalo Bore Hard Cast LFN-GC +P+ (est.),340,1770,0.283,44.0,1.67,,estimate,,16,Hunting
+.44 Magnum,Nosler ASP JHP (est.),240,1675,0.185,27.8,1.70,,estimate,,16,Defense
+.44 Magnum,Remington Core-Lokt Handgun Hollow Point (est.),240,1515,0.169,22.7,2.50,,estimate,,16,Hunting
 .45 Colt,Hornady Critical Defense FTX (est.),185,1145,0.143,6.6,1.60,,estimate,,16,Defense
 .45 Colt,Buffalo Bore JHP (est.),200,1265,0.142,10.3,2.68,,estimate,,16,Defense
 .45 Colt,CCI Blazer Aluminum JHP (est.),200,1110,0.142,8.5,0.96,,estimate,,16,Hunting
@@ -721,6 +734,7 @@ cartridge,load,bullet_gr,muzzle_fps,bc_g1,powder_gr,default_cost,default,source,
 .45 Colt,Buffalo Bore JFN +P (3D) (est.),300,1380,0.151,18.4,2.27,,estimate,,16,Hunting
 .45 Colt,Buffalo Bore JFN +P (est.),300,1525,0.151,22.4,2.27,,estimate,,16,Hunting
 .45 Colt,Buffalo Bore Outdoorsman LBT-LFN +P (est.),325,1525,0.216,24.3,2.27,,estimate,,16,Hunting
+.45 Colt,Remington Core-Lokt Handgun Hollow Point (est.),237,1020,0.196,7.3,1.90,,estimate,,16,Hunting
 .454 Casull,Hornady Handgun Hunter MonoFlex (est.),200,2340,0.169,24.0,2.30,,estimate,,16,Hunting
 .454 Casull,Hornady Custom XTP Mag (est.),240,2280,0.163,27.4,2.10,yes,estimate,,16,Defense
 .454 Casull,Buffalo Bore Barnes XPB (lead-free) (est.),250,2070,0.143,28.4,3.95,,estimate,,16,Hunting

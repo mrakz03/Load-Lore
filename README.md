@@ -99,12 +99,8 @@ Each factor is scored against the typical (median) load of the same cartridge: t
 
 <br> 
 
-## Download and install
-The easiest way is the web version at **[loadlore.net](https://loadlore.net)**: it runs in any browser, on a computer or phone, and is always up to date. Your handloads and settings stay in that browser (use **Sync**, or **Back up** in Settings, to move them).
-
-**Used the Windows or Linux app?** Its last updates were v1.14.x (Nov 2026); everything it did is on the website. Your copy keeps working, but gets no new loads. To move your handloads, press **Back up** in its Handloads tab, then **Restore** in loadlore.net's Settings and choose that file. Saved prices and settings don't carry over. The desktop app's code is kept on the [`desktop` branch](https://github.com/mrakz03/Load-Lore/tree/desktop).
-
-**Used the Android test app?** It ended in Nov 2026 too: open loadlore.net in your phone's browser instead (Back up in the app, then Restore on the site, moves your handloads). Its code is kept on the [`android` branch](https://github.com/mrakz03/Load-Lore/tree/android).
+## Use it
+Open **[loadlore.net](https://loadlore.net)**: it runs in any browser, on a computer or phone, with nothing to install, and is always up to date. Your handloads and settings stay in that browser (use **Sync**, or **Back up** in Settings, to move them).
 
 <br>
 
