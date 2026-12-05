@@ -205,8 +205,7 @@ into web/www.
   Load cell there shows just the name (cards and labels keep "· 150 gr").
 - Load labels read "Load  ·  150 gr" (make_label / makeLabel). Saved prices are keyed by label;
   keys from the old weight-first format are converted on read (_rename_price_key / readPrices).
-- Handloads: my_handloads.csv (desktop) / localStorage (web). Never commit user files
-  (my_calibers.csv, my_handloads.csv, settings.json).
+- Handloads: localStorage (my_handloads.csv was the desktop app's file; Restore still reads it).
 - Handloads tab (Oct 2026: HandloadsView / show_hand, showHand in web): every handload of every
   bullet category; adding / editing / duplicating / deleting happen ONLY there (Zeke's call; the
   dictionary has a "Your handloads ›" link and "Edit in Handloads ›" on an open handload). The form
