@@ -741,3 +741,17 @@ cartridge	load	bullet_gr	muzzle_fps	barrel_in	source
 .40 S&W	Speer Lawman Clean-Fire Training Total Metal Jacket (est.)	165	1135	16	estimate: Speer 2026 catalog 1050 fps from 4 in x (16/4)^0.057
 .45 ACP	Speer Lawman Clean-Fire Training Total Metal Jacket (est.)	230	905	16	estimate: Speer 2026 catalog 845 fps from 5 in x (16/5)^0.057
 .357 Magnum	Remington UMC Semi-Jacketed Hollow Point (est.)	125	1970	16	estimate: handload-list 1450 fps from 4 in x (16/4)^0.221 (magnum cartridges)
+.38 Special	Nosler ASP JHP (est.)	125	1115	16	estimate: nosler.com 38 Special 125gr JHP ASP (40137) 930 fps from 4 in x (16/4)^0.132 (standard cartridges)
+.357 Magnum	Nosler ASP JHP (est.)	125	1970	16	estimate: nosler.com 357 Magnum 125gr JHP ASP (40134) 1450 fps from 4 in x (16/4)^0.221 (magnum cartridges)
+.44 Magnum	Nosler ASP JHP (est.)	240	1675	16	estimate: nosler.com 44 Rem Mag 240gr JHP ASP (40136) 1350 fps from 6 in x (16/6)^0.221 (magnum cartridges)
+9mm Luger	Nosler ASP JHP (est.)	124	1245	16	estimate: nosler.com 9mm Luger 124gr JHP ASP (51286) 1150 fps from 4 in x (16/4)^0.057 (auto cartridges)
+9mm Luger	Nosler ASP JHP (est.)	147	1030	16	estimate: nosler.com 9mm Luger 147gr JHP ASP (51290) 950 fps from 4 in x (16/4)^0.057 (auto cartridges)
+.40 S&W	Nosler ASP JHP (est.)	150	1200	16	estimate: nosler.com 40 S&W 150gr JHP ASP (51283) 1110 fps from 4 in x (16/4)^0.057 (auto cartridges)
+10mm Auto	Nosler ASP JHP (est.)	180	1230	16	estimate: nosler.com 10mm 180gr JHP ASP (51400) 1150 fps from 5 in x (16/5)^0.057 (auto cartridges)
+.45 ACP	Nosler ASP JHP (est.)	185	1045	16	estimate: nosler.com 45 ACP 185gr JHP ASP (51278) 980 fps from 5 in x (16/5)^0.057 (auto cartridges)
+.45 ACP	Nosler ASP JHP (est.)	230	910	16	estimate: nosler.com 45 ACP 230gr JHP ASP (51277) 850 fps from 5 in x (16/5)^0.057 (auto cartridges)
+.357 Magnum	Remington Core-Lokt Handgun Hollow Point (est.)	180	1480	16	estimate: remington.com Core-Lokt Handgun R20220 1090 fps from 4 in x (16/4)^0.221 (magnum cartridges)
+.41 Magnum	Remington Core-Lokt Handgun Hollow Point (est.)	210	1685	16	estimate: remington.com Core-Lokt Handgun R20225 1240 fps from 4 in x (16/4)^0.221 (magnum cartridges)
+.44 Magnum	Remington Core-Lokt Handgun Hollow Point (est.)	240	1515	16	estimate: remington.com Core-Lokt Handgun R20228 1220 fps from 6 in x (16/6)^0.221 (magnum cartridges)
+10mm Auto	Remington Core-Lokt Handgun Hollow Point (est.)	200	1185	16	estimate: remington.com Core-Lokt Handgun R20231 1110 fps from 5 in x (16/5)^0.057 (auto cartridges)
+.45 Colt	Remington Core-Lokt Handgun Hollow Point (est.)	237	1020	16	estimate: remington.com Core-Lokt Handgun 20272 850 fps from 4 in x (16/4)^0.132 (standard cartridges)
