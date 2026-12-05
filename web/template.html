@@ -1374,6 +1374,8 @@ const costParts=r=>{
 // Each card shows the load's Load Dictionary grade (against every load of its cartridge, with
 // that category's dictionary weights and distance), so the tabs agree.
 const HAND_FIELDS=DATA.hand_fields||[];
+// a handload's min / max powder charge (Zeke, Dec 2026: optional, from the manual, for reference), e.g. "40 – 44.5 gr"
+const chargeRange=r=>{const lo=+r.powder_min||0,hi=+r.powder_max||0;return lo&&hi?`${g(lo)} – ${g(hi)} gr`:lo?`from ${g(lo)} gr`:hi?`up to ${g(hi)} gr`:"";};
 const newHid=()=>"h"+Date.now()+Math.random().toString(36).slice(2,6);
 function handGrade(cat,it){
   const items=state.detail[cat.title].filter(x=>x.cartridge===it.cartridge),prices=readPrices();
@@ -1424,6 +1426,7 @@ function showHand(openId){
           <span>Bullet</span><span>${esc(bullet)} · ${g(it.bullet_gr)} gr${rec.diameter_in?` · ${g(+rec.diameter_in)} in`:""} · BC ${g(it.bc_g1)}</span>
           <span>Powder</span><span>${rec.powder?esc(rec.powder)+" · ":""}${g(it.powder_gr)} gr</span>
           ${rec.primer?`<span>Primer</span><span>${esc(rec.primer)}</span>`:""}
+          ${chargeRange(rec)?`<span>Charge range</span><span>${chargeRange(rec)}</span>`:""}
           ${+rec.col_in?`<span>C.O.L.</span><span>${(+rec.col_in).toFixed(3)} in</span>`:""}
           <span>Velocity</span><span>${g(it.muzzle_fps)} fps${it.barrel_in?` from a ${g(it.barrel_in)} in barrel`:""}</span>
           ${it.purpose?`<span>Purpose</span><span>${esc(it.purpose)}</span>`:""}
@@ -1492,7 +1495,7 @@ function mergeHandRows(list){
     r.category=movedCat(r.category,r.cartridge);
     const ok=known.has(r.category)&&r.cartridge&&["bullet_gr","muzzle_fps","bc_g1","powder_gr"].every(k=>+r[k]>0)&&!(+r.cost<0);   // cost optional
     if(!ok){skip++;continue;}
-    ["bullet_gr","diameter_in","bc_g1","powder_gr","muzzle_fps","barrel_in","col_in","cost","bullet_cost","powder_cost_lb","primer_cost","brass_cost","brass_reuse"].forEach(k=>{r[k]=+r[k]||0;});
+    ["bullet_gr","diameter_in","bc_g1","powder_gr","muzzle_fps","barrel_in","col_in","powder_min","powder_max","cost","bullet_cost","powder_cost_lb","primer_cost","brass_cost","brass_reuse"].forEach(k=>{r[k]=+r[k]||0;});
     if(!r.brass_reuse)r.brass_reuse=5;
     if(!r.id)r.id=newHid();
     const i=rows.findIndex(x=>x.id===r.id);
@@ -1787,8 +1790,10 @@ function handDialog(rec,done){
     <div class="hsec"><h4>Powder, primer and seating</h4><div class="g3 gpw"><div><label class="l">POWDER</label>${powderSelect("hpw")}</div><div><label class="l">CHARGE (GR)</label><input id="hpg" inputmode="decimal"></div><div><label class="l" title="Cartridge overall length">C.O.L. (IN) <span class="opt">(optional)</span></label><input id="hcol" inputmode="decimal"></div></div>
     <div class="gpr"><label class="l">PRIMER <span class="opt">(optional)</span></label>${primerSelect("hpr")}</div></div>
     <div class="hsec"><h4>Velocity</h4><div class="g2"><div><label class="l">VELOCITY (FPS)</label><input id="hfps" inputmode="decimal"><small class="fhint">from manual or chrono</small></div><div><label class="l">BARREL (IN) <span class="opt">(optional)</span></label><input id="hbl2" inputmode="decimal"><small class="fhint">manual's test barrel or yours</small></div></div></div>
-    <details class="btab hcd" id="hcd"><summary>More details <span class="muted" style="font-weight:500">(purpose, cost, notes)</span></summary>
+    <details class="btab hcd" id="hcd"><summary>More details <span class="muted" style="font-weight:500">(purpose, charge range, cost, notes)</span></summary>
     <div class="g2"><div><label class="l">PURPOSE</label><select id="hpu">${PURPOSES.map(x=>`<option>${x}</option>`).join("")}</select></div><div><label class="l">NOTES <span class="opt">(optional)</span></label><input id="hno" autocomplete="off"></div></div>
+    <div class="hsec"><h4>Charge range <span class="opt">(optional)</span></h4>
+    <div class="g2" style="margin-top:0"><div><label class="l">MIN CHARGE (GR)</label><input id="hpmin" inputmode="decimal"></div><div><label class="l">MAX CHARGE (GR)</label><input id="hpmax" inputmode="decimal"></div></div><small class="fhint">your manual's start and max charge, for reference; a ladder test from this handload starts with them</small></div>
     <div class="hsec"><h4>Cost <span class="opt">(optional)</span></h4>
     <div class="g3"><div><label class="l">BULLET $ EACH</label><input id="hcb" inputmode="decimal"></div><div><label class="l">POWDER $ / LB</label><input id="hcp" inputmode="decimal"></div><div><label class="l">PRIMER $ EACH</label><input id="hcr" inputmode="decimal"></div></div>
     <div class="g3"><div><label class="l">BRASS $ EACH</label><input id="hcs" inputmode="decimal"></div><div><label class="l">BRASS REUSES</label><input id="hcu" inputmode="decimal"></div><div><label class="l">OR TOTAL $ / ROUND</label><input id="hct" inputmode="decimal"></div></div>
@@ -1891,13 +1896,13 @@ function handDialog(rec,done){
   const o0=opts.find(o=>o.cart===rec.cartridge&&o.cat.title===rec.category)||opts.find(o=>o.cart===rec.cartridge);
   val("hc",o0?o0.text:rec.cartridge);val("hnn","");val("hnd","");showNew();
   setBul(rec.bullet_maker,rec.bullet);val("hn",rec.name);val("hgr",rec.bullet_gr);val("hdm",rec.diameter_in);val("hbc",rec.bc_g1);
-  q("#hpw").setPowder(rec.powder);q("#hpr").setPick(rec.primer);val("hpg",rec.powder_gr);val("hcol",rec.col_in);val("hfps",rec.muzzle_fps);val("hbl2",rec.barrel_in);
+  q("#hpw").setPowder(rec.powder);q("#hpr").setPick(rec.primer);val("hpg",rec.powder_gr);val("hcol",rec.col_in);val("hpmin",rec.powder_min);val("hpmax",rec.powder_max);val("hfps",rec.muzzle_fps);val("hbl2",rec.barrel_in);
   q("#hpu").value=rec.purpose||"Hunting";
   val("hcb",rec.bullet_cost);val("hcp",rec.powder_cost_lb);val("hcr",rec.primer_cost);val("hcs",rec.brass_cost);q("#hcu").value=rec.brass_reuse||5;
   const hasParts=+rec.bullet_cost||+rec.powder_cost_lb||+rec.primer_cost||+rec.brass_cost;
   val("hct",rec.cost&&!hasParts?rec.cost:"");
-  // More details opens when it holds something: a cost, notes or a purpose other than the default
-  q("#hcd").open=!!(hasParts||+rec.cost||rec.notes||(rec.purpose&&rec.purpose!=="Hunting"));
+  // More details opens when it holds something: a cost, notes, a charge range or a purpose other than the default
+  q("#hcd").open=!!(hasParts||+rec.cost||rec.notes||+rec.powder_min||+rec.powder_max||(rec.purpose&&rec.purpose!=="Hunting"));
   val("hno",rec.notes);showCost();
   };
   fill(rec);
@@ -1923,6 +1928,8 @@ function handDialog(rec,done){
       let bc=num("hbc","Ballistic coefficient",0.01,1.5,true);
       if(bc==null)bc=+(gr/7000/(dm*dm)*(cat.group==="Handgun"?0.95:1.7)).toFixed(3);
       const bl=num("hbl2","Barrel length",1,60,true),col=num("hcol","C.O.L.",0.3,8,true);
+      const pmin=num("hpmin","Min charge",0.1,300,true),pmax=num("hpmax","Max charge",0.1,300,true);
+      if(pmin!=null&&pmax!=null&&pmin>pmax)throw new Error("The min charge must not be more than the max charge.");
       const parts={bullet_cost:num("hcb","Bullet cost",0,null,true)||0,powder_cost_lb:num("hcp","Powder cost",0,null,true)||0,primer_cost:num("hcr","Primer cost",0,null,true)||0,brass_cost:num("hcs","Brass cost",0,null,true)||0,brass_reuse:num("hcu","Brass reuses",1,1000,true)||5};
       const tot=num("hct","Total cost",0,null,true);
       const cost=tot>0?tot:costParts(Object.assign({powder_gr:pg},parts)).total;
@@ -1931,7 +1938,7 @@ function handDialog(rec,done){
       let name=q("#hn").value.trim();
       if(!name)name=[mk,bn,g(gr)+" gr"].filter(Boolean).join(" ")+(pw?` + ${pw} ${g(pg)} gr`:` + ${g(pg)} gr`);
       r=Object.assign({id:edit?rec.id:"h"+Date.now()+Math.random().toString(36).slice(2,6),category:cat.title,cartridge:cart,name,bullet_maker:mk,bullet:bn,
-        bullet_gr:gr,diameter_in:dm,bc_g1:bc,powder:pw,powder_gr:pg,muzzle_fps:fps,barrel_in:bl||0,col_in:col||0,primer:q("#hpr").value.trim(),purpose:q("#hpu").value,cost:cost>0?+cost.toFixed(4):0,notes:q("#hno").value.trim()},
+        bullet_gr:gr,diameter_in:dm,bc_g1:bc,powder:pw,powder_gr:pg,muzzle_fps:fps,barrel_in:bl||0,col_in:col||0,primer:q("#hpr").value.trim(),powder_min:pmin||0,powder_max:pmax||0,purpose:q("#hpu").value,cost:cost>0?+cost.toFixed(4):0,notes:q("#hno").value.trim()},
         tot>0?{bullet_cost:0,powder_cost_lb:0,primer_cost:0,brass_cost:0,brass_reuse:5}:parts);
     }catch(e){alert(e.message);return;}
     const rows=readHand();const i=rows.findIndex(x=>x.id===r.id);
@@ -2141,11 +2148,15 @@ function ladderDialog(t,done,from){
   val("lbu",t.bullet);val("lbw",t.bullet_gr);q("#lpw").setPowder(t.powder);q("#lpr").setPick(t.primer);val("lbr",t.barrel_in);val("lcol",t.col_in);val("lnm",t.name);val("lno",t.notes);
   q("#ldt").value=t.created||new Date().toISOString().slice(0,10);
   // copy the cartridge, bullet, weight, powder, C.O.L. and barrel from one of your handloads (Zeke, Nov 16
-  // 2026); the charges stay as typed, so nothing suggests a powder charge
+  // 2026). Its own min / max charge (Zeke, Dec 2026), when it has both, fill a new test's charges: from min
+  // in the smallest usual step (0.1, 0.2, 0.3, 0.5, 1 gr...) that makes at most 10 charges, never past max
   const fh=q("#lfromh");
   const copy=r=>{
     pk={cart:r.cartridge,cat:CATEGORIES.find(c=>c.title===r.category)||null};showCart();
     val("lbu",[r.bullet_maker,r.bullet].filter(Boolean).join(" "));val("lbw",+r.bullet_gr||"");q("#lpw").setPowder(r.powder);q("#lpr").setPick(r.primer);val("lbr",+r.barrel_in||"");val("lcol",+r.col_in||"");
+    const lo=+r.powder_min||0,hi=+r.powder_max||0;
+    if(!edit&&lo>0&&hi>lo){const st=[0.1,0.2,0.3,0.5,1,2].find(x=>(hi-lo)/x<9.999)||5;val("lc0",lo);val("lcs",st);val("lcn",Math.floor((hi-lo)/st+1e-6)+1);}
+    else if(!edit&&lo>0&&!hi){val("lc0",lo);}
   };
   if(fh)fh.onclick=()=>pickSheet(hands,{text:r=>handName(r),find:r=>[handName(r),r.cartridge,r.bullet_maker,r.bullet,r.powder].join(" "),head:r=>r.cartridge,none:"handload",cur:()=>null,
     pick:copy},touch?null:{el:fh,input:fh,typed:""});
@@ -2609,6 +2620,7 @@ function openLoads(cat,pane){
           ${it.handload?(()=>{const r0=it.rec,cp=costParts(r0),hasP=cp.b||cp.p||cp.pr||cp.br;return `<div class="row"><span class="muted">Bullet</span><span class="v">${esc([r0.bullet_maker,r0.bullet].filter(Boolean).join(" ")||"custom")}, ${g(it.bullet_gr)} gr</span><span style="width:32px"></span></div>
           <div class="row"><span class="muted">Powder</span><span class="v">${esc(r0.powder||"—")} ${g(it.powder_gr)} gr</span><span style="width:32px"></span></div>
           ${r0.primer?`<div class="row"><span class="muted">Primer</span><span class="v">${esc(r0.primer)}</span><span style="width:32px"></span></div>`:""}
+          ${chargeRange(r0)?`<div class="row"><span class="muted">Charge range</span><span class="v">${chargeRange(r0)}</span><span style="width:32px"></span></div>`:""}
           ${+r0.col_in?`<div class="row"><span class="muted">C.O.L.</span><span class="v">${(+r0.col_in).toFixed(3)} in</span><span style="width:32px"></span></div>`:""}
           ${hasP?`<div class="row"><span class="muted">Cost breakdown</span><span class="v" style="font-size:.85rem;font-weight:600">bullet $${cp.b.toFixed(2)} · powder $${cp.p.toFixed(2)} · primer $${cp.pr.toFixed(2)} · brass $${cp.br.toFixed(2)}</span><span style="width:32px"></span></div>`:""}
           ${r0.notes?`<div class="row"><span class="muted">Notes</span><span class="v" style="font-weight:500">${esc(r0.notes)}</span><span style="width:32px"></span></div>`:""}`;})():""}

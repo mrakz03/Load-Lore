@@ -34,7 +34,7 @@ HANDLOAD_NOTE = ("Not reloading data. The app DOES NOT check pressure or safety.
 HANDLOAD_FIELDS = ["id", "category", "cartridge", "name", "bullet_maker", "bullet", "bullet_gr",
                    "diameter_in", "bc_g1", "powder", "powder_gr", "muzzle_fps", "barrel_in",
                    "purpose", "cost", "bullet_cost", "powder_cost_lb", "primer_cost",
-                   "brass_cost", "brass_reuse", "notes", "col_in", "primer"]
+                   "brass_cost", "brass_reuse", "notes", "col_in", "primer", "powder_min", "powder_max"]
 
 # Handload powders by maker (Zeke, Nov 16 2026: the web form lists them under brand headings).
 # Names are what saved handloads hold, so keep an old name when a list changes.

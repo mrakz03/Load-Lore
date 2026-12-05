@@ -235,6 +235,11 @@ into web/www.
   in load_lore.py, web DATA.primer_brands; names hold maker + number + size, e.g. "CCI 400 Small Rifle"; another can
   be typed). Shown in the opened handload, searched, on the ladder form (copied both ways), carried by backups, sync
   and share (they use HAND_FIELDS / whole rows). The desktop form has no box but keeps col_in / primer on save.
+  Charge range (Zeke, Dec 5 2026): optional "powder_min" / "powder_max" (the last two HANDLOAD_FIELDS columns, gr) in a
+  "Charge range (optional)" section of More details (MIN / MAX CHARGE (GR); min <= max), the manual's start and max, for
+  reference; shown as "Charge range" in the opened handload (chargeRange). A new ladder test copied from a handload with
+  both fills its charges: first = min, step = the smallest of 0.1 / 0.2 / 0.3 / 0.5 / 1 / 2 gr giving at most 10 charges,
+  never past max (min alone fills just the first charge). Carried by backups, sync and share (whole rows / HAND_FIELDS).
   The Handloads page has a "Sync" button beside "+ New handload" (Zeke, Nov 17 2026), the same syncDialog as
   Settings > Data, with "Synced 5 min ago" beside it once this device syncs.
   Tidy form (Zeke, Nov 16 2026, web): Load name, Cartridge, then sections (.hsec, small heading + thin line):
