@@ -452,6 +452,11 @@ button.lcart.ph{color:var(--muted)}.gpr{margin-top:14px}button.lcart:focus-visib
 .hshr{margin-left:auto}.hshr:empty{display:none}.shrow{display:none;justify-content:flex-end;margin-top:14px}
 @media(max-width:600px){.hshr{display:none}.shrow{display:flex}}.hshr .btn{padding:9px 14px;font-size:.85rem}
 .hlinks{display:flex;gap:4px 18px;flex-wrap:wrap;margin-top:4px}
+/* an opened handload (Zeke, Dec 7 2026): Delete sits apart at the right as quiet red text, the links below a thin line */
+.hact .hdel{margin-left:auto;background:none}.hact .hdel:hover{background:var(--surface2)}
+.hgo{border-top:1px solid var(--border);margin-top:12px;padding-top:4px}
+@media(min-width:900px){.hact,.hgo{max-width:760px}}
+@media(max-width:600px){.hact{display:grid;grid-template-columns:repeat(3,1fr)}.hact .btn{padding:9px 6px}.hact .hdel{grid-column:3;margin-left:0}}   /* phones: an even grid of buttons */
 .hempty{margin-top:18px;text-align:center;padding:28px 18px}
 .links{align-items:center;gap:8px}.links .link.m{white-space:nowrap}
 .lright{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:flex-end}
@@ -1433,8 +1438,8 @@ function showHand(openId){
           ${rec.notes?`<span>Notes</span><span style="font-weight:500">${esc(rec.notes)}</span>`:""}
           ${GRADES?`<span>Grade</span><span style="font-weight:500">${r.grade} · ${r.overall.toFixed(0)}, ranks #${r.rank} of ${r.peers} ${esc(it.cartridge)} loads in the Load Dictionary</span>`:""}
         </div>
-        <div class="hbtns"><button class="btn p hedit">Edit</button><button class="btn hinfo">All details</button><button class="btn hdup">Duplicate</button><button class="btn hshare">Share</button><button class="btn d hdel">Delete</button></div>
-        <div class="hlinks"><button class="link hdict">Open in Load Dictionary ›</button><button class="link hh2h">${esc(h2hText(c,it))}</button><button class="link hlad">Start ladder test ›</button><button class="link hrng">Add to range log ›</button></div>`:""}
+        <div class="hbtns hact"><button class="btn p hedit">Edit</button><button class="btn hinfo">All details</button><button class="btn hshare">Share</button><button class="btn hdup">Duplicate</button><button class="btn d hdel">Delete</button></div>
+        <div class="hlinks hgo"><button class="link hdict">Open in Load Dictionary ›</button><button class="link hh2h">${esc(h2hText(c,it))}</button><button class="link hlad">Start ladder test ›</button><button class="link hrng">Add to range log ›</button></div>`:""}
       </div>`;}).join("")}</div>`).join("");
     $("#hlist").querySelectorAll(".lc").forEach(el=>{
       const id=el.dataset.id,p=shown.find(([,it])=>it.rec.id===id);if(!p)return;const [c,it]=p;
