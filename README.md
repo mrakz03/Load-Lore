@@ -23,7 +23,7 @@ About 3,650 factory loads from 20 makers, in four categories (plus a Pistol Cali
 | Category | Cartridges | Loads |
 |---|---|---|
 | Centerfire Rifle | 74 | 1,506 |
-| Handgun (with .410 handgun shells) | 31 | 916 |
+| Handgun | 31 | 916 |
 | ↳ Pistol Caliber Carbine | 14 | 732 |
 | Rimfire Rifle | 7 | 128 |
 | Shotgun (10, 12, 16, 20, 28 gauge and .410 bore) | 6 | 1,120 |
