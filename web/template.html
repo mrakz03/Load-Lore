@@ -297,6 +297,28 @@ hr{border:0;border-top:1px solid var(--border);margin:10px 0}
 .note{font-size:.78rem;color:var(--muted);line-height:1.45;margin-top:8px}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.65);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:16px;z-index:10}
 .modal .card{width:100%;max-width:640px;margin:auto}
+/* printable ammo box label (Zeke, Dec 8 2026): paper is white whatever the theme, so the label itself uses black on
+   white; sizes are real inches so a printed label comes out the size it says */
+.blab{box-sizing:border-box;background:#fff;color:#000;border:1px dashed #888;overflow:hidden;font-family:Arial,Helvetica,sans-serif;line-height:1.2;display:flex;flex-direction:column;break-inside:avoid;page-break-inside:avoid}
+.blab.sm{width:3.5in;height:2in;padding:.12in .14in;font-size:7.5pt}.blab.lg{width:3.75in;height:3in;padding:.16in .18in;font-size:9pt}
+.blab .bc{font-size:1.5em;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.blab .bn{font-size:1.1em;font-weight:600;margin:1px 0 .05in;padding-bottom:.04in;border-bottom:1.5px solid #000;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.blab .bg{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:1px .08in}
+.blab .bg>b{font-weight:700;text-transform:uppercase;font-size:.82em;letter-spacing:.03em;padding-top:.1em}
+.blab .bg>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.blab .bt{margin-top:.04in;font-style:italic;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.blab .bw{margin-top:auto;display:flex;gap:.1in;padding-top:.05in}.blab .bw span{flex:1;white-space:nowrap;font-size:.85em;font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+.blab .bw i{display:inline-block;width:100%;max-width:calc(100% - 3.4em);border-bottom:1px solid #000;vertical-align:bottom;margin-left:3px}
+.blab .bf{font-size:.75em;color:#555;margin-top:.04in;display:flex;justify-content:space-between}
+.blpv{display:flex;justify-content:center;margin:14px 0;padding:14px;border-radius:10px;background:var(--surface2,var(--border));overflow:hidden}
+.blopt{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-end}.blopt .btn.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+#printsheet{display:none}
+@media print{
+  @page{margin:.35in}   /* two labels across on Letter and A4 */
+  body.printing>*:not(#printsheet){display:none!important}
+  html,body.printing{background:#fff!important}body.printing{overflow:visible!important;padding:0!important;margin:0!important;display:block!important;zoom:1!important}
+  body.printing #printsheet{display:flex;flex-wrap:wrap;gap:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
 @media(max-width:600px){   /* phones: forms fill the screen, Save / Cancel stay in view at the bottom (Zeke, Nov 19 2026) */
   .modal.full{padding:0;background:var(--surface)}
   .modal.full>.card{max-width:none;min-height:100%;margin:0;border:0;border-radius:0;padding:max(16px,env(safe-area-inset-top)) 16px 0}
@@ -1501,9 +1523,50 @@ function handInfo(c,it,edit){
     ${sec("More details",[row("Purpose",esc(it.purpose||"")),
       row("Cost",hasP?`<span class="hcost"><span>Bullet</span><span>${money(cp.b)}</span><span>Powder</span><span>${money(cp.p)}</span><span>Primer</span><span>${money(cp.pr)}</span><span>Brass${+rec.brass_reuse>1?` (÷${g(+rec.brass_reuse)} reloads)`:""}</span><span>${money(cp.br)}</span><span class="t">Per round</span><span class="t">${money(it.default_cost)}</span></span>`:it.default_cost>0?`${money(it.default_cost)} a round`:""),
       row("Notes",esc(rec.notes||""))])}
-    <div class="btns"><button class="btn p" id="hiedit">Edit</button><button class="btn" id="hiclose">Close</button></div>`,"full");
+    <div class="btns"><button class="btn p" id="hiedit">Edit</button><button class="btn" id="hiprint">Print box label</button><button class="btn" id="hiclose">Close</button></div>`,"full");
   $("#hiclose",m).onclick=close;
+  $("#hiprint",m).onclick=()=>labelDialog(c,it);
   $("#hiedit",m).onclick=()=>{close();edit();};
+}
+// a printable label to tape on an ammo box (Zeke, Dec 8 2026): the recipe from All details, with lines to write the
+// date loaded, the count and the brass on; Small 3.5 x 2 in (business card) or Large 3.75 x 3 in, two across a Letter / A4 page
+const LABEL={size:"sm",copies:1};
+function boxLabel(c,it,size){
+  const rec=it.rec,n=(v,u,d)=>+v?`${d!=null?(+v).toFixed(d):g(+v)} ${u}`:"";
+  const row=(l,v)=>v?`<b>${l}</b><span title="${esc(v)}">${esc(v)}</span>`:"";
+  const bullet=[[rec.bullet_maker,rec.bullet].filter(Boolean).join(" "),n(it.bullet_gr,"gr")].filter(Boolean).join(" · ");
+  const powder=[rec.powder,n(it.powder_gr,"gr")].filter(Boolean).join(" · ");
+  const vel=it.recipe?"Untested":[fmt0(it.muzzle_fps)+" fps",it.barrel_in?`${g(it.barrel_in)} in barrel`:""].filter(Boolean).join(" · ");
+  return `<div class="blab ${size}"><div class="bc">${esc(it.cartridge)}</div><div class="bn">${esc(it.load)}</div>
+    <div class="bg">${row("Bullet",bullet)}${row("Powder",powder)}${row("Primer",rec.primer||"")}${row("C.O.L.",n(rec.col_in,"in",3))}${row("Velocity",vel)}${size==="lg"?row("Purpose",it.purpose||""):""}</div>
+    ${size==="lg"&&rec.notes?`<div class="bt">${esc(rec.notes)}</div>`:""}
+    <div class="bw"><span>Date<i></i></span><span>Qty<i></i></span>${size==="lg"?"<span>Brass<i></i></span>":""}</div>
+    <div class="bf"><span>Handload. Not factory ammunition.</span><span>Load Lore</span></div></div>`;
+}
+function labelDialog(c,it){
+  const [m,close]=modal(`<h3 style="margin:0">Print box label</h3><p class="muted" style="margin:4px 0 0;font-size:.85rem">${esc(it.load)}</p>
+    <div class="blpv" id="blpv"></div>
+    <div class="blopt"><div><label class="l">SIZE</label><div class="btns" style="margin:0"><button class="btn" data-sz="sm">Small 3.5 × 2 in</button><button class="btn" data-sz="lg">Large 3.75 × 3 in</button></div></div>
+      <div><label class="l" for="blcp">COPIES</label><select id="blcp" style="width:auto">${[1,2,3,4,5,6,7,8,9,10].map(i=>`<option${i===LABEL.copies?" selected":""}>${i}</option>`).join("")}</select></div></div>
+    <div class="note">Print at actual size (100%, not "fit to page"), then cut on the dashed line.</div>
+    <div class="btns"><button class="btn p" id="blgo">Print</button><button class="btn" id="blclose">Close</button></div>`);
+  const draw=()=>{
+    const pv=$("#blpv",m);pv.innerHTML=boxLabel(c,it,LABEL.size);
+    const lab=pv.firstElementChild,room=pv.clientWidth-28;lab.style.zoom=lab.offsetWidth>room?(room/lab.offsetWidth).toFixed(3):"";
+    m.querySelectorAll("[data-sz]").forEach(b=>b.classList.toggle("on",b.dataset.sz===LABEL.size));
+  };
+  m.querySelectorAll("[data-sz]").forEach(b=>b.onclick=()=>{LABEL.size=b.dataset.sz;draw();});
+  $("#blcp",m).onchange=e=>{LABEL.copies=+e.target.value||1;};
+  $("#blclose",m).onclick=close;
+  $("#blgo",m).onclick=()=>{
+    const old=$("#printsheet");if(old)old.remove();
+    const sh=el(`<div id="printsheet">${boxLabel(c,it,LABEL.size).repeat(LABEL.copies)}</div>`);
+    document.body.appendChild(sh);document.body.classList.add("printing");
+    const done=()=>{sh.remove();document.body.classList.remove("printing");window.removeEventListener("afterprint",done);};
+    window.addEventListener("afterprint",done);
+    window.print();   // phones return before printing ends: the sheet stays (hidden on screen) until afterprint
+  };
+  draw();
 }
 // Restore still reads a handloads CSV (my_handloads.csv from older backups)
 function parseCSV(text){
