@@ -3,8 +3,7 @@
 The app itself (scoring, ballistics, every page) is web/template.html; this file holds what
 build_web.py hands it as DATA: the categories, themes, gun weights, barrel and twist limits,
 product lines, powders, primers, cartridge renames and the handload fields. Python standard
-library only. (Until v1.15 these lived in src/load_lore.py, the Windows / Linux desktop app, which is
-kept on the desktop branch.)
+library only.
 """
 
 import csv
@@ -18,7 +17,7 @@ APP_TITLE = "In Like Flint - Load Lore"
 
 APP_VERSION = "dev"             # the release build sets this from the git tag (v1.5 -> "1.5")
 
-# Shown on the Settings page (web too, via build_web.py); the full text is LEGAL.md
+# Shown on the Settings page (via build_web.py); the full text is LEGAL.md
 ABOUT_TEXT = ("Calculated figures are estimates from makers' published velocities, approximate BCs "
               "and prices, and a simple ballistic model. Powder charges are NOT reloading data. Always "
               "confirm with the manufacturer's data and a current load manual before shooting or "
@@ -210,13 +209,13 @@ PRODUCT_LINES = {
     "IMI": ["Razor Core"],
     "Lapua": ["Mega", "Naturalis", "Scenar", "Scenar-L"],
     "Norma": ["Bondstrike", "Golden Target", "Oryx", "Tipstrike", "Whitetail"],
-    "Nosler": ["Trophy Grade", "Ballistic Tip", "Defense", "E-Tip", "Match Grade", "Varmageddon", "Whitetail Country"],
+    "Nosler": ["Trophy Grade", "ASP", "Ballistic Tip", "Defense", "E-Tip", "Match Grade", "Varmageddon", "Whitetail Country"],
     "PMC": ["Bronze", "X-TAC"],
     "PPU": ["GROM", "Z-GROM", "Match"],
-    "Remington": ["Core-Lokt", "Core-Lokt Tipped", "Core-Lokt Copper", "Duck Club", "Express",
+    "Remington": ["Core-Lokt", "Core-Lokt Tipped", "Core-Lokt Copper", "Core-Lokt Handgun", "Duck Club", "Express",
                   "Golden Saber", "Gun Club", "HTP", "Hypersonic Steel", "Nitro 27", "Nitro Magnum",
                   "Nitro Pigeon", "Nitro Turkey", "Nitro-Steel", "Performance Wheelgun", "Premier",
-                  "Premier AccuTip", "Premier STS", "Premier TSS", "Premier Swift Scirocco",
+                  "Premier AccuTip", "Premier Long Range", "Premier STS", "Premier TSS", "Premier Swift Scirocco",
                   "Premier MatchKing", "Premier Nitro", "Premier Royal Flush", "Slugger", "UMC",
                   "Ultimate Defense", "Managed Recoil", "Managed-Recoil=Managed Recoil", "Game Loads", "Pheasant Loads",
                   "Heavy Dove", "Final Strut"],
@@ -231,6 +230,7 @@ PRODUCT_LINES = {
                    "Super Clean", "Super Pheasant", "Super Suppressed", "Super Target", "Super-X",
                    "Supreme", "USA", "USA Ready", "USA Forged", "USA Valor", "USA White",
                    "Varmint", "Varmint-X", "Wildcat", "Win1911", "WinClean", "Xpert", "Bismuth"],
+    "Weatherby": ["Select", "Select Plus"],
 }
 
 # (lowercase prefix, line it files under), longest prefix first
@@ -344,10 +344,10 @@ BARREL_MAX_IN = {
         ".416 Remington Magnum": 24,
         ".444 Marlin": 24, ".45-70 Government": 34, ".450 Bushmaster": 22, ".458 Lott": 24,
         ".458 Winchester Magnum": 24, ".50 BMG": 36, "5.45x39mm": 20, "5.56x45mm NATO": 24,
-        "6.5 Creedmoor": 28, "6.5 Grendel": 24, "6.5 PRC": 26, "6.5x55mm Swedish": 30,
+        "6.5 Creedmoor": 28, "6.5 Grendel": 24, "6.5 PRC": 26, "6.5 Weatherby RPM": 26, "6.5-300 Weatherby Magnum": 28, "6.5x55mm Swedish": 30,
         "6.8 Western": 24, "6.8mm SPC": 20, "6mm ARC": 24, "6mm Creedmoor": 28,
         "6mm Remington": 24, "7.62x39mm": 20, "7.62x51mm NATO": 26, "7.62x54mmR": 31,
-        "7mm PRC": 26, "7mm Remington Magnum": 26, "7mm STW": 26, "7mm WSM": 24,
+        "7mm PRC": 26, "7mm Remington Magnum": 26, "7mm STW": 26, "7mm Weatherby Magnum": 28, "7mm WSM": 24,
         "7mm-08 Remington": 24, "7x57mm Mauser": 30, "8x57mm Mauser": 30, "9.3x62mm": 24},
     "Rimfire Rifle": {".17 HMR": 24, ".17 Mach 2": 22, ".17 WSM": 24, ".22 LR": 28,
                       ".22 Long": 24, ".22 Short": 24, ".22 WMR": 24},
@@ -515,6 +515,9 @@ DIAMETERS = {
     ".270 Weatherby Magnum": 0.277,
     ".280 Ackley Improved": 0.284,
     "7mm Backcountry": 0.284,
+    "7mm Weatherby Magnum": 0.284,
+    "6.5 Weatherby RPM": 0.264,
+    "6.5-300 Weatherby Magnum": 0.264,
     ".300 H&H Magnum": 0.308,
     ".32-20 Winchester": 0.312,
     "8mm Remington Magnum": 0.323,
@@ -621,7 +624,5 @@ MOVED_LOADS = {
            ('3" 4 Buck · 9 pellets', 'Federal Personal Defense .410 Handgun 3" 4 Buck (9 pellets)', 181))},
 }
 
-# ---- the GitHub repo (Settings > Source code) ---- #
-UPDATE_REPO = "mrakz03/Load-Lore"
-
-REPO_PAGE = f"https://github.com/{UPDATE_REPO}"      # Settings > Source code (web too)
+# the GitHub repo (Settings > About)
+REPO_PAGE = "https://github.com/mrakz03/Load-Lore"

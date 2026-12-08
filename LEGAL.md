@@ -2,7 +2,7 @@
 
 In Like Flint - Load Lore is free software under the MIT License (see LICENSE).
 This page covers the disclaimer, trademarks, where the load data comes from, and
-the licenses of the software bundled in the release builds.
+the licenses of the software it uses.
 
 ## Disclaimer
 
@@ -43,7 +43,7 @@ from their 2026 catalogs, websites and retailer listings and entered by hand as 
 Ballistic coefficients marked "partial" or "approx", prices and powder charges
 are estimates made for this app. No catalog text, photos or logos are included.
 
-## Third-party software in the release builds
+## Third-party software
 
 The web app uses no third-party code (its build script uses only the Python standard library).
 

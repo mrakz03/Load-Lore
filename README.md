@@ -53,7 +53,7 @@ Look up every load for a cartridge, graded and ranked.
   - **your price**: type what you actually pay per round and the cost grade updates;
   - **+ Head to Head** to add the load to your head-head comparison;
   - **Share** to send someone a link that opens the same load (nothing is uploaded: the link holds it).
-- **Favorites.** Tap the star on any load to keep it on your Favorite loads page.
+- **Favorites.** Tap the star on any load to keep it on your Favorite loads page (under Loads), grouped by cartridge with its figures one click away.
 
 ### Head to Head
 Compare 2 to 5 loads side by side, from any cartridge or category (a .308 against a 6.5 Creedmoor, or a 12 gauge slug against a .30-30).
@@ -65,17 +65,16 @@ Compare 2 to 5 loads side by side, from any cartridge or category (a .308 agains
 - **Share this comparison** makes a link that opens the same comparison.
 
 ### My Bench
-Your own things in one place: Handloads, Ladder tests and Favorite loads.
+Your own things in one place: Handloads, Ladder tests and Range log.
 
 **Handloads**: keep your own loads and see how they compare with factory ammo of the same cartridge.
-- **+ New handload**: pick the cartridge (or add one that isn't listed), the bullet maker and bullet (from the built-in library of over 1,300 bullets, or your own), powder, primer, charge, C.O.L., velocity and barrel length. Purpose, cost and notes are optional.
-- Edit, duplicate or delete handloads, see them listed with the factory loads in the Load Dictionary, put them head to head, or share one as a link.
+- **+ New handload**: pick the cartridge (or add one that isn't listed), the bullet maker and bullet (from the built-in library of over 1,400 bullets, or your own), powder, primer, charge, C.O.L., velocity and barrel length. Purpose, cost and notes are optional.
+- **Not fired yet?** Leave the velocity empty: the load is saved as **Untested**. Once you log it on the Range log, its average speed is used.
+- Open a handload to see a summary, or **All details** for every saved figure. **More** has the rest: print a box label for your ammo box, share it as a link, duplicate it, open it in the Load Dictionary, put it head to head, start a ladder test from it, add it to your range log, or delete it.
 
 **Ladder tests**: record the velocities (and group sizes) of each powder charge in a ladder. The app shows each charge's average, SD and ES on a chart, points out the flattest spot and the most consistent charge, and turns the charge you pick into a handload. **Share** sends a test as a link.
 
 **Range log**: log a range trip for any load (a factory load or one of your handloads): date, firearm, barrel, distance, each shot's chronograph velocity and your group sizes. The app shows the average, SD and ES, the groups in MOA, and how far your speeds are from the load's listed speed (for your barrel length, when you give one). An entry can be shared as a link too.
-
-**Favorite loads**: every load you starred, grouped by cartridge, with its figures one click away.
 
 The app does not check pressure or safety. Always follow a published load manual.
 
@@ -99,12 +98,8 @@ Each factor is scored against the typical (median) load of the same cartridge: t
 
 <br> 
 
-## Download and install
-The easiest way is the web version at **[loadlore.net](https://loadlore.net)**: it runs in any browser, on a computer or phone, and is always up to date. Your handloads and settings stay in that browser (use **Sync**, or **Back up** in Settings, to move them).
-
-**Used the Windows or Linux app?** Its last updates were v1.14.x (Nov 2026); everything it did is on the website. Your copy keeps working, but gets no new loads. To move your handloads, press **Back up** in its Handloads tab, then **Restore** in loadlore.net's Settings and choose that file. Saved prices and settings don't carry over. The desktop app's code is kept on the [`desktop` branch](https://github.com/mrakz03/Load-Lore/tree/desktop).
-
-**Used the Android test app?** It ended in Nov 2026 too: open loadlore.net in your phone's browser instead (Back up in the app, then Restore on the site, moves your handloads). Its code is kept on the [`android` branch](https://github.com/mrakz03/Load-Lore/tree/android).
+## Use it
+Open **[loadlore.net](https://loadlore.net)**: it runs in any browser, on a computer or phone, with nothing to install, and is always up to date. Your handloads and settings stay in that browser (use **Sync**, or **Back up** in Settings, to move them).
 
 <br>
 
