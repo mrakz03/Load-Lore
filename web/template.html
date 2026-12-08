@@ -162,8 +162,8 @@ button.hgh{cursor:pointer}.hgh .chev{color:var(--muted);font-weight:400}
   :is(#lres,#hlist .lgrid,#flist .lgrid) .lc .top,#hlist .lc .st,#flist .lc .st{display:none}
   #hlist .lgrid{margin:0 0 6px}#hlist .lc.hl:not(.open){box-shadow:none}
   #hlist .lgrid .lc .trow>.bp{text-align:left;white-space:normal;color:var(--muted)}
-  #hlist .lc>.hdet,#hlist .lc>.hbtns,#hlist .lc>.hlinks{grid-column:1/-1}
-  #hlist .lc>.hdet{margin:10px 0 0;max-width:760px}#hlist .lc>.hlinks{margin-bottom:6px}
+  #hlist .lc>.hdet,#hlist .lc>.hbtns{grid-column:1/-1}
+  #hlist .lc>.hdet{margin:10px 0 0;max-width:760px}#hlist .lc>.hbtns{margin-bottom:6px}
   :is(#lres,#hlist .lgrid,#flist .lgrid) .lc .trow>span{text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap}
   :is(#lres,#hlist .lgrid,#flist .lgrid) .lc .trow>.ln{text-align:left;white-space:normal;font-weight:600;line-height:1.3}
   :is(#lres,#hlist .lgrid,#flist .lgrid) .lc .trow .wt{white-space:nowrap}
@@ -474,7 +474,14 @@ button.lcart.ph{color:var(--muted)}.gpr{margin-top:14px}button.lcart:focus-visib
 .hcost .t{border-top:1px solid var(--border);padding-top:3px;font-weight:800}
 .hshr{margin-left:auto}.hshr:empty{display:none}.shrow{display:none;justify-content:flex-end;margin-top:14px}
 @media(max-width:600px){.hshr{display:none}.shrow{display:flex}}.hshr .btn{padding:9px 14px;font-size:.85rem}
-.hlinks{display:flex;gap:4px 18px;flex-wrap:wrap;margin-top:4px}
+/* an opened handload (Zeke, Dec 8 2026): Edit, All details and a "More" menu holding the rest */
+.hmore{display:flex}.hmore .hmb{width:100%}.hmb span{font-size:.75em;margin-left:2px}
+.hmenu{position:fixed;z-index:30;min-width:230px;background:var(--surface);border:1px solid var(--border);border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.45);padding:6px;display:flex;flex-direction:column}
+.hmenu button{background:none;border:0;border-radius:6px;color:var(--text);font:inherit;font-size:.9rem;font-weight:600;text-align:left;padding:10px 12px;cursor:pointer;white-space:nowrap}
+.hmenu button:hover,.hmenu button:focus-visible{background:var(--surface2);outline:none}
+.hmenu button.d{color:var(--danger)}
+.hmenu hr{border:0;border-top:1px solid var(--border);margin:5px 4px}
+@media(max-width:600px){.hact{display:grid;grid-template-columns:repeat(3,1fr)}.hact .btn{padding:9px 6px}}   /* phones: the three buttons share one row */
 .hempty{margin-top:18px;text-align:center;padding:28px 18px}
 .links{align-items:center;gap:8px}.links .link.m{white-space:nowrap}
 .lright{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:flex-end}
@@ -1475,13 +1482,25 @@ function showHand(openId){
           ${rec.notes?`<span>Notes</span><span style="font-weight:500">${esc(rec.notes)}</span>`:""}
           ${GRADES&&r?`<span>Grade</span><span style="font-weight:500">${r.grade} · ${r.overall.toFixed(0)}, ranks #${r.rank} of ${r.peers} ${esc(it.cartridge)} loads in the Load Dictionary</span>`:""}
         </div>
-        <div class="hbtns"><button class="btn p hedit">Edit</button><button class="btn hinfo">All details</button><button class="btn hdup">Duplicate</button>${it.recipe?"":`<button class="btn hshare">Share</button>`}<button class="btn d hdel">Delete</button></div>
-        <div class="hlinks">${it.recipe?"":`<button class="link hdict">Open in Load Dictionary ›</button><button class="link hh2h">${esc(h2hText(c,it))}</button>`}<button class="link hlad">Start ladder test ›</button><button class="link hrng">Add to range log ›</button></div>`:""}
+        <div class="hbtns hact"><button class="btn p hedit">Edit</button><button class="btn hinfo">All details</button><div class="hmore"><button class="btn hmb" aria-haspopup="menu" aria-expanded="false">More <span aria-hidden="true">▾</span></button><div class="hmenu hidden" role="menu">
+          ${it.recipe?"":`<button role="menuitem" class="hshare">Share</button>`}<button role="menuitem" class="hdup">Duplicate</button><hr>
+          ${it.recipe?"":`<button role="menuitem" class="hdict">Open in Load Dictionary</button><button role="menuitem" class="hh2h">${esc(h2hText(c,it))}</button>`}<button role="menuitem" class="hlad">Start ladder test</button><button role="menuitem" class="hrng">Add to range log</button><hr>
+          <button role="menuitem" class="d hdel">Delete</button></div></div></div>`:""}
       </div>`;}).join("")}</div>`).join("");
     $("#hlist").querySelectorAll(".lc").forEach(el=>{
       const id=el.dataset.id,p=shown.find(([,it])=>it.rec.id===id);if(!p)return;const [c,it]=p;
-      el.onclick=e=>{if(e.target.closest(".hbtns,.hlinks"))return;H.open=H.open===id?null:id;draw();};
+      el.onclick=e=>{if(e.target.closest(".hbtns"))return;H.open=H.open===id?null:id;draw();};
       if(H.open!==id)return;
+      // "More" menu (Zeke, Dec 8 2026: fewer buttons on the card); a pick or a click / tap outside closes it
+      const mb=el.querySelector(".hmb"),menu=el.querySelector(".hmenu");
+      mb.onclick=()=>{const open=menu.classList.contains("hidden");hideHandMenus();if(!open)return;
+        // fixed to the window (the PC table scrolls sideways, so it would cut off a menu inside it), under the
+        // button, or over it when there's no room below (phones: above the tab bar); right edges line up on phones
+        menu.classList.remove("hidden");mb.setAttribute("aria-expanded","true");
+        const b=mb.getBoundingClientRect(),h=menu.offsetHeight,w=menu.offsetWidth,room=innerHeight-(innerWidth<900?80:12);
+        menu.style.left=Math.max(8,innerWidth<=600?b.right-w:Math.min(b.left,innerWidth-w-8))+"px";
+        menu.style.top=(b.bottom+6+h>room&&b.top-6-h>8?b.top-6-h:b.bottom+6)+"px";};
+      menu.addEventListener("click",()=>hideHandMenus());
       el.querySelector(".hedit").onclick=()=>handDialog(rows.find(x=>x.id===id),r=>{H.open=r.id;draw();});
       el.querySelector(".hinfo").onclick=()=>handInfo(c,it,()=>handDialog(rows.find(x=>x.id===id),r=>{H.open=r.id;draw();}));
       el.querySelector(".hdup").onclick=()=>{const all2=readHand(),n=Object.assign({},it.rec,{id:newHid(),name:(it.rec.name||it.load)+" (copy)"});all2.push(n);writeHand(all2);H.open=n.id;draw();};
@@ -1508,6 +1527,10 @@ function showHand(openId){
 }
 // every saved field of a handload on one page (Zeke, Dec 5 2026: the card shows a summary), in the form's sections;
 // a row is left out when its box was left empty
+function hideHandMenus(){document.querySelectorAll(".hmenu").forEach(m=>m.classList.add("hidden"));document.querySelectorAll(".hmb").forEach(b=>b.setAttribute("aria-expanded","false"));}
+document.addEventListener("mousedown",e=>{if(!e.target.closest(".hmore"))hideHandMenus();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")hideHandMenus();});
+addEventListener("scroll",()=>hideHandMenus(),true);addEventListener("resize",()=>hideHandMenus());
 function handInfo(c,it,edit){
   const rec=it.rec,r=handGrade(c,it),cp=costParts(rec),hasP=cp.b||cp.p||cp.pr||cp.br;
   const row=(l,v)=>v===""||v==null?"":`<span>${l}</span><span>${v}</span>`;

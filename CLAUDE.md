@@ -219,7 +219,9 @@ into web/www.
   use one Load Lore backup file, load_lore_backup_<date>.json {app, v:1, saved, hand, ladders, range} (backupData);
   Restore (restoreText) takes it or a my_handloads.csv (older backups, the old desktop app: mergeHand -> mergeHandRows),
   same id replaced, new added (mergeList for ladder tests / range log); Save file or Copy.
-  An opened handload's links (web) end with "Start ladder test ›" (Zeke, Nov 17 2026): a new ladder test
+  An opened handload (Handloads tab; Zeke, Dec 8 2026: too many buttons) shows Edit, All details and a "More ▾" menu
+  (.hmenu, fixed to the window so the PC table doesn't cut it off; hideHandMenus) with Share, Duplicate, Open in Load
+  Dictionary, Head to Head, Start ladder test, Add to range log and Delete (red, last). Its "Start ladder test" (Zeke, Nov 17 2026): a new ladder test
   filled in from it like the ladder form's "Copy from a handload" (ladderDialog(..., from); no charge copied).
   The form's cost parts sit in a drop-down (Zeke, Nov 2 2026: web details.hcd, now "More details";
   desktop cost_toggle / show_cost), closed unless the handload already has a cost.
