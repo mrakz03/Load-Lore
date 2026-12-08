@@ -219,7 +219,9 @@ into web/www.
   use one Load Lore backup file, load_lore_backup_<date>.json {app, v:1, saved, hand, ladders, range} (backupData);
   Restore (restoreText) takes it or a my_handloads.csv (older backups, the old desktop app: mergeHand -> mergeHandRows),
   same id replaced, new added (mergeList for ladder tests / range log); Save file or Copy.
-  An opened handload (Handloads tab; Zeke, Dec 8 2026: too many buttons) shows Edit, All details and a "More ▾" menu
+  An opened handload (Handloads tab; Zeke, Dec 8 2026) is a summary (.hdet.hsum): bullet + weight, powder + charge, primer,
+  C.O.L., velocity, purpose, cost a round, notes, grade; label / value pairs two to a row on PC. Diameter, BC and the cost
+  breakdown are only in All details (Zeke: give All details a purpose). Too many buttons (Zeke, Dec 8 2026), so it shows Edit, All details and a "More ▾" menu
   (.hmenu, fixed to the window so the PC table doesn't cut it off; hideHandMenus) with Print box label, Share, Duplicate, Open in Load
   Dictionary, Head to Head, Start ladder test, Add to range log and Delete (red, last). Its "Start ladder test" (Zeke, Nov 17 2026): a new ladder test
   filled in from it like the ladder form's "Copy from a handload" (ladderDialog(..., from); no charge copied).
