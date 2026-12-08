@@ -1474,7 +1474,7 @@ function showHand(openId){
         ${GRADES&&r?`<div class="sc">${badge(r.grade)}<span class="n">#${r.rank} of ${r.peers}</span></div>`:""}</div>
         <div class="trow"><span class="ln">${esc(it.load)}${it.recipe?`<span class="chip unt">Untested</span>`:""}</span><span class="bp">${esc(bullet)} · ${g(it.bullet_gr)} gr</span><span class="bp">${esc(rec.powder||"—")} · ${g(it.powder_gr)} gr</span>${r?`<span>${fmt0(r.st.velocity)} fps</span><span>${fmt0(r.st.energy)} ft-lbs</span><span>${money(r.st.cost)}</span>${GRADES?`<span>${badge(r.grade)}</span>`:""}`:`<span>—</span><span>—</span><span>${money(it.default_cost||null)}</span>${GRADES?"<span>—</span>":""}`}</div>
         ${r?`<div class="st" style="margin-left:0"><span><b>${fmt0(r.st.velocity)}</b> fps</span><span><b>${fmt0(r.st.energy)}</b> ft-lbs</span><span>${r.st.cost==null?"no cost given":`<b>${money(r.st.cost)}</b> a round`}</span><span>at ${g(r.dist)} yd</span></div>`
-          :`<div class="st" style="margin-left:0"><span class="chip unt" style="margin-left:0">Untested</span><span class="muted">add its velocity once you've fired it to see figures</span></div>`}
+          :`<div class="st" style="margin-left:0"><span class="chip unt" style="margin-left:0">Untested</span></div>`}
         ${open?`<div class="hdet hsum">
           <span>Bullet</span><span>${esc(bullet)} · ${g(it.bullet_gr)} gr</span>
           <span>Powder</span><span>${rec.powder?esc(rec.powder)+" · ":""}${g(it.powder_gr)} gr</span>
