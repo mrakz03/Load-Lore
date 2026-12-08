@@ -268,7 +268,7 @@ into web/www.
   pickSheet too (sheetSelect puts a clear button over a <select>; powder: powderBox); pickSheet over a dialog hands the back button back to the dialog when it closes.
 - Box labels (Dec 8 2026, Zeke): an opened handload's More menu has "Print box label" first (Zeke, Dec 8 2026: moved there from All details) (labelDialog / boxLabel): a label to
   tape on an ammo box: cartridge, load name, bullet, powder, primer, C.O.L., velocity (or Untested), write-in Date /
-  Qty lines (Large adds purpose, notes and Brass). Small 3.5 x 2 in or Large 3.75 x 3 in (two across Letter and A4 at
+  Qty lines (Large adds purpose, notes and Brass); an untested load gets a write-in Velocity line. Small 3.5 x 2 in or Large 3.75 x 3 in (two across Letter and A4 at
   @page .35 in), 1-10 copies. Printing puts #printsheet in body and body.printing hides everything else in @media print.
   The label is black on white (paper), the one place colours are fixed.
 - Sync between devices (Nov 16 2026, Zeke; web only): Settings > Data > "Sync" (syncDialog)

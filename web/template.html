@@ -307,7 +307,8 @@ hr{border:0;border-top:1px solid var(--border);margin:10px 0}
 .blab .bg>b{font-weight:700;text-transform:uppercase;font-size:.82em;letter-spacing:.03em}
 .blab .bg>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .blab .bt{margin-top:.04in;font-style:italic;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.blab .bw{display:flex;gap:.1in;padding-top:.05in}.blab .bw span{flex:1;display:flex;min-width:0;white-space:nowrap;font-size:.85em;font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+.blab .bw{display:flex;gap:.1in;padding-top:.2in}   /* room to write above the lines (Zeke) */
+.blab .bvl i{display:inline-block;width:1.1in;height:.9em;border-bottom:1px solid #000;margin-right:3px}.blab .bw span{flex:1;display:flex;min-width:0;white-space:nowrap;font-size:.85em;font-weight:700;text-transform:uppercase;letter-spacing:.03em}
 .blab .bw i{flex:1;min-width:0;border-bottom:1px solid #000;margin-left:3px}
 .blab .bf{font-size:.75em;color:#555;margin-top:.04in;display:flex;justify-content:space-between}
 .blpv{display:flex;justify-content:center;margin:14px 0;padding:14px;border-radius:10px;background:var(--surface2,var(--border));overflow:hidden}
@@ -1559,9 +1560,10 @@ function boxLabel(c,it,size){
   const row=(l,v)=>v?`<b>${l}</b><span title="${esc(v)}">${esc(v)}</span>`:"";
   const bullet=[[rec.bullet_maker==="Other"?"":rec.bullet_maker,rec.bullet].filter(Boolean).join(" "),n(it.bullet_gr,"gr")].filter(Boolean).join(" · ");
   const powder=[rec.powder,n(it.powder_gr,"gr")].filter(Boolean).join(" · ");
-  const vel=it.recipe?"Untested":[fmt0(it.muzzle_fps)+" fps",it.barrel_in?`${g(it.barrel_in)} in barrel`:""].filter(Boolean).join(" · ");
+  // untested: a line to write the chronographed speed on (Zeke, Dec 8 2026)
+  const vel=it.recipe?"":[fmt0(it.muzzle_fps)+" fps",it.barrel_in?`${g(it.barrel_in)} in barrel`:""].filter(Boolean).join(" · ");
   return `<div class="blab ${size}"><div class="bc">${esc(it.cartridge)}</div><div class="bn">${esc(it.load)}</div>
-    <div class="bg">${row("Bullet",bullet)}${row("Powder",powder)}${row("Primer",rec.primer||"")}${row("C.O.L.",n(rec.col_in,"in",3))}${row("Velocity",vel)}${size==="lg"?row("Purpose",it.purpose||""):""}</div>
+    <div class="bg">${row("Bullet",bullet)}${row("Powder",powder)}${row("Primer",rec.primer||"")}${row("C.O.L.",n(rec.col_in,"in",3))}${it.recipe?`<b>Velocity</b><span class="bvl"><i></i> fps${it.barrel_in?` · ${g(it.barrel_in)} in barrel`:""}</span>`:row("Velocity",vel)}${size==="lg"?row("Purpose",it.purpose||""):""}</div>
     ${size==="lg"&&rec.notes?`<div class="bt">${esc(rec.notes)}</div>`:""}
     <div class="bw"><span>Date<i></i></span><span>Qty<i></i></span>${size==="lg"?"<span>Brass<i></i></span>":""}</div>
     <div class="bf"><span>Handload. Not factory ammunition.</span><span>Load Lore</span></div></div>`;
