@@ -248,7 +248,7 @@ into web/www.
   Bullet (Maker #hbmk + Bullet #hbs search boxes, Zeke asked for two: Maker lists makers with a fitting library
   bullet, Bullet that maker's fitting bullets, or every maker's under headings while no maker is picked; picking
   fills weight / diameter / BC; each list ends with "Other" (Zeke), which opens an optional name box under it
-  (#hbmo / #hbno, makerNow / bulletNow); an Other maker's bullet is Other too; replaced Bullet maker /
+  (#hbmo / #hbno, makerNow / bulletNow); an Other maker's bullet is Other too, its Bullet box greyed out and opening nothing (Zeke, Dec 8 2026); replaced Bullet maker /
   library / Other maker / Bullet name),
   Powder and seating (powder, charge, C.O.L.), Velocity (velocity, barrel, with grey .fhint notes "from manual or
   chrono" / "manual's test barrel or yours"), then a "More details (purpose, cost, notes)" drop-down (details.hcd; its Cost part is a .hsec heading like the others),
