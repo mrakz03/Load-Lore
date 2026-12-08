@@ -255,6 +255,15 @@ into web/www.
   A "Clear" button after Save / Cancel (Zeke, Nov 8 2026: web #hclear -> fill({}), desktop clear())
   empties every box after a yes / no confirmation and keeps the form open (an edited handload keeps
   its id, so Save changes still replaces it).
+  Velocity is optional (Zeke, Dec 8 2026: save a load before it's fired; manuals often print only start / max
+  velocities): the Velocity section has "Manual velocity (optional)" MIN / MAX (FPS) boxes (fps_min / fps_max, last
+  HANDLOAD_FIELDS columns). handItem picks the speed: the typed Velocity first, else the newest range log entry with
+  shots for that handload (vsrc "range", its barrel), else the middle of the manual range (it.untested, vlo / vhi:
+  "Untested" chip, velocity / energy shown low – high (velTxt / nrgTxt / figRange), the ballistic table's cells too,
+  grade from the middle with a grey "est." (estTag), H2H names say "untested"), else none (it.recipe: "No velocity
+  yet", no figures or grade; withFigs keeps it out of the dictionary, Head to Head and favorites, but the Handloads
+  tab, range log and ladder tests list it; no Share / Open in Load Dictionary). A range entry for a handload whose
+  speed comes from the range log is compared with its manual range's middle, never itself (listedOf).
   The cost is optional (Zeke, Nov 7 2026): a handload saved without one keeps cost 0 / blank, shows
   "—" for price (money / money()), sorts after priced loads, and is graded without the cost factor
   (relative_scores / relativeScores leave a None / null factor out of that load's weighted average;
