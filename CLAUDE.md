@@ -234,13 +234,10 @@ into web/www.
   in load_lore.py, web DATA.primer_brands; names hold maker + number + size, e.g. "CCI 400 Small Rifle"; another can
   be typed). Shown in the opened handload, searched, on the ladder form (copied both ways), carried by backups, sync
   and share (they use HAND_FIELDS / whole rows). The desktop form has no box but keeps col_in / primer on save.
-  Charge range (Zeke, Dec 5 2026): optional "powder_min" / "powder_max" (the last two HANDLOAD_FIELDS columns, gr) in a
-  "Charge range (optional)" section of More details (MIN / MAX CHARGE (GR); min <= max), the manual's start and max, for
-  reference; shown only in All details (chargeRange), not on the card (Zeke). "All details" (Zeke, Dec 5 2026: handInfo) is a
+  No charge range (Zeke, Dec 8 2026: a Dec 5 min / max charge section was removed; a ladder test takes its own charges).
+  "All details" (Zeke, Dec 5 2026: handInfo) is a
   button after Edit on an opened handload: a dialog (full screen on phones) with every saved field in the form's sections
-  (Figures at the dictionary distance, Bullet, Powder primer and seating, Velocity, More details; empty boxes left out), Edit / Close. A new ladder test copied from a handload with
-  both fills its charges: first = min, step = the smallest of 0.1 / 0.2 / 0.3 / 0.5 / 1 / 2 gr giving at most 10 charges,
-  never past max (min alone fills just the first charge). Carried by backups, sync and share (whole rows / HAND_FIELDS).
+  (Figures at the dictionary distance, Bullet, Powder primer and seating, Velocity, More details; empty boxes left out), Edit / Close.
   The Handloads page has a "Sync" button beside "+ New handload" (Zeke, Nov 17 2026), the same syncDialog as
   Settings > Data, with "Synced 5 min ago" beside it once this device syncs.
   Tidy form (Zeke, Nov 16 2026, web): Load name, Cartridge, then sections (.hsec, small heading + thin line):
@@ -255,15 +252,12 @@ into web/www.
   A "Clear" button after Save / Cancel (Zeke, Nov 8 2026: web #hclear -> fill({}), desktop clear())
   empties every box after a yes / no confirmation and keeps the form open (an edited handload keeps
   its id, so Save changes still replaces it).
-  Velocity is optional (Zeke, Dec 8 2026: save a load before it's fired; manuals often print only start / max
-  velocities): the Velocity section has "Manual velocity (optional)" MIN / MAX (FPS) boxes (fps_min / fps_max, last
-  HANDLOAD_FIELDS columns). handItem picks the speed: the typed Velocity first, else the newest range log entry with
-  shots for that handload (vsrc "range", its barrel), else the middle of the manual range (it.untested, vlo / vhi:
-  "Untested" chip, velocity / energy shown low – high (velTxt / nrgTxt / figRange), the ballistic table's cells too,
-  grade from the middle with a grey "est." (estTag), H2H names say "untested"), else none (it.recipe: "No velocity
-  yet", no figures or grade; withFigs keeps it out of the dictionary, Head to Head and favorites, but the Handloads
-  tab, range log and ladder tests list it; no Share / Open in Load Dictionary). A range entry for a handload whose
-  speed comes from the range log is compared with its manual range's middle, never itself (listedOf).
+  Velocity is optional (Zeke, Dec 8 2026: save a load before it's fired; "leave empty if untested"; a first try with
+  manual min / max velocity boxes was dropped the same day). handItem picks the speed: the typed Velocity, else the
+  newest range log entry with shots for that handload (vsrc "range", its barrel; velSrc says so), else none
+  (it.recipe: an "Untested" chip, no figures or grade; withFigs keeps it out of the dictionary, Head to Head and
+  favorites, but the Handloads tab, range log and ladder tests list it; no Share / Open in Load Dictionary). A range
+  entry for a handload whose speed comes from the range log isn't compared with a listed speed (listedOf).
   The cost is optional (Zeke, Nov 7 2026): a handload saved without one keeps cost 0 / blank, shows
   "—" for price (money / money()), sorts after priced loads, and is graded without the cost factor
   (relative_scores / relativeScores leave a None / null factor out of that load's weighted average;
