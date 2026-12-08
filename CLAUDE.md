@@ -220,7 +220,7 @@ into web/www.
   Restore (restoreText) takes it or a my_handloads.csv (older backups, the old desktop app: mergeHand -> mergeHandRows),
   same id replaced, new added (mergeList for ladder tests / range log); Save file or Copy.
   An opened handload (Handloads tab; Zeke, Dec 8 2026: too many buttons) shows Edit, All details and a "More ▾" menu
-  (.hmenu, fixed to the window so the PC table doesn't cut it off; hideHandMenus) with Share, Duplicate, Open in Load
+  (.hmenu, fixed to the window so the PC table doesn't cut it off; hideHandMenus) with Print box label, Share, Duplicate, Open in Load
   Dictionary, Head to Head, Start ladder test, Add to range log and Delete (red, last). Its "Start ladder test" (Zeke, Nov 17 2026): a new ladder test
   filled in from it like the ladder form's "Copy from a handload" (ladderDialog(..., from); no charge copied).
   The form's cost parts sit in a drop-down (Zeke, Nov 2 2026: web details.hcd, now "More details";
@@ -266,7 +266,7 @@ into web/www.
   other loads' grades are unchanged). Head to Head leaves cost out of its keys ("no cost given").
   On touch screens the form's pickers (cartridge, bullet, powder, purpose) open
   pickSheet too (sheetSelect puts a clear button over a <select>; powder: powderBox); pickSheet over a dialog hands the back button back to the dialog when it closes.
-- Box labels (Dec 8 2026, Zeke): All details (handInfo) has "Print box label" (labelDialog / boxLabel): a label to
+- Box labels (Dec 8 2026, Zeke): an opened handload's More menu has "Print box label" first (Zeke, Dec 8 2026: moved there from All details) (labelDialog / boxLabel): a label to
   tape on an ammo box: cartridge, load name, bullet, powder, primer, C.O.L., velocity (or Untested), write-in Date /
   Qty lines (Large adds purpose, notes and Brass). Small 3.5 x 2 in or Large 3.75 x 3 in (two across Letter and A4 at
   @page .35 in), 1-10 copies. Printing puts #printsheet in body and body.printing hides everything else in @media print.

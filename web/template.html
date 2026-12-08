@@ -1483,7 +1483,7 @@ function showHand(openId){
           ${GRADES&&r?`<span>Grade</span><span style="font-weight:500">${r.grade} · ${r.overall.toFixed(0)}, ranks #${r.rank} of ${r.peers} ${esc(it.cartridge)} loads in the Load Dictionary</span>`:""}
         </div>
         <div class="hbtns hact"><button class="btn p hedit">Edit</button><button class="btn hinfo">All details</button><div class="hmore"><button class="btn hmb" aria-haspopup="menu" aria-expanded="false">More <span aria-hidden="true">▾</span></button><div class="hmenu hidden" role="menu">
-          ${it.recipe?"":`<button role="menuitem" class="hshare">Share</button>`}<button role="menuitem" class="hdup">Duplicate</button><hr>
+          <button role="menuitem" class="hprint">Print box label</button>${it.recipe?"":`<button role="menuitem" class="hshare">Share</button>`}<button role="menuitem" class="hdup">Duplicate</button><hr>
           ${it.recipe?"":`<button role="menuitem" class="hdict">Open in Load Dictionary</button><button role="menuitem" class="hh2h">${esc(h2hText(c,it))}</button>`}<button role="menuitem" class="hlad">Start ladder test</button><button role="menuitem" class="hrng">Add to range log</button><hr>
           <button role="menuitem" class="d hdel">Delete</button></div></div></div>`:""}
       </div>`;}).join("")}</div>`).join("");
@@ -1503,6 +1503,7 @@ function showHand(openId){
       menu.addEventListener("click",()=>hideHandMenus());
       el.querySelector(".hedit").onclick=()=>handDialog(rows.find(x=>x.id===id),r=>{H.open=r.id;draw();});
       el.querySelector(".hinfo").onclick=()=>handInfo(c,it,()=>handDialog(rows.find(x=>x.id===id),r=>{H.open=r.id;draw();}));
+      el.querySelector(".hprint").onclick=()=>labelDialog(c,it);
       el.querySelector(".hdup").onclick=()=>{const all2=readHand(),n=Object.assign({},it.rec,{id:newHid(),name:(it.rec.name||it.load)+" (copy)"});all2.push(n);writeHand(all2);H.open=n.id;draw();};
       el.querySelector(".hdel").onclick=()=>{if(!confirm(`Delete "${it.label}"?`))return;writeHand(readHand().filter(x=>x.id!==id));const k=pickKey(c,it),i=H2H.indexOf(k);if(i>=0)H2H.splice(0,H2H.length,...H2H.filter(x=>x!==k));H.open=null;draw();};
       if(!it.recipe){
@@ -1546,9 +1547,8 @@ function handInfo(c,it,edit){
     ${sec("More details",[row("Purpose",esc(it.purpose||"")),
       row("Cost",hasP?`<span class="hcost"><span>Bullet</span><span>${money(cp.b)}</span><span>Powder</span><span>${money(cp.p)}</span><span>Primer</span><span>${money(cp.pr)}</span><span>Brass${+rec.brass_reuse>1?` (÷${g(+rec.brass_reuse)} reloads)`:""}</span><span>${money(cp.br)}</span><span class="t">Per round</span><span class="t">${money(it.default_cost)}</span></span>`:it.default_cost>0?`${money(it.default_cost)} a round`:""),
       row("Notes",esc(rec.notes||""))])}
-    <div class="btns"><button class="btn p" id="hiedit">Edit</button><button class="btn" id="hiprint">Print box label</button><button class="btn" id="hiclose">Close</button></div>`,"full");
+    <div class="btns"><button class="btn p" id="hiedit">Edit</button><button class="btn" id="hiclose">Close</button></div>`,"full");
   $("#hiclose",m).onclick=close;
-  $("#hiprint",m).onclick=()=>labelDialog(c,it);
   $("#hiedit",m).onclick=()=>{close();edit();};
 }
 // a printable label to tape on an ammo box (Zeke, Dec 8 2026): the recipe from All details, with lines to write the
