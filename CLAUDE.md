@@ -219,7 +219,9 @@ into web/www.
   use one Load Lore backup file, load_lore_backup_<date>.json {app, v:1, saved, hand, ladders, range} (backupData);
   Restore (restoreText) takes it or a my_handloads.csv (older backups, the old desktop app: mergeHand -> mergeHandRows),
   same id replaced, new added (mergeList for ladder tests / range log); Save file or Copy.
-  An opened handload's links (web) end with "Start ladder test ›" (Zeke, Nov 17 2026): a new ladder test
+  An opened handload (Handloads tab; Zeke, Dec 8 2026: too many buttons) shows Edit, All details and a "More ▾" menu
+  (.hmenu, fixed to the window so the PC table doesn't cut it off; hideHandMenus) with Share, Duplicate, Open in Load
+  Dictionary, Head to Head, Start ladder test, Add to range log and Delete (red, last). Its "Start ladder test" (Zeke, Nov 17 2026): a new ladder test
   filled in from it like the ladder form's "Copy from a handload" (ladderDialog(..., from); no charge copied).
   The form's cost parts sit in a drop-down (Zeke, Nov 2 2026: web details.hcd, now "More details";
   desktop cost_toggle / show_cost), closed unless the handload already has a cost.
@@ -234,13 +236,10 @@ into web/www.
   in load_lore.py, web DATA.primer_brands; names hold maker + number + size, e.g. "CCI 400 Small Rifle"; another can
   be typed). Shown in the opened handload, searched, on the ladder form (copied both ways), carried by backups, sync
   and share (they use HAND_FIELDS / whole rows). The desktop form has no box but keeps col_in / primer on save.
-  Charge range (Zeke, Dec 5 2026): optional "powder_min" / "powder_max" (the last two HANDLOAD_FIELDS columns, gr) in a
-  "Charge range (optional)" section of More details (MIN / MAX CHARGE (GR); min <= max), the manual's start and max, for
-  reference; shown only in All details (chargeRange), not on the card (Zeke). "All details" (Zeke, Dec 5 2026: handInfo) is a
+  No charge range (Zeke, Dec 8 2026: a Dec 5 min / max charge section was removed; a ladder test takes its own charges).
+  "All details" (Zeke, Dec 5 2026: handInfo) is a
   button after Edit on an opened handload: a dialog (full screen on phones) with every saved field in the form's sections
-  (Figures at the dictionary distance, Bullet, Powder primer and seating, Velocity, More details; empty boxes left out), Edit / Close. A new ladder test copied from a handload with
-  both fills its charges: first = min, step = the smallest of 0.1 / 0.2 / 0.3 / 0.5 / 1 / 2 gr giving at most 10 charges,
-  never past max (min alone fills just the first charge). Carried by backups, sync and share (whole rows / HAND_FIELDS).
+  (Figures at the dictionary distance, Bullet, Powder primer and seating, Velocity, More details; empty boxes left out), Edit / Close.
   The Handloads page has a "Sync" button beside "+ New handload" (Zeke, Nov 17 2026), the same syncDialog as
   Settings > Data, with "Synced 5 min ago" beside it once this device syncs.
   Tidy form (Zeke, Nov 16 2026, web): Load name, Cartridge, then sections (.hsec, small heading + thin line):
@@ -255,12 +254,23 @@ into web/www.
   A "Clear" button after Save / Cancel (Zeke, Nov 8 2026: web #hclear -> fill({}), desktop clear())
   empties every box after a yes / no confirmation and keeps the form open (an edited handload keeps
   its id, so Save changes still replaces it).
+  Velocity is optional (Zeke, Dec 8 2026: save a load before it's fired; "leave empty if untested"; a first try with
+  manual min / max velocity boxes was dropped the same day). handItem picks the speed: the typed Velocity, else the
+  newest range log entry with shots for that handload (vsrc "range", its barrel; velSrc says so), else none
+  (it.recipe: an "Untested" chip, no figures or grade; withFigs keeps it out of the dictionary, Head to Head and
+  favorites, but the Handloads tab, range log and ladder tests list it; no Share / Open in Load Dictionary). A range
+  entry for a handload whose speed comes from the range log isn't compared with a listed speed (listedOf).
   The cost is optional (Zeke, Nov 7 2026): a handload saved without one keeps cost 0 / blank, shows
   "—" for price (money / money()), sorts after priced loads, and is graded without the cost factor
   (relative_scores / relativeScores leave a None / null factor out of that load's weighted average;
   other loads' grades are unchanged). Head to Head leaves cost out of its keys ("no cost given").
   On touch screens the form's pickers (cartridge, bullet, powder, purpose) open
   pickSheet too (sheetSelect puts a clear button over a <select>; powder: powderBox); pickSheet over a dialog hands the back button back to the dialog when it closes.
+- Box labels (Dec 8 2026, Zeke): All details (handInfo) has "Print box label" (labelDialog / boxLabel): a label to
+  tape on an ammo box: cartridge, load name, bullet, powder, primer, C.O.L., velocity (or Untested), write-in Date /
+  Qty lines (Large adds purpose, notes and Brass). Small 3.5 x 2 in or Large 3.75 x 3 in (two across Letter and A4 at
+  @page .35 in), 1-10 copies. Printing puts #printsheet in body and body.printing hides everything else in @media print.
+  The label is black on white (paper), the one place colours are fixed.
 - Sync between devices (Nov 16 2026, Zeke; web only): Settings > Data > "Sync" (syncDialog)
   links devices with a 12-character code (no 0/O, 1/I/L, U; shown XXXX-XXXX-XXXX), no accounts.
   The dialog (Zeke, Nov 18 2026; a one-time link, so worded as linking) offers two cards: "Start syncing" (first
