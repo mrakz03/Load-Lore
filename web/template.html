@@ -468,6 +468,10 @@ button.lcart.ph{color:var(--muted)}.gpr{margin-top:14px}button.lcart:focus-visib
 .hdet{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:7px 16px;margin-top:10px;border-top:1px solid var(--border);padding-top:10px;font-size:.92rem}
 .hdet>span:nth-child(odd){color:var(--muted)}
 .hdet>span:nth-child(even){font-weight:600;min-width:0;overflow-wrap:anywhere}
+/* an opened handload's card is a summary (Zeke, Dec 8 2026); diameter, BC and the cost breakdown are in All details.
+   PC: label / value pairs two to a row, long ones (notes, grade) across the whole width */
+@media(min-width:900px){#hlist .hdet.hsum{grid-template-columns:max-content minmax(0,1fr) max-content minmax(0,1fr);column-gap:18px}
+  #hlist .hdet.hsum>.wl{grid-column:1}#hlist .hdet.hsum>.w{grid-column:2/-1}}
 .hdet.hinfo{margin-top:0;border-top:0;padding-top:0;grid-template-columns:7.5em minmax(0,1fr)}.hdet.hinfo .hcost{font-weight:600}
 .hcost{display:grid;grid-template-columns:max-content max-content;gap:2px 14px;font-weight:600}
 .hcost span:nth-child(even){text-align:right}
@@ -1464,23 +1468,23 @@ function showHand(openId){
     const cols=["minmax(10em,1.3fr)","minmax(8em,1fr)","minmax(7em,.8fr)","auto","auto","auto"].concat(GRADES?["auto"]:[]).join(" ");
     const lhead=d=>`<div class="lhead"><span class="ln">Handload</span><span class="ln">Bullet</span><span class="ln">Powder</span><span>Velocity at ${g(d)} yd</span><span>Energy</span><span>Price</span>${GRADES?"<span>Grade</span>":""}</div>`;
     $("#hlist").innerHTML=[...groups.values()].map(list=>`<h3 class="hgrp">${esc(list[0][1].cartridge)} <small>· ${esc(list[0][0].title)}</small></h3><div class="lgrid" style="margin-top:0;--lcols:${cols}">${lhead(handDist(list[0][0]))}${list.map(([c,it])=>{
-      const r=handGrade(c,it),rec=it.rec,open=H.open===rec.id,cp=costParts(rec),hasP=cp.b||cp.p||cp.pr||cp.br;
+      const r=handGrade(c,it),rec=it.rec,open=H.open===rec.id;
       const bullet=[rec.bullet_maker,rec.bullet].filter(Boolean).join(" ")||"Bullet";
       return `<div class="lc hl ${open?"open":""}" data-id="${esc(rec.id)}"><div class="top"><div class="nm">${esc(it.load)}</div>
         ${GRADES&&r?`<div class="sc">${badge(r.grade)}<span class="n">#${r.rank} of ${r.peers}</span></div>`:""}</div>
         <div class="trow"><span class="ln">${esc(it.load)}${it.recipe?`<span class="chip unt">Untested</span>`:""}</span><span class="bp">${esc(bullet)} · ${g(it.bullet_gr)} gr</span><span class="bp">${esc(rec.powder||"—")} · ${g(it.powder_gr)} gr</span>${r?`<span>${fmt0(r.st.velocity)} fps</span><span>${fmt0(r.st.energy)} ft-lbs</span><span>${money(r.st.cost)}</span>${GRADES?`<span>${badge(r.grade)}</span>`:""}`:`<span>—</span><span>—</span><span>${money(it.default_cost||null)}</span>${GRADES?"<span>—</span>":""}`}</div>
         ${r?`<div class="st" style="margin-left:0"><span><b>${fmt0(r.st.velocity)}</b> fps</span><span><b>${fmt0(r.st.energy)}</b> ft-lbs</span><span>${r.st.cost==null?"no cost given":`<b>${money(r.st.cost)}</b> a round`}</span><span>at ${g(r.dist)} yd</span></div>`
-          :`<div class="st" style="margin-left:0"><span class="chip unt" style="margin-left:0">Untested</span><span class="muted">add its velocity once you've fired it to see figures</span></div>`}
-        ${open?`<div class="hdet">
-          <span>Bullet</span><span>${esc(bullet)} · ${g(it.bullet_gr)} gr${rec.diameter_in?` · ${g(+rec.diameter_in)} in`:""} · BC ${g(it.bc_g1)}</span>
+          :`<div class="st" style="margin-left:0"><span class="chip unt" style="margin-left:0">Untested</span></div>`}
+        ${open?`<div class="hdet hsum">
+          <span>Bullet</span><span>${esc(bullet)} · ${g(it.bullet_gr)} gr</span>
           <span>Powder</span><span>${rec.powder?esc(rec.powder)+" · ":""}${g(it.powder_gr)} gr</span>
           ${rec.primer?`<span>Primer</span><span>${esc(rec.primer)}</span>`:""}
           ${+rec.col_in?`<span>C.O.L.</span><span>${(+rec.col_in).toFixed(3)} in</span>`:""}
           <span>Velocity</span><span>${it.recipe?"Untested":`${fmt0(it.muzzle_fps)} fps${it.vsrc==="range"?` <small class="muted">(range log average)</small>`:""}`}${!it.recipe&&it.barrel_in?` from a ${g(it.barrel_in)} in barrel`:""}</span>
           ${it.purpose?`<span>Purpose</span><span>${esc(it.purpose)}</span>`:""}
-          <span>Cost</span><span>${hasP?`<span class="hcost"><span>Bullet</span><span>${money(cp.b)}</span><span>Powder</span><span>${money(cp.p)}</span><span>Primer</span><span>${money(cp.pr)}</span><span>Brass${+rec.brass_reuse>1?` (÷${g(+rec.brass_reuse)} reloads)`:""}</span><span>${money(cp.br)}</span><span class="t">Per round</span><span class="t">${money(it.default_cost)}</span></span>`:it.default_cost>0?`${money(it.default_cost)} a round`:"—"}</span>
-          ${rec.notes?`<span>Notes</span><span style="font-weight:500">${esc(rec.notes)}</span>`:""}
-          ${GRADES&&r?`<span>Grade</span><span style="font-weight:500">${r.grade} · ${r.overall.toFixed(0)}, ranks #${r.rank} of ${r.peers} ${esc(it.cartridge)} loads in the Load Dictionary</span>`:""}
+          <span>Cost</span><span>${it.default_cost>0?`${money(it.default_cost)} a round`:"—"}</span>
+          ${rec.notes?`<span class="wl">Notes</span><span class="w" style="font-weight:500">${esc(rec.notes)}</span>`:""}
+          ${GRADES&&r?`<span class="wl">Grade</span><span class="w" style="font-weight:500">${r.grade} · ${r.overall.toFixed(0)}, ranks #${r.rank} of ${r.peers} ${esc(it.cartridge)} loads in the Load Dictionary</span>`:""}
         </div>
         <div class="hbtns hact"><button class="btn p hedit">Edit</button><button class="btn hinfo">All details</button><div class="hmore"><button class="btn hmb" aria-haspopup="menu" aria-expanded="false">More <span aria-hidden="true">▾</span></button><div class="hmenu hidden" role="menu">
           <button role="menuitem" class="hprint">Print box label</button>${it.recipe?"":`<button role="menuitem" class="hshare">Share</button>`}<button role="menuitem" class="hdup">Duplicate</button><hr>
