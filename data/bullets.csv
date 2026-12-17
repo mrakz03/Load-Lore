@@ -1424,3 +1424,96 @@ Berry's,Superior Plated FP,0.452,250,0.166,Target,handgun
 Berry's,Superior Plated RS,0.458,350,0.217,Target,rifle
 Berry's,Superior Plated RS,0.500,300,0.163,Target,handgun
 Berry's,Superior Plated RS,0.500,350,0.190,Target,handgun
+Federal,Fusion #FB224F1,0.224,90,0.424,Hunting,rifle
+Federal,Terminal Ascent #PB264TA1,0.264,130,0.532,Hunting,rifle
+Federal,Fusion #FB264F2,0.264,140,0.497,Hunting,rifle
+Federal,Terminal Ascent #PB264TA2,0.264,140,0.573,Hunting,rifle
+Federal,Fusion #FB277F2,0.277,130,0.367,Hunting,rifle
+Federal,Trophy Bonded Tip #PB277TT130,0.277,130,0.440,Hunting,rifle
+Federal,Terminal Ascent #PB277TA1,0.277,136,0.493,Hunting,rifle
+Federal,Trophy Bonded Tip #PB277TT140,0.277,140,0.455,Hunting,rifle
+Federal,Fusion #FB277F4,0.277,150,0.413,Hunting,rifle
+Federal,Terminal Ascent #PB277TA2,0.277,155,0.585,Hunting,rifle
+Federal,Fusion #FB284F1,0.284,140,0.416,Hunting,rifle
+Federal,Trophy Bonded Tip #PB284TT140,0.284,140,0.430,Hunting,rifle
+Federal,Terminal Ascent #PB284TA1,0.284,155,0.586,Hunting,rifle
+Federal,Fusion #FB284F3,0.284,160,0.455,Hunting,rifle
+Federal,Trophy Bonded Tip #PB284TT160,0.284,160,0.520,Hunting,rifle
+Federal,Terminal Ascent #PB284TA3,0.284,170,0.615,Hunting,rifle
+Federal,Fusion #FB284F4,0.284,175,0.537,Hunting,rifle
+Federal,Terminal Ascent #PB284TA2,0.284,175,0.625,Hunting,rifle
+Federal,Fusion #FB308F1,0.308,150,0.387,Hunting,rifle
+Federal,Trophy Bonded Tip #PB308TT165,0.308,165,0.450,Hunting,rifle
+Federal,Terminal Ascent #PB308TA1,0.308,175,0.520,Hunting,rifle
+Federal,Fusion #FB308F4,0.308,180,0.483,Hunting,rifle
+Federal,Trophy Bonded Tip #PB308TT180,0.308,180,0.500,Hunting,rifle
+Federal,Terminal Ascent #PB308TA2,0.308,200,0.608,Hunting,rifle
+Federal,Terminal Ascent #PB308TA3,0.308,210,0.650,Hunting,rifle
+Federal,Fusion #FB338F1,0.338,200,0.458,Hunting,rifle
+Federal,Fusion #FB338F2,0.338,225,0.416,Hunting,rifle
+Federal,Fusion #FB350F1,0.358,160,0.259,Hunting,rifle
+Federal,Trophy Bonded Bear Claw #PB375TBBC250,0.375,250,0.375,Hunting,rifle
+Federal,Trophy Bonded Bear Claw #PB375TBBC300,0.375,300,0.342,Hunting,rifle
+Federal,Trophy Bonded Sledgehammer Solid #PB375TBSH300,0.375,300,0.253,Hunting,rifle
+Federal,Trophy Bonded Bear Claw #PB416TBBC400,0.416,400,0.373,Hunting,rifle
+Federal,Trophy Bonded Sledgehammer Solid #PB416TBSH400,0.416,400,0.273,Hunting,rifle
+Federal,Fusion #FB450F1,0.452,260,0.180,Hunting,rifle
+Federal,Trophy Bonded Bear Claw #PB458TBBC500,0.458,500,0.282,Hunting,rifle
+Federal,Trophy Bonded Sledgehammer Solid #PB458TBSH500,0.458,500,0.328,Hunting,rifle
+Federal,Trophy Bonded Bear Claw #PB474TBBC500,0.474,500,0.299,Hunting,rifle
+Federal,Trophy Bonded Sledgehammer Solid #PB474TBSH500,0.474,500,0.280,Hunting,rifle
+Winchester,HP #WB22HP46X,0.224,46,0.130,Varmint,rifle
+Winchester,Pointed Soft Point #WB222SP50X,0.224,50,0.175,Varmint,rifle
+Winchester,FMJ #WB556MC55X,0.224,55,0.255,Target,rifle
+Winchester,Pointed Soft Point #WB223SP55X,0.224,55,0.197,Varmint,rifle
+Winchester,Open Tip #WBR22462,0.224,62,0.216,Match,rifle
+Winchester,Power-Point #WB223PP64X,0.224,64,0.257,Hunting,rifle
+Winchester,Pointed Soft Point #WB243SP80X,0.243,80,0.255,Varmint,rifle
+Winchester,Open Tip #WBR65125,0.264,125,0.365,Match,rifle
+Winchester,Power-Point #WB65PP129X,0.264,129,0.324,Hunting,rifle
+Winchester,BC Max #WB65BC140,0.264,140,0.617,Match,rifle
+Winchester,Open Tip #WBR68115,0.277,115,0.318,Match,rifle
+Winchester,Power-Point #WB270P130X,0.277,130,0.372,Hunting,rifle
+Winchester,Power-Point #WB7PP150X,0.284,150,0.373,Hunting,rifle
+Winchester,Open Tip #WBR30125,0.308,125,0.267,Match,rifle
+Winchester,FMJ #WB762M147X,0.308,147,0.415,Target,rifle
+Winchester,FMJ M80 #WB762147NX,0.308,147,0.415,Target,rifle
+Winchester,Power-Point #WB30PP150X,0.308,150,0.294,Hunting,rifle
+Winchester,Power-Point FN #WB30FN150X,0.308,150,0.218,Hunting,rifle
+Winchester,Open Tip #WBR30168,0.308,168,0.327,Match,rifle
+Winchester,Power-Point #WB308P180X,0.308,180,0.382,Hunting,rifle
+Winchester,BC Max #WB30BC195,0.308,195,0.589,Match,rifle
+Winchester,Open Tip Subsonic #WB300B200X,0.308,200,0.269,Match,rifle
+Winchester,Power-Point #WB762P123X,0.310,123,0.244,Hunting,rifle
+Winchester,FMJ Flat Base #WB9FB115X,0.355,115,0.137,Target,handgun
+Winchester,FMJ Hollow Base #WB9MC115X,0.355,115,0.137,Target,handgun
+Winchester,FMJ Truncated Cone #WBR9115,0.355,115,0.119,Target,handgun
+Winchester,JHP #WB9JHP115X,0.355,115,0.123,Defense,handgun
+Winchester,Silvertip JHP #WB9ST115X,0.355,115,0.123,Defense,handgun
+Winchester,FMJ Flat Base #WB9MC124X,0.355,124,0.148,Target,handgun
+Winchester,JHP #WB9JHP147X,0.355,147,0.157,Defense,handgun
+Winchester,Silvertip JHP #WB9ST147X,0.355,147,0.157,Defense,handgun
+Winchester,Silvertip JHP #WB380ST85X,0.356,85,0.090,Defense,handgun
+Winchester,FMJ #WB380MC95X,0.356,95,0.113,Target,handgun
+Winchester,FMJ #WB38MC130X,0.356,130,0.154,Target,handgun
+Winchester,JHP #WB38HP110X,0.357,110,0.116,Defense,handgun
+Winchester,JHP #WB38HP125X,0.357,125,0.132,Defense,handgun
+Winchester,Silvertip JHP #WB38ST125X,0.357,125,0.132,Defense,handgun
+Winchester,FMJ #WB350M145X,0.357,145,0.183,Target,rifle
+Winchester,Silvertip JHP #WB357S145X,0.357,145,0.153,Defense,handgun
+Winchester,JHP #WB357H158X,0.357,158,0.167,Defense,handgun
+Winchester,Power-Point #WB350P180X,0.357,180,0.221,Hunting,rifle
+Winchester,Open Tip Subsonic #WB350L255X,0.357,255,0.221,Match,rifle
+Winchester,Silvertip JHP #WB40ST155X,0.400,155,0.131,Defense,handgun
+Winchester,FMJ Truncated Cone #WB40TC165X,0.400,165,0.135,Target,handgun
+Winchester,Silvertip JHP #WB40ST175X,0.400,175,0.148,Defense,handgun
+Winchester,FMJ Truncated Cone #WB40TC180X,0.400,180,0.147,Target,handgun
+Winchester,JHP Notched #WB40HP180X,0.400,180,0.152,Defense,handgun
+Winchester,JSP #WB44SP200X,0.426,200,0.146,Hunting,handgun
+Winchester,Silvertip JHP #WB44ST210X,0.430,210,0.153,Defense,handgun
+Winchester,Hollow Soft Point #WB44SP240X,0.430,240,0.172,Hunting,handgun
+Winchester,FMJ #WB45MC230X,0.451,230,0.170,Target,handgun
+Winchester,FMJ Truncated Cone #WBR45230,0.451,230,0.148,Target,handgun
+Winchester,JHP #WB45HP230X,0.451,230,0.153,Defense,handgun
+Winchester,Silvertip JHP #WB45AS230X,0.451,230,0.153,Defense,handgun
+Winchester,Power-Point #WB450P260,0.451,260,0.191,Hunting,rifle

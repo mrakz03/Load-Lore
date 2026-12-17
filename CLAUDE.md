@@ -385,7 +385,11 @@ into web/www.
   "Plated" in the name, handgun / both use only: a .311 plated 7.62x39mm bullet is not listed for .308) up to 0.0035 over (sized .358 for 9mm, Speer's .360 wadcutter for .357), .44-40
   (.427) up to .4305 and .350 Legend (.355) up to .3575 (FIT_SPAN, by cartridge: Uberti / Marlin .44-40 barrels
   shoot .429-.430; Hornady sells its .357 Sub-X for .350 Legend). The .30 Carbine bullets (Sierra #2100, Speer
-  #1846) are "both", so 7.62x25mm Tokarev lists them. Berry's (Zeke, Dec 4 2026): every bullet on berrysmfg.com's store (78 rows, "Superior Plated FP" /
+  #1846) are "both", so 7.62x25mm Tokarev lists them. Federal and Winchester (Zeke, Dec 17 2026): their 2026 catalogs' component bullet pages (Federal p. 64: Terminal Ascent,
+  Fusion, Trophy Bonded Tip / Bear Claw / Sledgehammer Solid; Winchester p. 42: rifle and handgun bullets incl. BC Max; 93 rows,
+  bulk boxes counted once). Winchester prints no handgun BCs: estimated from the median form factor of library handgun bullets
+  of the same nose shape; Federal's two new Terminal Ascents scaled from the same line (research/bullet_catalog_sources.tsv).
+  Federal prints Fusion FB350F1 ("350 Legend") as .358, so it is listed at .358. Berry's (Zeke, Dec 4 2026): every bullet on berrysmfg.com's store (78 rows, "Superior Plated FP" /
   "Plated Hybrid Hollow Point" / "Superior Jacketed FMJ-BT"; no part numbers; same name + weight + diameter counted once,
   muzzleloader left out). Berry's prints a BC only for its two .224 FMJ-BTs; the others are estimated from the median
   form factor of the same nose shape in bullets.csv (research/berrys_bullets_sources.tsv). MAX_BULLET_GR caps a cartridge's bullet weight: 5.7x28mm lists only .224 bullets of
