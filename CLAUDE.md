@@ -275,8 +275,9 @@ into web/www.
   The label is black on white (paper), the one place colours are fixed.
 - Sync between devices (Nov 16 2026, Zeke; web only): Settings > Data > "Sync" (syncDialog)
   links devices with a 12-character code (no 0/O, 1/I/L, U; shown XXXX-XXXX-XXXX), no accounts.
-  The dialog (Zeke, Nov 18 2026; a one-time link, so worded as linking) offers two cards: "Start syncing" (first
-  device: gives the code) and "Link with a code" (other devices: loads combined, nothing deleted), then "Linked devices stay in sync on their own". sync/worker.js
+  The dialog (Zeke, Nov 18 2026; a one-time link, so worded as linking) offers two cards: "Start syncing on this device" (one
+  device only: gives the code) and "Link this device with a code" (other devices: loads combined, nothing deleted; Zeke,
+  Dec 17 2026: say which device starts), then "Linked devices stay in sync on their own". sync/worker.js
   (Cloudflare Worker + D1, address sync.loadlore.net, deployed with wrangler from sync/) keeps one copy per code, stored
   under the code's SHA-256; 1 MB cap, rate limits, copies unused 2 years removed. The copy holds handloads,
   ladder tests, range log, favorites and saved prices (SYNC_PARTS; not theme / text size / grades switch). The web keeps cartridge_calc_sync_v1
