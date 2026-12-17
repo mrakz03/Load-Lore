@@ -1336,3 +1336,96 @@ Swift	A-Frame Pistol	0.4	200	0.190	swiftbullets.com A-Frame Pistol product page
 Swift	A-Frame Revolver	0.429	280	0.139	swiftbullets.com A-Frame Revolver product page
 Swift	A-Frame Revolver	0.452	325	0.171	swiftbullets.com A-Frame Revolver product page
 Swift	A-Frame Revolver	0.429	300	0.147	swiftbullets.com A-Frame Revolver product page
+Federal	Fusion #FB224F1	0.224	90	0.424	Federal 2026 catalog p. 64
+Federal	Terminal Ascent #PB264TA1	0.264	130	0.532	Federal 2026 catalog p. 64
+Federal	Fusion #FB264F2	0.264	140	0.497	Federal 2026 catalog p. 64
+Federal	Terminal Ascent #PB264TA2	0.264	140	0.573	Federal 2026 catalog p. 64; BC scaled by weight from PB264TA1 (130 gr 0.532)
+Federal	Fusion #FB277F2	0.277	130	0.367	Federal 2026 catalog p. 64
+Federal	Trophy Bonded Tip #PB277TT130	0.277	130	0.440	Federal 2026 catalog p. 64
+Federal	Terminal Ascent #PB277TA1	0.277	136	0.493	Federal 2026 catalog p. 64
+Federal	Trophy Bonded Tip #PB277TT140	0.277	140	0.455	Federal 2026 catalog p. 64
+Federal	Fusion #FB277F4	0.277	150	0.413	Federal 2026 catalog p. 64
+Federal	Terminal Ascent #PB277TA2	0.277	155	0.585	Federal 2026 catalog p. 64
+Federal	Fusion #FB284F1	0.284	140	0.416	Federal 2026 catalog p. 64
+Federal	Trophy Bonded Tip #PB284TT140	0.284	140	0.430	Federal 2026 catalog p. 64
+Federal	Terminal Ascent #PB284TA1	0.284	155	0.586	Federal 2026 catalog p. 64
+Federal	Fusion #FB284F3	0.284	160	0.455	Federal 2026 catalog p. 64
+Federal	Trophy Bonded Tip #PB284TT160	0.284	160	0.520	Federal 2026 catalog p. 64
+Federal	Terminal Ascent #PB284TA3	0.284	170	0.615	Federal 2026 catalog p. 64; BC between PB284TA1 (155 gr 0.586) and PB284TA2 (175 gr 0.625) by weight
+Federal	Fusion #FB284F4	0.284	175	0.537	Federal 2026 catalog p. 64
+Federal	Terminal Ascent #PB284TA2	0.284	175	0.625	Federal 2026 catalog p. 64
+Federal	Fusion #FB308F1	0.308	150	0.387	Federal 2026 catalog p. 64
+Federal	Trophy Bonded Tip #PB308TT165	0.308	165	0.450	Federal 2026 catalog p. 64
+Federal	Terminal Ascent #PB308TA1	0.308	175	0.520	Federal 2026 catalog p. 64
+Federal	Fusion #FB308F4	0.308	180	0.483	Federal 2026 catalog p. 64
+Federal	Trophy Bonded Tip #PB308TT180	0.308	180	0.500	Federal 2026 catalog p. 64
+Federal	Terminal Ascent #PB308TA2	0.308	200	0.608	Federal 2026 catalog p. 64
+Federal	Terminal Ascent #PB308TA3	0.308	210	0.650	Federal 2026 catalog p. 64
+Federal	Fusion #FB338F1	0.338	200	0.458	Federal 2026 catalog p. 64
+Federal	Fusion #FB338F2	0.338	225	0.416	Federal 2026 catalog p. 64
+Federal	Fusion #FB350F1	0.358	160	0.259	Federal 2026 catalog p. 64
+Federal	Trophy Bonded Bear Claw #PB375TBBC250	0.375	250	0.375	Federal 2026 catalog p. 64
+Federal	Trophy Bonded Bear Claw #PB375TBBC300	0.375	300	0.342	Federal 2026 catalog p. 64
+Federal	Trophy Bonded Sledgehammer Solid #PB375TBSH300	0.375	300	0.253	Federal 2026 catalog p. 64
+Federal	Trophy Bonded Bear Claw #PB416TBBC400	0.416	400	0.373	Federal 2026 catalog p. 64
+Federal	Trophy Bonded Sledgehammer Solid #PB416TBSH400	0.416	400	0.273	Federal 2026 catalog p. 64
+Federal	Fusion #FB450F1	0.452	260	0.180	Federal 2026 catalog p. 64
+Federal	Trophy Bonded Bear Claw #PB458TBBC500	0.458	500	0.282	Federal 2026 catalog p. 64
+Federal	Trophy Bonded Sledgehammer Solid #PB458TBSH500	0.458	500	0.328	Federal 2026 catalog p. 64
+Federal	Trophy Bonded Bear Claw #PB474TBBC500	0.474	500	0.299	Federal 2026 catalog p. 64
+Federal	Trophy Bonded Sledgehammer Solid #PB474TBSH500	0.474	500	0.280	Federal 2026 catalog p. 64
+Winchester	HP #WB22HP46X	0.224	46	0.130	Winchester 2026 catalog p. 42 (rifle bullets)
+Winchester	Pointed Soft Point #WB222SP50X	0.224	50	0.175	Winchester 2026 catalog p. 42 (rifle bullets)
+Winchester	FMJ #WB556MC55X	0.224	55	0.255	Winchester 2026 catalog p. 42 (rifle bullets)
+Winchester	Pointed Soft Point #WB223SP55X	0.224	55	0.197	Winchester 2026 catalog p. 42 (rifle bullets)
+Winchester	Open Tip #WBR22462	0.224	62	0.216	Winchester 2026 catalog p. 42 (rifle bullets)
+Winchester	Power-Point #WB223PP64X	0.224	64	0.257	Winchester 2026 catalog p. 42 (rifle bullets)
+Winchester	Pointed Soft Point #WB243SP80X	0.243	80	0.255	Winchester 2026 catalog p. 42 (rifle bullets)
+Winchester	Open Tip #WBR65125	0.264	125	0.365	Winchester 2026 catalog p. 42 (rifle bullets)
+Winchester	Power-Point #WB65PP129X	0.264	129	0.324	Winchester 2026 catalog p. 42 (rifle bullets)
+Winchester	BC Max #WB65BC140	0.264	140	0.617	Winchester 2026 catalog p. 42 (rifle bullets)
+Winchester	Open Tip #WBR68115	0.277	115	0.318	Winchester 2026 catalog p. 42 (rifle bullets)
+Winchester	Power-Point #WB270P130X	0.277	130	0.372	Winchester 2026 catalog p. 42 (rifle bullets)
+Winchester	Power-Point #WB7PP150X	0.284	150	0.373	Winchester 2026 catalog p. 42 (rifle bullets)
+Winchester	Open Tip #WBR30125	0.308	125	0.267	Winchester 2026 catalog p. 42 (rifle bullets)
+Winchester	FMJ #WB762M147X	0.308	147	0.415	Winchester 2026 catalog p. 42 (rifle bullets)
+Winchester	FMJ M80 #WB762147NX	0.308	147	0.415	Winchester 2026 catalog p. 42 (rifle bullets)
+Winchester	Power-Point #WB30PP150X	0.308	150	0.294	Winchester 2026 catalog p. 42 (rifle bullets)
+Winchester	Power-Point FN #WB30FN150X	0.308	150	0.218	Winchester 2026 catalog p. 42 (rifle bullets)
+Winchester	Open Tip #WBR30168	0.308	168	0.327	Winchester 2026 catalog p. 42 (rifle bullets)
+Winchester	Power-Point #WB308P180X	0.308	180	0.382	Winchester 2026 catalog p. 42 (rifle bullets)
+Winchester	BC Max #WB30BC195	0.308	195	0.589	Winchester 2026 catalog p. 42 (rifle bullets)
+Winchester	Open Tip Subsonic #WB300B200X	0.308	200	0.269	Winchester 2026 catalog p. 42 (rifle bullets)
+Winchester	Power-Point #WB762P123X	0.310	123	0.244	Winchester 2026 catalog p. 42 (rifle bullets)
+Winchester	FMJ Flat Base #WB9FB115X	0.355	115	0.137	Winchester 2026 catalog p. 42 (handgun bullets); no BC printed: median form factor of library RN handgun bullets (0.95)
+Winchester	FMJ Hollow Base #WB9MC115X	0.355	115	0.137	Winchester 2026 catalog p. 42 (handgun bullets); no BC printed: median form factor of library RN handgun bullets (0.95)
+Winchester	FMJ Truncated Cone #WBR9115	0.355	115	0.119	Winchester 2026 catalog p. 42 (handgun bullets); no BC printed: median form factor of library FP handgun bullets (1.09)
+Winchester	JHP #WB9JHP115X	0.355	115	0.123	Winchester 2026 catalog p. 42 (handgun bullets); no BC printed: median form factor of library HP handgun bullets (1.06)
+Winchester	Silvertip JHP #WB9ST115X	0.355	115	0.123	Winchester 2026 catalog p. 42 (handgun bullets); no BC printed: median form factor of library HP handgun bullets (1.06)
+Winchester	FMJ Flat Base #WB9MC124X	0.355	124	0.148	Winchester 2026 catalog p. 42 (handgun bullets); no BC printed: median form factor of library RN handgun bullets (0.95)
+Winchester	JHP #WB9JHP147X	0.355	147	0.157	Winchester 2026 catalog p. 42 (handgun bullets); no BC printed: median form factor of library HP handgun bullets (1.06)
+Winchester	Silvertip JHP #WB9ST147X	0.355	147	0.157	Winchester 2026 catalog p. 42 (handgun bullets); no BC printed: median form factor of library HP handgun bullets (1.06)
+Winchester	Silvertip JHP #WB380ST85X	0.356	85	0.090	Winchester 2026 catalog p. 42 (handgun bullets); no BC printed: median form factor of library HP handgun bullets (1.06)
+Winchester	FMJ #WB380MC95X	0.356	95	0.113	Winchester 2026 catalog p. 42 (handgun bullets); no BC printed: median form factor of library RN handgun bullets (0.95)
+Winchester	FMJ #WB38MC130X	0.356	130	0.154	Winchester 2026 catalog p. 42 (handgun bullets); no BC printed: median form factor of library RN handgun bullets (0.95)
+Winchester	JHP #WB38HP110X	0.357	110	0.116	Winchester 2026 catalog p. 42 (handgun bullets); no BC printed: median form factor of library HP handgun bullets (1.06)
+Winchester	JHP #WB38HP125X	0.357	125	0.132	Winchester 2026 catalog p. 42 (handgun bullets); no BC printed: median form factor of library HP handgun bullets (1.06)
+Winchester	Silvertip JHP #WB38ST125X	0.357	125	0.132	Winchester 2026 catalog p. 42 (handgun bullets); no BC printed: median form factor of library HP handgun bullets (1.06)
+Winchester	FMJ #WB350M145X	0.357	145	0.183	Winchester 2026 catalog p. 42 (rifle bullets)
+Winchester	Silvertip JHP #WB357S145X	0.357	145	0.153	Winchester 2026 catalog p. 42 (handgun bullets); no BC printed: median form factor of library HP handgun bullets (1.06)
+Winchester	JHP #WB357H158X	0.357	158	0.167	Winchester 2026 catalog p. 42 (handgun bullets); no BC printed: median form factor of library HP handgun bullets (1.06)
+Winchester	Power-Point #WB350P180X	0.357	180	0.221	Winchester 2026 catalog p. 42 (rifle bullets)
+Winchester	Open Tip Subsonic #WB350L255X	0.357	255	0.221	Winchester 2026 catalog p. 42 (rifle bullets)
+Winchester	Silvertip JHP #WB40ST155X	0.400	155	0.131	Winchester 2026 catalog p. 42 (handgun bullets); no BC printed: median form factor of library HP handgun bullets (1.06)
+Winchester	FMJ Truncated Cone #WB40TC165X	0.400	165	0.135	Winchester 2026 catalog p. 42 (handgun bullets); no BC printed: median form factor of library FP handgun bullets (1.09)
+Winchester	Silvertip JHP #WB40ST175X	0.400	175	0.148	Winchester 2026 catalog p. 42 (handgun bullets); no BC printed: median form factor of library HP handgun bullets (1.06)
+Winchester	FMJ Truncated Cone #WB40TC180X	0.400	180	0.147	Winchester 2026 catalog p. 42 (handgun bullets); no BC printed: median form factor of library FP handgun bullets (1.09)
+Winchester	JHP Notched #WB40HP180X	0.400	180	0.152	Winchester 2026 catalog p. 42 (handgun bullets); no BC printed: median form factor of library HP handgun bullets (1.06)
+Winchester	JSP #WB44SP200X	0.426	200	0.146	Winchester 2026 catalog p. 42 (handgun bullets); no BC printed: median form factor of library SP handgun bullets (1.08)
+Winchester	Silvertip JHP #WB44ST210X	0.430	210	0.153	Winchester 2026 catalog p. 42 (handgun bullets); no BC printed: median form factor of library HP handgun bullets (1.06)
+Winchester	Hollow Soft Point #WB44SP240X	0.430	240	0.172	Winchester 2026 catalog p. 42 (handgun bullets); no BC printed: median form factor of library SP handgun bullets (1.08)
+Winchester	FMJ #WB45MC230X	0.451	230	0.170	Winchester 2026 catalog p. 42 (handgun bullets); no BC printed: median form factor of library RN handgun bullets (0.95)
+Winchester	FMJ Truncated Cone #WBR45230	0.451	230	0.148	Winchester 2026 catalog p. 42 (handgun bullets); no BC printed: median form factor of library FP handgun bullets (1.09)
+Winchester	JHP #WB45HP230X	0.451	230	0.153	Winchester 2026 catalog p. 42 (handgun bullets); no BC printed: median form factor of library HP handgun bullets (1.06)
+Winchester	Silvertip JHP #WB45AS230X	0.451	230	0.153	Winchester 2026 catalog p. 42 (handgun bullets); no BC printed: median form factor of library HP handgun bullets (1.06)
+Winchester	Power-Point #WB450P260	0.451	260	0.191	Winchester 2026 catalog p. 42 (rifle bullets)
