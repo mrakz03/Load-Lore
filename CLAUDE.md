@@ -233,11 +233,14 @@ into web/www.
   (handload + ladder forms: powderSelect / powderBox) are a <select> with a .selcover like the cartridge box:
   search pop-up with a mouse, bottom sheet on touch, powders under maker headings (POWDER_BRANDS in
   load_lore.py, web DATA.powder_brands; POWDERS = brands A-Z), a last row 'Use "typed"' keeps an unlisted powder.
-  Primer (Zeke, Nov 17 2026): optional "primer" (last HANDLOAD_FIELDS column, text) in the "Powder, primer and
-  seating" section, label "PRIMER (optional)", a full-width box like the powder box (listSelect / listBox: PRIMER_BRANDS
+  Primer (Zeke, Nov 17 2026): optional "primer" (a HANDLOAD_FIELDS column, text) in the "Powder, primer, brass
+  and seating" section, label "PRIMER (optional)", a box like the powder box (listSelect / listBox: PRIMER_BRANDS
   in load_lore.py, web DATA.primer_brands; names hold maker + number + size, e.g. "CCI 400 Small Rifle"; another can
   be typed). Shown in the opened handload, searched, on the ladder form (copied both ways), carried by backups, sync
   and share (they use HAND_FIELDS / whole rows). The desktop form has no box but keeps col_in / primer on save.
+  Brass (Zeke, Dec 29 2026): optional "brass" (last HANDLOAD_FIELDS column, text) beside the primer (under it on phones, so
+  long names fit), for the maker or source: brassSelect / brassBox list BRASS_BRANDS (web/tables.py: makers, then Once-fired / Range pickup / Mixed
+  headstamps); anything else can be typed ("Lapua, once-fired"). Goes everywhere the primer does, ladder tests included.
   No charge range (Zeke, Dec 8 2026: a Dec 5 min / max charge section was removed; a ladder test takes its own charges).
   "All details" (Zeke, Dec 5 2026: handInfo) is a
   button after Edit on an opened handload: a dialog (full screen on phones) with every saved field in the form's sections
@@ -270,7 +273,7 @@ into web/www.
   pickSheet too (sheetSelect puts a clear button over a <select>; powder: powderBox); pickSheet over a dialog hands the back button back to the dialog when it closes.
 - Box labels (Dec 8 2026, Zeke): an opened handload's More menu has "Print box label" first (Zeke, Dec 8 2026: moved there from All details) (labelDialog / boxLabel): a label to
   tape on an ammo box: cartridge, load name, bullet, powder, primer, C.O.L., velocity (or Untested), write-in Date /
-  Qty lines (Large adds purpose, notes and Brass); an untested load gets a write-in Velocity line. Small 3.5 x 2 in or Large 3.75 x 3 in (two across Letter and A4 at
+  Qty lines (Large adds purpose, notes and Brass: the saved brass, or a write-in line when it has none); an untested load gets a write-in Velocity line. Small 3.5 x 2 in or Large 3.75 x 3 in (two across Letter and A4 at
   @page .35 in). One dialog prints any number (Zeke, Dec 29 2026: save paper): tick handloads, 1-10 copies each, all on
   one sheet (10 small / 6 large a page); opened from the More menu with that handload ticked, or from the Handloads page's
   "Print labels" button with none ticked. Printing puts #printsheet in body and body.printing hides everything else in @media print.

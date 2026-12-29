@@ -352,7 +352,7 @@ input.hoth{margin-top:6px}
 .fsub{margin:18px 0 8px;font-size:.95rem}   /* a small heading over a group of optional boxes (ladder charges) */
 .opt{font-weight:400;letter-spacing:0;text-transform:none;opacity:.8}   /* "(optional)" after a form label (Zeke, Nov 2026) */
 .fhint{display:block;font-size:.72rem;line-height:1.25;color:var(--muted);margin-top:3px}   /* where a typed figure comes from (handload form) */
-@media(max-width:600px){.g2,.g3{row-gap:12px}.g3,.g3.gpw{grid-template-columns:1fr 1fr}.g3.gpw>div:first-child{grid-column:1/-1}}   /* phones: two boxes a row so labels stay on one line (Zeke, Nov 17 2026) */
+@media(max-width:600px){.g2,.g3{row-gap:12px}.g3,.g3.gpw{grid-template-columns:1fr 1fr}.g3.gpw>div:first-child{grid-column:1/-1}.g2.gpr{grid-template-columns:1fr}}   /* phones: two boxes a row so labels stay on one line (Zeke, Nov 17 2026) */
 .lc.hl{border-left:3px solid var(--accent)}
 .hbtns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .hbtns .btn{padding:9px 14px;font-size:.85rem}
@@ -1351,15 +1351,17 @@ function showH2H(){
 const HAND_KEY="cartridge_calc_hand_v1";
 const VIEW_HAND=[];   // handloads from a shared link, in memory only (syncHand shows them as .peek; Sharing below)
 const POWDERS=DATA.powders||[], BULLETS=DATA.bullets||[], POWDER_BRAND=DATA.powder_brands||{};
-const PRIMERS=DATA.primers||[], PRIMER_BRAND=DATA.primer_brands||{};
+const PRIMERS=DATA.primers||[], PRIMER_BRAND=DATA.primer_brands||{}, BRASS=DATA.brass||[], BRASS_BRAND=DATA.brass_brands||{};
 // a powder or primer box (handload and ladder forms): a <select> under a clear button that opens the same
 // search pop-up / bottom sheet as the cartridge box, under their maker's heading (powders Zeke, Nov 16 2026,
 // primers Nov 17 2026); one that isn't listed is typed in the search and kept as its own option
 const listSelect=(id,list,brand,blank)=>`<div><select id="${id}"><option value="">${blank??"Choose…"}</option>${[...new Set(list.map(p=>brand[p]||"Other"))].map(b=>`<optgroup label="${esc(b)}">${list.filter(p=>(brand[p]||"Other")===b).map(p=>`<option>${esc(p)}</option>`).join("")}</optgroup>`).join("")}</select></div>`;
 const powderSelect=id=>listSelect(id,POWDERS,POWDER_BRAND);
 const primerSelect=id=>listSelect(id,PRIMERS,PRIMER_BRAND,"");
+const brassSelect=id=>listSelect(id,BRASS,BRASS_BRAND,"");
 const powderBox=(sel,touch)=>listBox(sel,touch,POWDERS,POWDER_BRAND,"powder");
 const primerBox=(sel,touch)=>listBox(sel,touch,PRIMERS,PRIMER_BRAND,"primer");
+const brassBox=(sel,touch)=>listBox(sel,touch,BRASS,BRASS_BRAND,"brass maker or source");
 function listBox(sel,touch,list,brand,noun){
   const set=v=>{v=(v||"").trim();if(v&&![...sel.options].some(o=>o.value===v)){const o=document.createElement("option");o.textContent=v;sel.appendChild(o);}sel.value=v;};
   const items=list.map(p=>({p,b:brand[p]||"Other"})),wrap=sel.parentElement,cv=document.createElement("button");
@@ -1463,7 +1465,7 @@ function showHand(openId){
     $("#hcats").innerHTML=cats.length>1?[["All",all.length],...cats.map(t=>[t,all.filter(([c])=>c.title===t).length])].map(([t,n])=>`<button data-c="${esc(t)}" class="${H.cat===t?"on":""}" aria-pressed="${H.cat===t}">${esc(t)}<small>${n}</small></button>`).join(""):"";
     $("#hcats").querySelectorAll("button").forEach(b=>b.onclick=()=>{H.cat=b.dataset.c;draw();});
     const words=H.q.toLowerCase().split(/\s+/).filter(Boolean);
-    const shown=all.filter(([c,it])=>(H.cat==="All"||c.title===H.cat)&&words.every(w=>[it.label,it.cartridge,it.rec.bullet_maker,it.rec.bullet,it.rec.powder,it.rec.primer,it.rec.notes].join(" ").toLowerCase().includes(w)));
+    const shown=all.filter(([c,it])=>(H.cat==="All"||c.title===H.cat)&&words.every(w=>[it.label,it.cartridge,it.rec.bullet_maker,it.rec.bullet,it.rec.powder,it.rec.primer,it.rec.brass,it.rec.notes].join(" ").toLowerCase().includes(w)));
     if(!all.length){$("#hlist").innerHTML=`<div class="card hempty"><b>No handloads yet</b><p class="muted" style="margin:6px 0 0">Tap “+ New handload” to add your first. It's graded against the factory loads of its cartridge.</p></div>`;return;}
     if(!shown.length){$("#hlist").innerHTML=`<div class="muted" style="margin-top:14px">No handloads match.</div>`;return;}
     const groups=new Map();
@@ -1484,6 +1486,7 @@ function showHand(openId){
           <span>Bullet</span><span>${esc(bullet)} · ${g(it.bullet_gr)} gr</span>
           <span>Powder</span><span>${rec.powder?esc(rec.powder)+" · ":""}${g(it.powder_gr)} gr</span>
           ${rec.primer?`<span>Primer</span><span>${esc(rec.primer)}</span>`:""}
+          ${rec.brass?`<span>Brass</span><span>${esc(rec.brass)}</span>`:""}
           ${+rec.col_in?`<span>C.O.L.</span><span>${(+rec.col_in).toFixed(3)} in</span>`:""}
           <span>Velocity</span><span>${it.recipe?"Untested":`${fmt0(it.muzzle_fps)} fps${it.vsrc==="range"?` <small class="muted">(range log average)</small>`:""}`}${!it.recipe&&it.barrel_in?` from a ${g(it.barrel_in)} in barrel`:""}</span>
           ${it.purpose?`<span>Purpose</span><span>${esc(it.purpose)}</span>`:""}
@@ -1552,7 +1555,7 @@ function handInfo(c,it,edit){
       row("Price",r.st.cost==null?"no cost given":`${money(r.st.cost)} a round`),GRADES?row("Grade",`${r.grade} · ranks #${r.rank} of ${r.peers}`):""])
       :`<div class="hsec"><h4>Figures</h4><p class="muted" style="margin:4px 0 0">Untested. Add its velocity once you've fired it to see energy, recoil and a grade.</p></div>`}
     ${sec("Bullet",[row("Maker",esc(rec.bullet_maker||"")),row("Bullet",esc(rec.bullet||"")),row("Weight",n(it.bullet_gr,"gr")),row("Diameter",n(rec.diameter_in,"in",3)),row("BC (G1)",+it.bc_g1?g(+it.bc_g1):"")])}
-    ${sec("Powder, primer and seating",[row("Powder",esc(rec.powder||"")),row("Charge",n(it.powder_gr,"gr")),row("Primer",esc(rec.primer||"")),row("C.O.L.",n(rec.col_in,"in",3))])}
+    ${sec("Powder, primer, brass and seating",[row("Powder",esc(rec.powder||"")),row("Charge",n(it.powder_gr,"gr")),row("Primer",esc(rec.primer||"")),row("Brass",esc(rec.brass||"")),row("C.O.L.",n(rec.col_in,"in",3))])}
     ${sec("Velocity",[row("Velocity",+rec.muzzle_fps?fmt0(+rec.muzzle_fps)+" fps":""),it.vsrc==="range"?row("Range log",`${fmt0(it.rl.fps)} fps <span class="muted">(average of ${it.rl.n} shot${it.rl.n>1?"s":""}${it.rl.date?", "+esc(it.rl.date):""})</span>`):"",row("Barrel",n(rec.barrel_in,"in"))])}
     ${sec("More details",[row("Purpose",esc(it.purpose||"")),
       row("Cost",hasP?`<span class="hcost"><span>Bullet</span><span>${money(cp.b)}</span><span>Powder</span><span>${money(cp.p)}</span><span>Primer</span><span>${money(cp.pr)}</span><span>Brass${+rec.brass_reuse>1?` (÷${g(+rec.brass_reuse)} reloads)`:""}</span><span>${money(cp.br)}</span><span class="t">Per round</span><span class="t">${money(it.default_cost)}</span></span>`:it.default_cost>0?`${money(it.default_cost)} a round`:""),
@@ -1562,7 +1565,7 @@ function handInfo(c,it,edit){
   $("#hiedit",m).onclick=()=>{close();edit();};
 }
 // a printable label to tape on an ammo box (Zeke, Dec 8 2026): the recipe from All details, with lines to write the
-// date loaded, the count and the brass on; Small 3.5 x 2 in (business card) or Large 3.75 x 3 in, two across a Letter / A4 page
+// date loaded, the count and the brass on (Large; a saved brass prints as a row instead); Small 3.5 x 2 in (business card) or Large 3.75 x 3 in, two across a Letter / A4 page
 const LABEL={size:"sm"};
 function boxLabel(c,it,size){
   const rec=it.rec,n=(v,u,d)=>+v?`${d!=null?(+v).toFixed(d):g(+v)} ${u}`:"";
@@ -1572,9 +1575,9 @@ function boxLabel(c,it,size){
   // untested: a line to write the chronographed speed on (Zeke, Dec 8 2026)
   const vel=it.recipe?"":[fmt0(it.muzzle_fps)+" fps",it.barrel_in?`${g(it.barrel_in)} in barrel`:""].filter(Boolean).join(" · ");
   return `<div class="blab ${size}"><div class="bc">${esc(it.cartridge)}</div><div class="bn">${esc(it.load)}</div>
-    <div class="bg">${row("Bullet",bullet)}${row("Powder",powder)}${row("Primer",rec.primer||"")}${row("C.O.L.",n(rec.col_in,"in",3))}${it.recipe?`<b>Velocity</b><span class="bvl"><i></i> fps${it.barrel_in?` · ${g(it.barrel_in)} in barrel`:""}</span>`:row("Velocity",vel)}${size==="lg"?row("Purpose",it.purpose||""):""}</div>
+    <div class="bg">${row("Bullet",bullet)}${row("Powder",powder)}${row("Primer",rec.primer||"")}${row("C.O.L.",n(rec.col_in,"in",3))}${it.recipe?`<b>Velocity</b><span class="bvl"><i></i> fps${it.barrel_in?` · ${g(it.barrel_in)} in barrel`:""}</span>`:row("Velocity",vel)}${size==="lg"?row("Purpose",it.purpose||"")+row("Brass",rec.brass||""):""}</div>
     ${size==="lg"&&rec.notes?`<div class="bt">${esc(rec.notes)}</div>`:""}
-    <div class="bw"><span>Date<i></i></span><span>Qty<i></i></span>${size==="lg"?"<span>Brass<i></i></span>":""}</div>
+    <div class="bw"><span>Date<i></i></span><span>Qty<i></i></span>${size==="lg"&&!rec.brass?"<span>Brass<i></i></span>":""}</div>
     <div class="bf"><span>Handload. Not factory ammunition.</span><span>Load Lore</span></div></div>`;
 }
 // one dialog for one or many labels (Zeke, Dec 29 2026: several handloads on one sheet to save paper): tick the
@@ -1954,8 +1957,8 @@ function handDialog(rec,done){
     <div class="note hnew" hidden>The type sets the usual gun weight, sight-in distance and barrel math.</div>
     <div class="hsec"><h4>Bullet</h4><div class="g2" style="margin-top:0"><div><label class="l">MAKER</label><div><select id="hbmk" aria-label="Bullet maker"></select></div><input id="hbmo" class="hoth" hidden autocomplete="off" placeholder="maker name" aria-label="Bullet maker"></div><div><label class="l">BULLET</label><div><select id="hbs" aria-label="Bullet"></select></div><input id="hbno" class="hoth" hidden autocomplete="off" placeholder="bullet name" aria-label="Bullet name"></div></div><small class="fhint">pick a bullet to fill in weight, diameter and BC</small>
     <div class="g3"><div><label class="l">WEIGHT (GR)</label><input id="hgr" inputmode="decimal"></div><div><label class="l">DIAMETER (IN) <span class="opt">(optional)</span></label><input id="hdm" inputmode="decimal"></div><div><label class="l">BC (G1) <span class="opt">(optional)</span></label><input id="hbc" inputmode="decimal"></div></div></div>
-    <div class="hsec"><h4>Powder, primer and seating</h4><div class="g3 gpw"><div><label class="l">POWDER</label>${powderSelect("hpw")}</div><div><label class="l">CHARGE (GR)</label><input id="hpg" inputmode="decimal"></div><div><label class="l" title="Cartridge overall length">C.O.L. (IN) <span class="opt">(optional)</span></label><input id="hcol" inputmode="decimal"></div></div>
-    <div class="gpr"><label class="l">PRIMER <span class="opt">(optional)</span></label>${primerSelect("hpr")}</div></div>
+    <div class="hsec"><h4>Powder, primer, brass and seating</h4><div class="g3 gpw"><div><label class="l">POWDER</label>${powderSelect("hpw")}</div><div><label class="l">CHARGE (GR)</label><input id="hpg" inputmode="decimal"></div><div><label class="l" title="Cartridge overall length">C.O.L. (IN) <span class="opt">(optional)</span></label><input id="hcol" inputmode="decimal"></div></div>
+    <div class="g2 gpr"><div><label class="l">PRIMER <span class="opt">(optional)</span></label>${primerSelect("hpr")}</div><div><label class="l">BRASS <span class="opt">(optional)</span></label>${brassSelect("hbr")}</div></div></div>
     <div class="hsec"><h4>Velocity</h4><div class="g2"><div><label class="l">VELOCITY (FPS) <span class="opt">(optional)</span></label><input id="hfps" inputmode="decimal"><small class="fhint">leave empty if untested</small></div><div><label class="l">BARREL (IN) <span class="opt">(optional)</span></label><input id="hbl2" inputmode="decimal"><small class="fhint">manual's test barrel or yours</small></div></div></div>
     <details class="btab hcd" id="hcd"><summary>More details <span class="muted" style="font-weight:500">(purpose, cost, notes)</span></summary>
     <div class="g2"><div><label class="l">PURPOSE</label><select id="hpu">${PURPOSES.map(x=>`<option>${x}</option>`).join("")}</select></div><div><label class="l">NOTES <span class="opt">(optional)</span></label><input id="hno" autocomplete="off"></div></div>
@@ -2054,7 +2057,7 @@ function handDialog(rec,done){
     if(["ArrowDown","ArrowUp","Enter"," "].includes(e.key)){e.preventDefault();openCart();}
     else if(e.key.length===1&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();openCart(e.key);}
   };
-  powderBox(q("#hpw"),touch);primerBox(q("#hpr"),touch);
+  powderBox(q("#hpw"),touch);primerBox(q("#hpr"),touch);brassBox(q("#hbr"),touch);
   if(touch){
     sheetSelect("hpu","purpose");sheetSelect("hnt","cartridge type");
   }
@@ -2063,7 +2066,7 @@ function handDialog(rec,done){
   const o0=opts.find(o=>o.cart===rec.cartridge&&o.cat.title===rec.category)||opts.find(o=>o.cart===rec.cartridge);
   val("hc",o0?o0.text:rec.cartridge);val("hnn","");val("hnd","");showNew();
   setBul(rec.bullet_maker,rec.bullet);val("hn",rec.name);val("hgr",rec.bullet_gr);val("hdm",rec.diameter_in);val("hbc",rec.bc_g1);
-  q("#hpw").setPowder(rec.powder);q("#hpr").setPick(rec.primer);val("hpg",rec.powder_gr);val("hcol",rec.col_in);val("hfps",rec.muzzle_fps);val("hbl2",rec.barrel_in);
+  q("#hpw").setPowder(rec.powder);q("#hpr").setPick(rec.primer);q("#hbr").setPick(rec.brass);val("hpg",rec.powder_gr);val("hcol",rec.col_in);val("hfps",rec.muzzle_fps);val("hbl2",rec.barrel_in);
   q("#hpu").value=rec.purpose||"Hunting";
   val("hcb",rec.bullet_cost);val("hcp",rec.powder_cost_lb);val("hcr",rec.primer_cost);val("hcs",rec.brass_cost);q("#hcu").value=rec.brass_reuse||5;
   const hasParts=+rec.bullet_cost||+rec.powder_cost_lb||+rec.primer_cost||+rec.brass_cost;
@@ -2103,7 +2106,7 @@ function handDialog(rec,done){
       let name=q("#hn").value.trim();
       if(!name)name=[mk,bn,g(gr)+" gr"].filter(Boolean).join(" ")+(pw?` + ${pw} ${g(pg)} gr`:` + ${g(pg)} gr`);
       r=Object.assign({id:edit?rec.id:"h"+Date.now()+Math.random().toString(36).slice(2,6),category:cat.title,cartridge:cart,name,bullet_maker:mk,bullet:bn,
-        bullet_gr:gr,diameter_in:dm,bc_g1:bc,powder:pw,powder_gr:pg,muzzle_fps:fps||0,barrel_in:bl||0,col_in:col||0,primer:q("#hpr").value.trim(),purpose:q("#hpu").value,cost:cost>0?+cost.toFixed(4):0,notes:q("#hno").value.trim()},
+        bullet_gr:gr,diameter_in:dm,bc_g1:bc,powder:pw,powder_gr:pg,muzzle_fps:fps||0,barrel_in:bl||0,col_in:col||0,primer:q("#hpr").value.trim(),brass:q("#hbr").value.trim(),purpose:q("#hpu").value,cost:cost>0?+cost.toFixed(4):0,notes:q("#hno").value.trim()},
         tot>0?{bullet_cost:0,powder_cost_lb:0,primer_cost:0,brass_cost:0,brass_reuse:5}:parts);
     }catch(e){alert(e.message);return;}
     const rows=readHand();const i=rows.findIndex(x=>x.id===r.id);
@@ -2160,7 +2163,7 @@ function ladderAnalysis(t){
   return res;
 }
 const ladderName=t=>t.name||[t.cartridge,t.powder].filter(Boolean).join("  ·  ")||"Ladder test";
-const ladderFacts=t=>[t.cartridge,t.bullet_gr?`${t.bullet?t.bullet+" ":""}${g(t.bullet_gr)} gr`:t.bullet,t.powder,t.primer,t.col_in?`C.O.L. ${(+t.col_in).toFixed(3)} in`:"",t.barrel_in?`${g(t.barrel_in)} in barrel`:""].filter(Boolean).join("  ·  ");
+const ladderFacts=t=>[t.cartridge,t.bullet_gr?`${t.bullet?t.bullet+" ":""}${g(t.bullet_gr)} gr`:t.bullet,t.powder,t.primer,t.brass,t.col_in?`C.O.L. ${(+t.col_in).toFixed(3)} in`:"",t.barrel_in?`${g(t.barrel_in)} in barrel`:""].filter(Boolean).join("  ·  ");
 const fps0=v=>v==null?"—":Math.round(v).toLocaleString();
 function showLadder(id){
   document.title=`${APP_TITLE} — Ladder tests`;
@@ -2238,7 +2241,7 @@ function ladderPage(t){
       const makers=[...new Set(BULLETS.map(b=>b.maker))].sort((x,y)=>y.length-x.length);
       const bt=(t.bullet||"").trim(),mkr=makers.find(m=>bt.toLowerCase().startsWith(m.toLowerCase()+" "))||"";
       handDialog({category:t.category,cartridge:t.cartridge,bullet_maker:mkr,bullet:mkr?bt.slice(mkr.length).trim():bt,bullet_gr:t.bullet_gr,
-        powder:t.powder,primer:t.primer,powder_gr:r.gr,muzzle_fps:Math.round(r.mean),barrel_in:t.barrel_in,col_in:t.col_in,
+        powder:t.powder,primer:t.primer,brass:t.brass,powder_gr:r.gr,muzzle_fps:Math.round(r.mean),barrel_in:t.barrel_in,col_in:t.col_in,
         notes:`From ladder test "${ladderName(t)}": ${r.n} shot${r.n>1?"s":""}${r.sd!=null?`, SD ${r.sd.toFixed(1)} fps`:""}`},h=>navigate("hand",null,h.id));
     };
     drawChart(a);
@@ -2292,11 +2295,11 @@ function ladderDialog(t,done,from){
     <label class="l" style="margin-top:12px">CARTRIDGE</label><button type="button" class="lcart" id="lcb"></button>
     <div class="g2"><div><label class="l">BULLET <span class="opt">(optional)</span></label><input id="lbu" autocomplete="off"></div><div><label class="l">WEIGHT (GR) <span class="opt">(optional)</span></label><input id="lbw" inputmode="decimal"></div></div>
     <div class="g3 gpw"><div><label class="l">POWDER</label>${powderSelect("lpw")}</div><div><label class="l">BARREL (IN) <span class="opt">(optional)</span></label><input id="lbr" inputmode="decimal"></div><div><label class="l" title="Cartridge overall length">C.O.L. (IN) <span class="opt">(optional)</span></label><input id="lcol" inputmode="decimal"></div></div>
-    <div class="gpr"><label class="l">PRIMER <span class="opt">(optional)</span></label>${primerSelect("lpr")}</div>
+    <div class="g2 gpr"><div><label class="l">PRIMER <span class="opt">(optional)</span></label>${primerSelect("lpr")}</div><div><label class="l">BRASS <span class="opt">(optional)</span></label>${brassSelect("lbs")}</div></div>
     ${edit?"":`<h4 class="fsub">Charges <span class="opt">(optional)</span></h4><div class="g3" style="margin-top:0"><div><label class="l">FIRST CHARGE (GR)</label><input id="lc0" inputmode="decimal"></div><div><label class="l">STEP (GR)</label><input id="lcs" inputmode="decimal"></div><div><label class="l">NUMBER OF CHARGES</label><input id="lcn" inputmode="numeric" placeholder="e.g. 5"></div></div>
     <div class="note">The lightest charge, the step between charges and the number of charges fill in the ladder. You can add, change or remove them later.</div>`}
     <div class="g2"><div><label class="l">TEST NAME <span class="opt">(optional)</span></label><input id="lnm" autocomplete="off"></div><div><label class="l">DATE</label><input id="ldt" type="date"></div></div>
-    <label class="l" style="margin-top:14px">NOTES (BRASS, WEATHER...) <span class="opt">(optional)</span></label><input id="lno" autocomplete="off">
+    <label class="l" style="margin-top:14px">NOTES (WEATHER...) <span class="opt">(optional)</span></label><input id="lno" autocomplete="off">
     <div class="safety"><b class="dis">YOUR OWN RESULTS</b>${esc(LADDER_NOTE)}</div>
     <div class="btns"><button class="btn p" id="lsv">${edit?"Save changes":"Start test"}</button><button class="btn" id="lcx">Cancel</button></div>`,"full");
   const q=x=>$(x,m),touch=matchMedia("(pointer:coarse)").matches,cb=q("#lcb");
@@ -2309,14 +2312,14 @@ function ladderDialog(t,done,from){
   cb.onkeydown=e=>{if(e.key.length===1&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&e.key!==" "){e.preventDefault();open(e.key);}};
   showCart();
   const val=(id,v)=>{q("#"+id).value=v==null||v===0?"":v;};
-  powderBox(q("#lpw"),touch);primerBox(q("#lpr"),touch);
-  val("lbu",t.bullet);val("lbw",t.bullet_gr);q("#lpw").setPowder(t.powder);q("#lpr").setPick(t.primer);val("lbr",t.barrel_in);val("lcol",t.col_in);val("lnm",t.name);val("lno",t.notes);
+  powderBox(q("#lpw"),touch);primerBox(q("#lpr"),touch);brassBox(q("#lbs"),touch);
+  val("lbu",t.bullet);val("lbw",t.bullet_gr);q("#lpw").setPowder(t.powder);q("#lpr").setPick(t.primer);q("#lbs").setPick(t.brass);val("lbr",t.barrel_in);val("lcol",t.col_in);val("lnm",t.name);val("lno",t.notes);
   q("#ldt").value=t.created||new Date().toISOString().slice(0,10);
   // copy the cartridge, bullet, weight, powder, C.O.L. and barrel from one of your handloads (Zeke, Nov 16 2026)
   const fh=q("#lfromh");
   const copy=r=>{
     pk={cart:r.cartridge,cat:CATEGORIES.find(c=>c.title===r.category)||null};showCart();
-    val("lbu",[r.bullet_maker,r.bullet].filter(Boolean).join(" "));val("lbw",+r.bullet_gr||"");q("#lpw").setPowder(r.powder);q("#lpr").setPick(r.primer);val("lbr",+r.barrel_in||"");val("lcol",+r.col_in||"");
+    val("lbu",[r.bullet_maker,r.bullet].filter(Boolean).join(" "));val("lbw",+r.bullet_gr||"");q("#lpw").setPowder(r.powder);q("#lpr").setPick(r.primer);q("#lbs").setPick(r.brass);val("lbr",+r.barrel_in||"");val("lcol",+r.col_in||"");
   };
   if(fh)fh.onclick=()=>pickSheet(hands,{text:r=>handName(r),find:r=>[handName(r),r.cartridge,r.bullet_maker,r.bullet,r.powder].join(" "),head:r=>r.cartridge,none:"handload",cur:()=>null,
     pick:copy},touch?null:{el:fh,input:fh,typed:""});
@@ -2328,7 +2331,7 @@ function ladderDialog(t,done,from){
     try{
       if(!pk)throw new Error("Choose a cartridge.");
       n={cartridge:pk.cart,category:pk.cat?pk.cat.title:"",bullet:q("#lbu").value.trim(),bullet_gr:num("lbw","Bullet weight",1,2000),
-        powder:q("#lpw").value.trim(),primer:q("#lpr").value.trim(),barrel_in:num("lbr","Barrel length",1,60),col_in:num("lcol","C.O.L.",0.3,8),name:q("#lnm").value.trim(),notes:q("#lno").value.trim(),
+        powder:q("#lpw").value.trim(),primer:q("#lpr").value.trim(),brass:q("#lbs").value.trim(),barrel_in:num("lbr","Barrel length",1,60),col_in:num("lcol","C.O.L.",0.3,8),name:q("#lnm").value.trim(),notes:q("#lno").value.trim(),
         created:q("#ldt").value||new Date().toISOString().slice(0,10)};
       if(!edit){
         const c0=num("lc0","The first charge",0.1,300),st=num("lcs","The step",0.01,10),cn=num("lcn","The number of charges",1,30);
