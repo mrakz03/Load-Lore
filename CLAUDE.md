@@ -271,6 +271,17 @@ into web/www.
   other loads' grades are unchanged). Head to Head leaves cost out of its keys ("no cost given").
   On touch screens the form's pickers (cartridge, bullet, powder, purpose) open
   pickSheet too (sheetSelect puts a clear button over a <select>; powder: powderBox); pickSheet over a dialog hands the back button back to the dialog when it closes.
+- Dialogs and messages (Dec 29 2026, Zeke): no browser alert() / confirm(). modal(inner, "full form") is a form: a click
+  outside, Esc or the back button asks "Discard what you typed?" when something was typed; Cancel and Save close it.
+  Questions go through ask(text, yes) (a promise), messages through tell(text), a form's mistakes through
+  showErr(m, fieldErr(text, box id)): a red line under the box's row. modal() also names the dialog, keeps Tab inside,
+  gives the focus back, and ties each label.l to its box (linkLabels; nameBoxes for the boxes that open a list), so a new
+  form box needs only the label before it. Dictionary and handload rows open with Enter / Space (ROWBTN, rowKeys).
+- Filled accent areas (buttons, active tab, chips) use --fill / --fill-h (a theme's optional "fill" / "fill_hover", else its
+  accent): Classic's are darker than its accent so white text reads (4.9:1). Links and outlines keep --accent.
+- Long lists (Dec 29 2026): 12 Gauge has 685 loads. The dictionary's filter redraws 120 ms after the last letter; phone
+  cards off screen aren't laid out (content-visibility); use fmt0 (one shared Intl formatter), not toLocaleString per figure.
+- Hornady Precision Hunter ELD-X and Winchester Super-X Power-Point .22 LR are purpose Hunting (were Match / Target).
 - Box labels (Dec 8 2026, Zeke): an opened handload's More menu has "Print box label" first (Zeke, Dec 8 2026: moved there from All details) (labelDialog / boxLabel): a label to
   tape on an ammo box: cartridge, load name, bullet, powder, primer, C.O.L., velocity (or Untested), write-in Date /
   Qty lines (Large adds purpose, notes and Brass: the saved brass, or a write-in line when it has none); an untested load gets a write-in Velocity line. Small 3.5 x 2 in or Large 3.75 x 3 in (two across Letter and A4 at
