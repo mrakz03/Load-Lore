@@ -33,7 +33,7 @@ HANDLOAD_NOTE = ("Not reloading data. The app DOES NOT check pressure or safety.
 HANDLOAD_FIELDS = ["id", "category", "cartridge", "name", "bullet_maker", "bullet", "bullet_gr",
                    "diameter_in", "bc_g1", "powder", "powder_gr", "muzzle_fps", "barrel_in",
                    "purpose", "cost", "bullet_cost", "powder_cost_lb", "primer_cost",
-                   "brass_cost", "brass_reuse", "notes", "col_in", "primer"]
+                   "brass_cost", "brass_reuse", "notes", "col_in", "primer", "brass"]
 
 # Handload powders by maker (Zeke, Nov 16 2026: the web form lists them under brand headings).
 # Names are what saved handloads hold, so keep an old name when a list changes.
@@ -100,6 +100,16 @@ PRIMER_BRANDS = {
 }
 
 PRIMERS = [p for b in sorted(PRIMER_BRANDS, key=str.lower) for p in PRIMER_BRANDS[b]]
+
+# Handload brass (Dec 29 2026, Zeke: optional brass maker / source): the form's Brass box lists makers of
+# reloading brass, then common sources; any other text can be typed ("Lapua, 3rd firing"). Saved as text.
+BRASS_BRANDS = {
+    "Makers": ["ADG", "Alpha Munitions", "Federal", "Fiocchi", "Hornady", "Lapua", "Norma", "Nosler", "Peterson",
+               "PPU", "Remington", "Sellier & Bellot", "Starline", "Winchester"],
+    "Used or mixed": ["Once-fired", "Range pickup", "Mixed headstamps"],
+}
+
+BRASS = [p for ps in BRASS_BRANDS.values() for p in ps]
 
 # Default scoring weights: velocity / energy / recoil / cost / Taylor KO / HITS.
 # 3 / 3 / 1 / 3 / 3 / 3 -> about 19% each, recoil 6%. Shotshells have no Taylor KO / HITS
