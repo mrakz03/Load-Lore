@@ -246,7 +246,8 @@ LINE_PREFIXES = sorted(
 THEMES = {
     "Classic": dict(bg="#0e1014", surface="#171a21", surface_2="#222732", border="#2d333f",
                     text="#e8eaee", muted="#8a93a3", accent="#4c8dff", accent_hover="#6aa0ff",
-                    on_accent="#ffffff", side="#12151b", danger="#e5534b", hand="#5fd1b4", scheme="dark"),
+                    on_accent="#ffffff", side="#12151b", danger="#e5534b", hand="#5fd1b4", scheme="dark",
+                    fill="#2f6be0", fill_hover="#346fe0"),   # white text on the accent itself is only 3.2:1
     "Light": dict(bg="#f3f5f8", surface="#ffffff", surface_2="#e9edf3", border="#d3d9e2",
                   text="#161b24", muted="#5b6576", accent="#2563eb", accent_hover="#3b82f6",
                   on_accent="#ffffff", side="#ffffff", danger="#c62828", hand="#0f8a6c", scheme="light"),

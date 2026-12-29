@@ -27,7 +27,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <style>
-:root{--best:#4c8dff;--bg:#0e1014;--surface:#171a21;--surface2:#222732;--border:#2d333f;--text:#e8eaee;--muted:#8a93a3;--accent:#4c8dff;--accent-h:#6aa0ff;--on-accent:#fff;--side:#12151b;--danger:#e5534b;--hand:#5fd1b4;color-scheme:dark}
+:root{--best:#4c8dff;--bg:#0e1014;--surface:#171a21;--surface2:#222732;--border:#2d333f;--text:#e8eaee;--muted:#8a93a3;--accent:#4c8dff;--accent-h:#6aa0ff;--fill:#2f6be0;--fill-h:#346fe0;--on-accent:#fff;--side:#12151b;--danger:#e5534b;--hand:#5fd1b4;color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{font-size:calc(16px * var(--ts,1))}
 html,body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
@@ -45,8 +45,8 @@ body{padding:max(16px,env(safe-area-inset-top)) 16px max(28px,env(safe-area-inse
 .nav{display:flex;gap:4px}
 .nav>button{flex:1;background:none;border:0;color:var(--muted);font:inherit;font-weight:700;font-size:.74rem;padding:7px 4px 6px;border-radius:10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:54px}
 .nav>button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.nav>button.on{color:var(--on-accent);background:var(--accent)}
-@media(max-width:899px){.nav>button.phon{color:var(--on-accent);background:var(--accent)}}
+.nav>button.on{color:var(--on-accent);background:var(--fill)}
+@media(max-width:899px){.nav>button.phon{color:var(--on-accent);background:var(--fill)}}
 .nav .sub{display:none}
 /* menus (Zeke, Nov 16 2026): phones show five tabs (Home, Head to Head, Load Dictionary, My Bench,
    Settings); the PC sidebar lists every page in two groups, Loads and My Bench (.pc rows, .nh headings) */
@@ -68,7 +68,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .feat{display:grid;grid-template-columns:1fr;gap:12px}
 .fcard{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px;text-align:left;color:var(--text);font:inherit;cursor:pointer}
 @media(hover:hover){.fcard:hover{border-color:var(--accent);background:var(--surface2)}}
-.fcard .ic{width:40px;height:40px;border-radius:10px;background:var(--accent);display:flex;align-items:center;justify-content:center}
+.fcard .ic{width:40px;height:40px;border-radius:10px;background:var(--fill);display:flex;align-items:center;justify-content:center}
 .fcard .ic svg{width:22px;height:22px;stroke:var(--on-accent);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .fcard b{font-size:1.15rem}.fcard span{color:var(--muted);font-size:.92rem;line-height:1.45}
 .fcard .cnt{color:var(--accent);font-weight:700;font-size:.85rem}
@@ -87,7 +87,7 @@ button.hgh{cursor:pointer}.hgh .chev{color:var(--muted);font-weight:400}
 @media(hover:hover){button.hgh:hover .chev,button.hgh:hover b{color:var(--accent)}}
 .hrow{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;row-gap:2px;width:100%;background:none;border:0;border-top:1px solid var(--border);padding:13px 18px;text-align:left;color:var(--text);font:inherit;cursor:pointer}
 @media(hover:hover){.hrow:hover{background:var(--surface2)}}
-.hrow .ic{grid-row:span 2;width:36px;height:36px;border-radius:9px;background:var(--accent);display:flex;align-items:center;justify-content:center}
+.hrow .ic{grid-row:span 2;width:36px;height:36px;border-radius:9px;background:var(--fill);display:flex;align-items:center;justify-content:center}
 .hrow .ic svg{width:20px;height:20px;stroke:var(--on-accent);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .hrow b{font-size:1rem}.hrow span{color:var(--muted);font-size:.85rem;line-height:1.4}
 .hrow .cnt{color:var(--accent);font-weight:600;font-size:.72rem;margin-left:4px}   /* counts a step under the muted text (Zeke, Nov 19 2026); My Bench page matches */
@@ -132,6 +132,8 @@ button.hgh{cursor:pointer}.hgh .chev{color:var(--muted);font-weight:400}
 .lc .nm{flex:1;min-width:0;font-weight:700;line-height:1.3;word-break:break-word}
 .lc .mfig{color:var(--muted);font-size:.82rem;margin-top:6px;font-variant-numeric:tabular-nums}   /* phones: speed, energy, price without a tap (Zeke, Nov 19 2026) */
 @media(min-width:900px){#lres .lc .mfig{display:none}}
+/* phones: cards far off screen aren't laid out until you scroll near them (12 Gauge has 685) */
+@media(max-width:899px){#lres .lc:not(.open){content-visibility:auto;contain-intrinsic-size:auto 92px}}
 .lc .st{display:flex;flex-wrap:wrap;gap:4px 14px;margin:6px 0 0 calc(2.2em + 10px);font-size:.85rem;color:var(--muted)}
 .lc .st b{color:var(--text);font-weight:600}
 .lc .nm .wt{white-space:nowrap}
@@ -224,11 +226,11 @@ button.hgh{cursor:pointer}.hgh .chev{color:var(--muted);font-weight:400}
   .h2hp .slots{gap:12px}.h2hp .slot+.slot{border-top:1px solid var(--border);padding-top:12px}
 }
 @media(min-width:900px) and (max-width:1199px){:is(#lres,#hlist .lgrid,#flist .lgrid){gap:0 10px;font-size:.84rem}:is(#lres,#hlist .lgrid,#flist .lgrid) .lhead{font-size:.72rem}}   /* small PC windows: tighter columns */
-.prow{display:flex;gap:8px;align-items:center;margin-top:8px}.prow input{max-width:7.5em}
+.prow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}.prow input{max-width:7.5em}
 .prow .btn{padding:9px 12px;font-size:.85rem}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .chips button{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:99px;padding:8px 13px;font:inherit;font-size:.85rem;font-weight:700;cursor:pointer;min-height:38px}
-.chips button.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.chips button.on{background:var(--fill);border-color:var(--fill);color:var(--on-accent)}
 .chips button small{opacity:.75;font-weight:600;margin-left:3px}
 @media(max-width:600px){   /* phones: the purpose chips are one row that scrolls sideways (Zeke, Nov 19 2026) */
   #lp{flex-wrap:nowrap;overflow-x:auto;margin-left:-18px;margin-right:-18px;padding:0 18px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
@@ -239,7 +241,7 @@ button.hgh{cursor:pointer}.hgh .chev{color:var(--muted);font-weight:400}
 .pchk{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px}
 .pchk label{display:flex;align-items:center;gap:7px;font-weight:700;font-size:.9rem;cursor:pointer;min-height:32px}
 .pchk input{width:22px;height:22px;flex:none;margin:0;padding:0;border:1.5px solid var(--muted);border-radius:5px;display:grid;place-content:center;cursor:pointer}
-.pchk input:checked{background:var(--accent);border-color:var(--accent)}
+.pchk input:checked{background:var(--fill);border-color:var(--fill)}
 .pchk input:checked::before{content:"✓";color:var(--on-accent);font-size:15px;font-weight:800;line-height:1}
 .pchk input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .pchk small{opacity:.75;font-weight:600}
@@ -277,7 +279,7 @@ select:focus,select.focus,input:focus{outline:none;border-color:var(--accent)}
 .btns{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
 button.btn{background:var(--surface2);color:var(--text);border:0;border-radius:8px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer}
 button.btn:hover{background:var(--border)}
-button.btn.p{background:var(--accent);color:var(--on-accent)}button.btn.p:hover{background:var(--accent-h)}
+button.btn.p{background:var(--fill);color:var(--on-accent)}button.btn.p:hover{background:var(--fill-h)}
 .hidden{display:none!important}
 .size{display:flex;align-items:center;gap:6px;font-size:.78rem;color:var(--muted)}
 .size button{background:var(--surface2);color:var(--text);border:0;border-radius:6px;font:inherit;font-weight:800;min-width:40px;min-height:36px;cursor:pointer}
@@ -296,7 +298,11 @@ hr{border:0;border-top:1px solid var(--border);margin:10px 0}
 .bar i{display:block;height:100%;border-radius:6px;transition:width .3s}
 .note{font-size:.78rem;color:var(--muted);line-height:1.45;margin-top:8px}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.65);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:16px;z-index:10}
-.modal .card{width:100%;max-width:640px;margin:auto}
+.modal .card{width:100%;max-width:640px;margin:auto}.modal .card:focus{outline:none}
+.modal.ask .card{max-width:400px}.modal.ask p{margin:0;line-height:1.45}.modal.ask .btn.d{color:var(--danger)}
+.ferr{color:var(--danger);font-size:.84rem;font-weight:600;line-height:1.35;margin-top:6px}.prow .ferr{margin:0}
+input.bad,select.bad,button.lcart.bad{border-color:var(--danger)}
+.lc :is(.top,.trow):focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
 /* printable ammo box label (Zeke, Dec 8 2026): paper is white whatever the theme, so the label itself uses black on
    white; sizes are real inches so a printed label comes out the size it says */
 .blab{box-sizing:border-box;background:#fff;color:#000;border:1px dashed #888;overflow:hidden;font-family:Arial,Helvetica,sans-serif;line-height:1.2;display:flex;flex-direction:column;break-inside:avoid;page-break-inside:avoid}
@@ -312,7 +318,7 @@ hr{border:0;border-top:1px solid var(--border);margin:10px 0}
 .blab .bw i{flex:1;min-width:0;border-bottom:1px solid #000;margin-left:3px}
 .blab .bf{font-size:.75em;color:#555;margin-top:.04in;display:flex;justify-content:space-between}
 .blpv{display:flex;justify-content:center;margin:14px 0;padding:14px;border-radius:10px;background:var(--surface2,var(--border));overflow:hidden}
-.blopt{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-end}.blopt .btn.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.blopt{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-end}.blopt .btn.on{background:var(--fill);color:var(--on-accent);border-color:var(--fill)}
 #printsheet{display:none}
 @media print{
   @page{margin:.35in}   /* two labels across on Letter and A4 */
@@ -491,7 +497,7 @@ button.lcart.ph{color:var(--muted)}.gpr{margin-top:14px}button.lcart:focus-visib
 .links{align-items:center;gap:8px}.links .link.m{white-space:nowrap}
 .lright{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:flex-end}
 .tgl{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:99px;padding:6px 12px;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer}
-.tgl.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.tgl.on{background:var(--fill);border-color:var(--fill);color:var(--on-accent)}
 /* "Firearm setup": a box that looks like a drop-down, opening the gun / barrel / twist boxes under it */
 .firebtn{width:100%;display:flex;align-items:center;background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:11px 32px 11px 10px;font:inherit;font-size:1rem;text-align:left;cursor:pointer;position:relative;min-height:46px}
 /* the summary wraps instead of being cut off, and gets two thirds of the row (Zeke, Oct 30 2026) */
@@ -548,12 +554,12 @@ button.lcart.ph{color:var(--muted)}.gpr{margin-top:14px}button.lcart:focus-visib
 .sheet.pop .slist [role=option]{padding:8px 10px;border-bottom:0;border-radius:6px;margin:2px 0;display:flex;justify-content:space-between;gap:12px}
 .sheet.pop .slist [role=option].cur{color:var(--text);font-weight:400}
 .sheet.pop .slist [role=option].cur::after{content:"\2713";color:var(--accent)}
-.sheet.pop .slist [role=option].on{background:var(--accent);color:var(--on-accent)}
+.sheet.pop .slist [role=option].on{background:var(--fill);color:var(--on-accent)}
 .sheet.pop .slist [role=option].on.cur::after{color:var(--on-accent)}
 .slist .sadd{color:var(--accent);font-weight:600}
 .hnew[hidden]{display:none}
 .sheet.pop .slist .hd{position:static;padding:12px 10px 4px;background:none;border-bottom:0;font-size:.68rem}
-.selcover{position:absolute;inset:0;background:none;border:0;padding:0;cursor:pointer}.selcover:disabled{cursor:default}#hbs:disabled{opacity:.6}
+.selcover:focus-visible{outline:2px solid var(--accent);outline-offset:1px;border-radius:8px}.selcover{position:absolute;inset:0;background:none;border:0;padding:0;cursor:pointer}.selcover:disabled{cursor:default}#hbs:disabled{opacity:.6}
 .t3v{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:16px}
 .t3v figure{margin:0;width:min(100%,720px);display:flex;flex-direction:column;gap:6px}
 .t3v video{width:100%;max-height:80vh;border-radius:12px;background:#000;pointer-events:none}
@@ -660,6 +666,8 @@ function applyTheme(name){
   const st=document.documentElement.style;
   for(const [k,v] of Object.entries(THEME_VARS))st.setProperty(v,t[k]);
   st.setProperty("--best",t.best||t.accent);   // Head to Head winners: a theme's "best" colour, else the accent
+  // buttons and other areas filled with the accent: a theme's darker "fill" where text on its accent is hard to read
+  st.setProperty("--fill",t.fill||t.accent);st.setProperty("--fill-h",t.fill_hover||t.accent_hover);
   st.colorScheme=t.scheme;
   const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t.side;
   try{localStorage.setItem(THEME_KEY,name);}catch(e){}
@@ -804,7 +812,7 @@ function atBarrel(it,cat,len){
   return Object.assign({},it,{muzzle_fps:it.muzzle_fps*f,base:it,at_in:len});
 }
 // twist rate: Miller's stability factor from an
-// estimated bullet length; below 1.5 the BC drops 3% per 0.1 (Litz), below 1.0 it won't stabilise
+// estimated bullet length; below 1.5 the BC drops 3% per 0.1 (Litz), below 1.0 it won't stabilize
 const TWIST=DATA.twist,FIRE_NOTES=DATA.fire_notes,TW_RE={copper:new RegExp(TWIST.copper,"i"),long:new RegExp(TWIST.long,"i"),blunt:new RegExp(TWIST.blunt,"i")};
 const parseTwist=t=>{const m=String(t==null?"":t).match(/\d+(?:\.\d+)?/g);return m?parseFloat(m[m.length-1]):null;};
 function bulletLength(it,cat,d){
@@ -823,7 +831,7 @@ function stabilityText(sg,short){
   const loss=Math.round(100*(1-stabilityBC(sg)));
   if(sg>=TWIST.sg_min&&!loss)return "stable";
   if(sg>=TWIST.sg_min)return `marginal${short?"":":"} BC −${loss}%`;
-  return short?"won't stabilise":"won't stabilise (tumbles / keyholes)";
+  return short?"won't stabilize":"won't stabilize (tumbles / keyholes)";
 }
 function atFirearm(it,cat,len,twist){
   const n=atBarrel(it,cat,len);
@@ -963,7 +971,11 @@ const cmpStr=(x,y)=>x<y?-1:x>y?1:0;
 const DEFAULT_SORT=()=>GRADES?"score":"brandl";   // grades off: brand (product line) (Zeke, Oct 31 2026)
 // Sort: brand (product line) (Zeke, Oct 31 2026): DATA.lines = PRODUCT_LINES as [lowercase prefix,
 // line], longest first; unlined loads after the lines, then bullet weight / payload lightest first.
-const productLine=it=>{const n=(it.load||it.label||"").toLowerCase();for(const [p,l] of DATA.lines)if(n.startsWith(p)&&(n.length===p.length||n[p.length]===" "))return l;return "";};
+const LINE_OF=new Map();   // load name -> its line: a sort asks for each name many times
+const productLine=it=>{
+  const n=(it.load||it.label||"").toLowerCase();let l=LINE_OF.get(n);
+  if(l===undefined){const f=DATA.lines.find(([p])=>n.startsWith(p)&&(n.length===p.length||n[p.length]===" "));LINE_OF.set(n,l=f?f[1]:"");}
+  return l;};
 const lineCmp=(a,b)=>{const x=brandOf(a.it),y=brandOf(b.it);if(x!==y)return x<y?-1:1;const p=productLine(a.it),q=productLine(b.it);
   return (p==="")-(q==="")||cmpStr(p,q)||a.it.bullet_gr-b.it.bullet_gr||cmpStr((a.it.load||a.it.label).toLowerCase(),(b.it.load||b.it.label).toLowerCase());};
 function shotSize(it){
@@ -1446,6 +1458,7 @@ function showHand(openId){
     <div class="chips" id="hcats" role="group" aria-label="Category"></div>
     <div id="hlist"></div>
     <div class="note hnote"><b class="dis">DISCLAIMER</b>${esc(SOURCE_NOTES.handload)}</div></div>`;
+  rowKeys($("#hlist"),"id");
   const items=()=>{
     const out=[];
     for(const c of CATEGORIES.filter(c=>c.grain_style&&state.detail[c.title])){syncHand(c);for(const it of state.detail[c.title])if(it.handload&&!it.peek)out.push([c,it]);}
@@ -1471,9 +1484,9 @@ function showHand(openId){
     $("#hlist").innerHTML=[...groups.values()].map(list=>`<h3 class="hgrp">${esc(list[0][1].cartridge)} <small>· ${esc(list[0][0].title)}</small></h3><div class="lgrid" style="margin-top:0;--lcols:${cols}">${lhead(handDist(list[0][0]))}${list.map(([c,it])=>{
       const r=handGrade(c,it),rec=it.rec,open=H.open===rec.id;
       const bullet=[rec.bullet_maker,rec.bullet].filter(Boolean).join(" ")||"Bullet";
-      return `<div class="lc hl ${open?"open":""}" data-id="${esc(rec.id)}"><div class="top"><div class="nm">${esc(it.load)}</div>
+      return `<div class="lc hl ${open?"open":""}" data-id="${esc(rec.id)}"><div ${ROWBTN(open,"top")}><div class="nm">${esc(it.load)}</div>
         ${GRADES&&r?`<div class="sc">${badge(r.grade)}<span class="n">#${r.rank} of ${r.peers}</span></div>`:""}</div>
-        <div class="trow"><span class="ln">${esc(it.load)}${it.recipe?`<span class="chip unt">Untested</span>`:""}</span><span class="bp">${esc(bullet)} · ${g(it.bullet_gr)} gr</span><span class="bp">${esc(rec.powder||"—")} · ${g(it.powder_gr)} gr</span>${r?`<span>${fmt0(r.st.velocity)} fps</span><span>${fmt0(r.st.energy)} ft-lbs</span><span>${money(r.st.cost)}</span>${GRADES?`<span>${badge(r.grade)}</span>`:""}`:`<span>—</span><span>—</span><span>${money(it.default_cost||null)}</span>${GRADES?"<span>—</span>":""}`}</div>
+        <div ${ROWBTN(open,"trow")}><span class="ln">${esc(it.load)}${it.recipe?`<span class="chip unt">Untested</span>`:""}</span><span class="bp">${esc(bullet)} · ${g(it.bullet_gr)} gr</span><span class="bp">${esc(rec.powder||"—")} · ${g(it.powder_gr)} gr</span>${r?`<span>${fmt0(r.st.velocity)} fps</span><span>${fmt0(r.st.energy)} ft-lbs</span><span>${money(r.st.cost)}</span>${GRADES?`<span>${badge(r.grade)}</span>`:""}`:`<span>—</span><span>—</span><span>${money(it.default_cost||null)}</span>${GRADES?"<span>—</span>":""}`}</div>
         ${r?`<div class="st" style="margin-left:0"><span><b>${fmt0(r.st.velocity)}</b> fps</span><span><b>${fmt0(r.st.energy)}</b> ft-lbs</span><span>${r.st.cost==null?"no cost given":`<b>${money(r.st.cost)}</b> a round`}</span><span>at ${g(r.dist)} yd</span></div>`
           :`<div class="st" style="margin-left:0"><span class="chip unt" style="margin-left:0">Untested</span></div>`}
         ${open?`<div class="hdet hsum">
@@ -1489,7 +1502,7 @@ function showHand(openId){
         </div>
         <div class="hbtns hact"><button class="btn p hedit">Edit</button><button class="btn hinfo">All details</button><div class="hmore"><button class="btn hmb" aria-haspopup="menu" aria-expanded="false">More <span aria-hidden="true">▾</span></button><div class="hmenu hidden" role="menu">
           <button role="menuitem" class="hprint">Print box label</button>${it.recipe?"":`<button role="menuitem" class="hshare">Share</button>`}<button role="menuitem" class="hdup">Duplicate</button><hr>
-          ${it.recipe?"":`<button role="menuitem" class="hdict">Open in Load Dictionary</button><button role="menuitem" class="hh2h">${esc(h2hText(c,it))}</button>`}<button role="menuitem" class="hlad">Start ladder test</button><button role="menuitem" class="hrng">Add to range log</button><hr>
+          ${it.recipe?"":`<button role="menuitem" class="hdict">Open in Load Dictionary</button><button role="menuitem" class="hh2h">${esc(h2hText(c,it).replace(/^\+\s*/,""))}</button>`}<button role="menuitem" class="hlad">Start ladder test</button><button role="menuitem" class="hrng">Add to range log</button><hr>
           <button role="menuitem" class="d hdel">Delete</button></div></div></div>`:""}
       </div>`;}).join("")}</div>`).join("");
     $("#hlist").querySelectorAll(".lc").forEach(el=>{
@@ -1510,7 +1523,7 @@ function showHand(openId){
       el.querySelector(".hinfo").onclick=()=>handInfo(c,it,()=>handDialog(rows.find(x=>x.id===id),r=>{H.open=r.id;draw();}));
       el.querySelector(".hprint").onclick=()=>labelDialog(c,it);
       el.querySelector(".hdup").onclick=()=>{const all2=readHand(),n=Object.assign({},it.rec,{id:newHid(),name:(it.rec.name||it.load)+" (copy)"});all2.push(n);writeHand(all2);H.open=n.id;draw();};
-      el.querySelector(".hdel").onclick=()=>{if(!confirm(`Delete "${it.label}"?`))return;writeHand(readHand().filter(x=>x.id!==id));const k=pickKey(c,it),i=H2H.indexOf(k);if(i>=0)H2H.splice(0,H2H.length,...H2H.filter(x=>x!==k));H.open=null;draw();};
+      el.querySelector(".hdel").onclick=async()=>{if(!await ask(`Delete "${it.label}"?`,"Delete"))return;writeHand(readHand().filter(x=>x.id!==id));const k=pickKey(c,it),i=H2H.indexOf(k);if(i>=0)H2H.splice(0,H2H.length,...H2H.filter(x=>x!==k));H.open=null;draw();};
       if(!it.recipe){
       el.querySelector(".hshare").onclick=()=>shareLoad(c,it);
       el.querySelector(".hdict").onclick=()=>{shared[c.title]=Object.assign({},shared[c.title],{goHand:id});navigate("loads",c);};
@@ -1577,7 +1590,7 @@ function labelDialog(c,it){
   const now=()=>{const r=readHand().find(x=>x.id===it.rec.id),c2=r&&CATEGORIES.find(x=>x.title===r.category);return r&&c2?[c2,handItem(r,c2)]:[c,it];};
   const [m,close]=modal(`<h3 style="margin:0">Print box label</h3><p class="muted" style="margin:4px 0 0;font-size:.85rem">${esc(it.load)}</p>
     <div class="blpv" id="blpv"></div>
-    <div class="blopt"><div><label class="l">SIZE</label><div class="btns" style="margin:0"><button class="btn" data-sz="sm">Small 3.5 × 2 in</button><button class="btn" data-sz="lg">Large 3.75 × 3 in</button></div></div>
+    <div class="blopt"><div><label class="l">SIZE</label><div class="btns" style="margin:0" role="group" aria-label="Label size"><button class="btn" data-sz="sm">Small 3.5 × 2 in</button><button class="btn" data-sz="lg">Large 3.75 × 3 in</button></div></div>
       <div><label class="l" for="blcp">COPIES</label><select id="blcp" style="width:auto">${[1,2,3,4,5,6,7,8,9,10].map(i=>`<option${i===LABEL.copies?" selected":""}>${i}</option>`).join("")}</select></div></div>
     <div class="note">Print at actual size (100%, not "fit to page"), then cut on the dashed line.</div>
     <div class="btns"><button class="btn p" id="blgo">Print</button><button class="btn" id="blclose">Close</button></div>`);
@@ -1648,7 +1661,7 @@ const backupCounts=d=>{const n=(x,w,ws)=>`${x} ${x===1?w:ws}`;return [n(d.hand.l
 const andList=a=>a.length>1?a.slice(0,-1).join(", ")+" and "+a[a.length-1]:a.join("");
 function backupHand(){
   const d=backupData();
-  if(!d.hand.length&&!d.ladders.length&&!d.range.length){alert("You have no handloads, ladder tests or range log entries to back up yet.");return;}
+  if(!d.hand.length&&!d.ladders.length&&!d.range.length){tell("You have no handloads, ladder tests or range log entries to back up yet.");return;}
   const txt=JSON.stringify(d,null,1),name=`load_lore_backup_${d.saved}.json`;
   const [m,close]=modal(`<h3 style="margin:0 0 6px">Back up</h3>
     <p class="muted" style="margin:0 0 10px">${esc(andList(backupCounts(d)))} in one file. Save the file, or copy the text. Restore it on any device with “Restore”.</p>
@@ -1692,8 +1705,8 @@ function restoreHand(after){
   $("#rsx",m).onclick=close;
   $("#rsf",m).onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{$("#rst",m).value=rd.result;};rd.readAsText(f);};
   $("#rsg",m).onclick=()=>{
-    try{const msg=restoreText($("#rst",m).value);close();alert(msg);after();}
-    catch(e){alert(e.message);}
+    try{const msg=restoreText($("#rst",m).value);close();after();tell(msg);}
+    catch(e){showErr(m,fieldErr(e.message,"rst"));}
   };
 }
 // ---------- sync between devices (Nov 2026, Zeke) ----------
@@ -1813,11 +1826,11 @@ function syncDialog(after){
         <button class="link" id="syd" style="color:var(--danger);margin-top:8px">Delete the synced copy</button>`;
       $("#sycp",box).onclick=async()=>{try{await navigator.clipboard.writeText(fmtCode(st.code));}catch(e){}$("#sycp",box).textContent="Copied ✓";};
       $("#syn",box).onclick=()=>{syncNow();draw();};
-      $("#sys",box).onclick=()=>{if(!confirm(`Stop syncing on this device? Its handloads stay here. To link it again later you need the code: ${fmtCode(st.code)}`))return;setSyncState(null);draw();};
+      $("#sys",box).onclick=async()=>{if(!await ask(`Stop syncing on this device? Its handloads stay here. To link it again later you need the code: ${fmtCode(st.code)}`,"Stop syncing"))return;setSyncState(null);draw();};
       $("#syd",box).onclick=async()=>{
-        if(!confirm("Delete the copy kept online under this code? Your handloads stay on this device, and your other devices stop syncing."))return;
+        if(!await ask("Delete the copy kept online under this code? Your handloads stay on this device, and your other devices stop syncing.","Delete"))return;
         try{const [c]=await syncCall("DELETE",st.code);if(c!==204&&c!==404)throw 0;setSyncState(null);draw();}
-        catch(e){alert("Couldn't reach the sync server. Try again when you're online.");}
+        catch(e){tell("Couldn't reach the sync server. Try again when you're online.");}
       };
     }else if(mode==="have"){
       box.innerHTML=`<h3 style="margin:0 0 6px">Link this device with a code</h3>
@@ -1890,12 +1903,12 @@ function ownDiameter(cat,cart){
 // one listed under another type is refused (it would make a second cartridge of that name)
 function newCartridge(opts,name,cat){
   name=(name||"").trim().split(/\s+/).join(" ");
-  if(!name)throw new Error("Enter the new cartridge's name.");
-  if(name.length>60)throw new Error("Keep the cartridge's name under 60 characters.");
+  if(!name)throw fieldErr("Enter the new cartridge's name.","hnn");
+  if(name.length>60)throw fieldErr("Keep the cartridge's name under 60 characters.","hnn");
   if(!cat)throw new Error("Pick the new cartridge's type.");
   const same=opts.filter(o=>o.cart.toLowerCase()===name.toLowerCase());
   const mine=same.find(o=>o.cat===cat);if(mine)return {cat,cart:mine.cart};
-  if(same.length)throw new Error(`${same[0].cart} is already in the list (${catName(same[0].cat)}). Pick it there, or choose that type.`);
+  if(same.length)throw fieldErr(`${same[0].cart} is already in the list (${catName(same[0].cat)}). Pick it there, or choose that type.`,"hnn");
   return {cat,cart:name};
 }
 // a library bullet for a cartridge of diameter d: same diameter within 0.0015 in,
@@ -2033,7 +2046,7 @@ function handDialog(rec,done){
   const o0=opts.find(o=>o.cart===rec.cartridge&&o.cat.title===rec.category)||opts.find(o=>o.cart===rec.cartridge);
   val("hc",o0?o0.text:rec.cartridge);val("hnn","");val("hnd","");showNew();
   setBul(rec.bullet_maker,rec.bullet);val("hn",rec.name);val("hgr",rec.bullet_gr);val("hdm",rec.diameter_in);val("hbc",rec.bc_g1);
-  q("#hpw").setPowder(rec.powder);q("#hpr").setPick(rec.primer);val("hpg",rec.powder_gr);val("hcol",rec.col_in);val("hfps",rec.muzzle_fps);val("hbl2",rec.barrel_in);
+  q("#hpw").setPowder(rec.powder);q("#hpr").setPick(rec.primer);val("hpg",rec.powder_gr);val("hcol",+rec.col_in?(+rec.col_in).toFixed(3):"");val("hfps",rec.muzzle_fps);val("hbl2",rec.barrel_in);
   q("#hpu").value=rec.purpose||"Hunting";
   val("hcb",rec.bullet_cost);val("hcp",rec.powder_cost_lb);val("hcr",rec.primer_cost);val("hcs",rec.brass_cost);q("#hcu").value=rec.brass_reuse||5;
   const hasParts=+rec.bullet_cost||+rec.powder_cost_lb||+rec.primer_cost||+rec.brass_cost;
@@ -2045,23 +2058,23 @@ function handDialog(rec,done){
   fill(rec);
   q("#hcancel").onclick=close;
   // Clear (Zeke, Nov 8 2026): empties the form after a confirmation, so a stray tap loses nothing
-  q("#hclear").onclick=()=>{if(confirm("Clear every field on this form?"))fill({});};
+  q("#hclear").onclick=async()=>{if(await ask("Clear every field on this form?","Clear")){clearErr(m);fill({});nameBoxes();}};
   q("#hsave").onclick=()=>{
     let r;
     try{
       const num=(id,label,lo,hi,blank)=>{
         const t=q("#"+id).value.trim().replace("$","");
-        if(!t){if(blank)return null;throw new Error(`${label} is required.`);}
-        const v=Number(t);if(!isFinite(v))throw new Error(`${label} must be a number.`);
-        if(v<lo||(hi!=null&&v>hi))throw new Error(`${label} must be ${hi!=null?`between ${g(lo)} and ${g(hi)}`:`${g(lo)} or more`}.`);
+        if(!t){if(blank)return null;throw fieldErr(`${label} is required.`,id);}
+        const v=Number(t);if(!isFinite(v))throw fieldErr(`${label} must be a number.`,id);
+        if(v<lo||(hi!=null&&v>hi))throw fieldErr(`${label} must be ${hi!=null?`between ${g(lo)} and ${g(hi)}`:`${g(lo)} or more`}.`,id);
         return v;};
       let cdm=0;
       const pk=isNew()?newCartridge(opts,q("#hnn").value,HAND_KINDS.find(c=>c.title===q("#hnt").value)):pickOf(q("#hc").value);
-      if(!pk)throw new Error("Choose a cartridge.");
+      if(!pk)throw fieldErr("Choose a cartridge.","hc");
       if(isNew())cdm=num("hnd","The cartridge's bullet diameter",0.1,0.7);
       const cart=pk.cart,cat=pk.cat;
       const gr=num("hgr","Bullet weight",1,2000),fps=num("hfps","Velocity",100,5500,true),pg=num("hpg","Powder charge",0.1,300);
-      let dm=num("hdm","Diameter",0.1,0.7,true);if(dm==null)dm=cdm||ownDiameter(cat,cart)||bulletDiameter({cartridge:cart,bullet_gr:gr});if(!dm)throw new Error("Enter the bullet diameter.");
+      let dm=num("hdm","Diameter",0.1,0.7,true);if(dm==null)dm=cdm||ownDiameter(cat,cart)||bulletDiameter({cartridge:cart,bullet_gr:gr});if(!dm)throw fieldErr("Enter the bullet diameter.","hdm");
       let bc=num("hbc","Ballistic coefficient",0.01,1.5,true);
       if(bc==null)bc=+(gr/7000/(dm*dm)*(cat.group==="Handgun"?0.95:1.7)).toFixed(3);
       const bl=num("hbl2","Barrel length",1,60,true),col=num("hcol","C.O.L.",0.3,8,true);
@@ -2075,10 +2088,10 @@ function handDialog(rec,done){
       r=Object.assign({id:edit?rec.id:"h"+Date.now()+Math.random().toString(36).slice(2,6),category:cat.title,cartridge:cart,name,bullet_maker:mk,bullet:bn,
         bullet_gr:gr,diameter_in:dm,bc_g1:bc,powder:pw,powder_gr:pg,muzzle_fps:fps||0,barrel_in:bl||0,col_in:col||0,primer:q("#hpr").value.trim(),purpose:q("#hpu").value,cost:cost>0?+cost.toFixed(4):0,notes:q("#hno").value.trim()},
         tot>0?{bullet_cost:0,powder_cost_lb:0,primer_cost:0,brass_cost:0,brass_reuse:5}:parts);
-    }catch(e){alert(e.message);return;}
+    }catch(e){showErr(m,e);return;}
     const rows=readHand();const i=rows.findIndex(x=>x.id===r.id);
     if(i>=0)rows[i]=r;else rows.push(r);
-    if(!writeHand(rows)){alert("Couldn't save: browser storage isn't available.");return;}
+    if(!writeHand(rows)){showErr(m,new Error("Couldn't save: browser storage isn't available."));return;}
     close();done(r);
   };
   if(!touch)cv.focus();
@@ -2168,7 +2181,7 @@ function ladderPage(t){
   $("#lgol").onclick=()=>navigate("ladder");
   $("#ledit").onclick=()=>ladderDialog(t,n=>{Object.assign(t,n);ladderPage(t);});
   $("#lshare").onclick=()=>shareLink(`Ladder test: ${ladderName(t)}`,shareURL({t:"t",x:t}));
-  $("#ldel").onclick=()=>{if(!confirm(`Delete the ladder test "${ladderName(t)}"?`))return;writeLadders(readLadders().filter(x=>x.id!==t.id));navigate("ladder",null,null,"replace");};
+  $("#ldel").onclick=async()=>{if(!await ask(`Delete the ladder test "${ladderName(t)}"?`,"Delete"))return;writeLadders(readLadders().filter(x=>x.id!==t.id));navigate("ladder",null,null,"replace");};
   const rowStats=(c,el)=>{
     const s=shotStats(c.shots),bad=String(c.shots||"").split(/[\s,;]+/).filter(Boolean).length-s.n;
     el.innerHTML=s.n?`<b>${s.n}</b> shot${s.n>1?"s":""}  ·  avg <b>${fps0(s.mean)}</b>${s.sd!=null?`  ·  SD <b>${s.sd.toFixed(1)}</b>  ·  ES <b>${fps0(s.es)}</b>`:""}${bad>0?`  <span class="lwarn">· ${bad} not read (100–6000 fps)</span>`:""}`:`<span class="muted">No velocities yet</span>`;
@@ -2179,15 +2192,16 @@ function ladderPage(t){
       <div><label class="l">VELOCITIES (FPS)</label><input class="lv" autocomplete="off" value="${esc(c.shots||"")}" placeholder="e.g. 2650 2662 2648" aria-label="Velocities in fps"></div>
       <div><label class="l">GROUP (IN) <span class="opt">(optional)</span></label><input class="lgp" inputmode="decimal" value="${esc(c.group||"")}" aria-label="Group size in inches"></div></div>
       <div class="lr2"><span class="lst"></span><span class="sp"></span><span class="pchk"><label><input type="checkbox" class="lpr"${c.pressure?" checked":""}>Pressure signs</label></span><button class="link lx" aria-label="Remove this charge">Remove</button></div></div>`).join("");
+    linkLabels($("#lrows"));
     $("#lrows").querySelectorAll(".lrow").forEach(el=>{
       const c=t.charges[+el.dataset.i],st=el.querySelector(".lst");rowStats(c,st);
       el.querySelector(".lgr").oninput=e=>{const v=parseFloat(e.target.value);c.gr=isFinite(v)&&v>0?+v:null;save();drawResults();};
       el.querySelector(".lv").oninput=e=>{c.shots=e.target.value;rowStats(c,st);save();drawResults();};
       el.querySelector(".lgp").oninput=e=>{const v=parseFloat(e.target.value);c.group=isFinite(v)&&v>0?+v:null;save();drawResults();};
       el.querySelector(".lpr").onchange=e=>{c.pressure=e.target.checked;el.classList.toggle("pr",c.pressure);save();drawResults();};
-      el.querySelector(".lx").onclick=()=>{
-        if((c.shots||"").trim()&&!confirm(`Remove the ${c.gr?g(c.gr)+" gr ":""}charge and its velocities?`))return;
-        t.charges.splice(+el.dataset.i,1);save();drawRows();drawResults();};
+      el.querySelector(".lx").onclick=async()=>{
+        if((c.shots||"").trim()&&!await ask(`Remove the ${c.gr?g(c.gr)+" gr ":""}charge and its velocities?`,"Remove"))return;
+        t.charges.splice(t.charges.indexOf(c),1);save();drawRows();drawResults();};
     });
   };
   function drawResults(){
@@ -2280,23 +2294,23 @@ function ladderDialog(t,done,from){
   showCart();
   const val=(id,v)=>{q("#"+id).value=v==null||v===0?"":v;};
   powderBox(q("#lpw"),touch);primerBox(q("#lpr"),touch);
-  val("lbu",t.bullet);val("lbw",t.bullet_gr);q("#lpw").setPowder(t.powder);q("#lpr").setPick(t.primer);val("lbr",t.barrel_in);val("lcol",t.col_in);val("lnm",t.name);val("lno",t.notes);
+  val("lbu",t.bullet);val("lbw",t.bullet_gr);q("#lpw").setPowder(t.powder);q("#lpr").setPick(t.primer);val("lbr",t.barrel_in);val("lcol",+t.col_in?(+t.col_in).toFixed(3):"");val("lnm",t.name);val("lno",t.notes);
   q("#ldt").value=t.created||new Date().toISOString().slice(0,10);
   // copy the cartridge, bullet, weight, powder, C.O.L. and barrel from one of your handloads (Zeke, Nov 16 2026)
   const fh=q("#lfromh");
   const copy=r=>{
     pk={cart:r.cartridge,cat:CATEGORIES.find(c=>c.title===r.category)||null};showCart();
-    val("lbu",[r.bullet_maker,r.bullet].filter(Boolean).join(" "));val("lbw",+r.bullet_gr||"");q("#lpw").setPowder(r.powder);q("#lpr").setPick(r.primer);val("lbr",+r.barrel_in||"");val("lcol",+r.col_in||"");
+    val("lbu",[r.bullet_maker,r.bullet].filter(Boolean).join(" "));val("lbw",+r.bullet_gr||"");q("#lpw").setPowder(r.powder);q("#lpr").setPick(r.primer);val("lbr",+r.barrel_in||"");val("lcol",+r.col_in?(+r.col_in).toFixed(3):"");
   };
   if(fh)fh.onclick=()=>pickSheet(hands,{text:r=>handName(r),find:r=>[handName(r),r.cartridge,r.bullet_maker,r.bullet,r.powder].join(" "),head:r=>r.cartridge,none:"handload",cur:()=>null,
     pick:copy},touch?null:{el:fh,input:fh,typed:""});
   if(from)copy(from);
   q("#lcx").onclick=close;
   q("#lsv").onclick=()=>{
-    const num=(id,label,lo,hi)=>{const s=q("#"+id).value.trim();if(!s)return null;const v=Number(s);if(!isFinite(v)||v<lo||v>hi)throw new Error(`${label} must be between ${g(lo)} and ${g(hi)}.`);return v;};
+    const num=(id,label,lo,hi)=>{const s=q("#"+id).value.trim();if(!s)return null;const v=Number(s);if(!isFinite(v)||v<lo||v>hi)throw fieldErr(`${label} must be between ${g(lo)} and ${g(hi)}.`,id);return v;};
     let n;
     try{
-      if(!pk)throw new Error("Choose a cartridge.");
+      if(!pk)throw fieldErr("Choose a cartridge.","lcb");
       n={cartridge:pk.cart,category:pk.cat?pk.cat.title:"",bullet:q("#lbu").value.trim(),bullet_gr:num("lbw","Bullet weight",1,2000),
         powder:q("#lpw").value.trim(),primer:q("#lpr").value.trim(),barrel_in:num("lbr","Barrel length",1,60),col_in:num("lcol","C.O.L.",0.3,8),name:q("#lnm").value.trim(),notes:q("#lno").value.trim(),
         created:q("#ldt").value||new Date().toISOString().slice(0,10)};
@@ -2305,13 +2319,13 @@ function ladderDialog(t,done,from){
         n.charges=[];
         if(c0!=null){const k=Math.round(cn||(st?5:1));for(let i=0;i<k;i++)n.charges.push({gr:+(c0+i*(st||0)).toFixed(2),shots:"",group:null,pressure:false});}
         if(!n.charges.length)n.charges.push({gr:null,shots:"",group:null,pressure:false});
-        if(new Set(n.charges.map(c=>c.gr)).size<n.charges.length&&n.charges.length>1)throw new Error("Enter a step, so each charge is different.");
+        if(new Set(n.charges.map(c=>c.gr)).size<n.charges.length&&n.charges.length>1)throw fieldErr("Enter a step, so each charge is different.","lcs");
         n.id="l"+Date.now()+Math.random().toString(36).slice(2,6);
       }
-    }catch(e){alert(e.message);return;}
+    }catch(e){showErr(m,e);return;}
     const all=readLadders();
     if(edit){const i=all.findIndex(x=>x.id===t.id);n=Object.assign({},all[i]||t,n);if(i>=0)all[i]=n;else all.push(n);}else all.push(n);
-    if(!writeLadders(all)){alert("Couldn't save: browser storage isn't available.");return;}
+    if(!writeLadders(all)){showErr(m,new Error("Couldn't save: browser storage isn't available."));return;}
     close();done(n);
   };
   if(!touch)cb.focus();
@@ -2445,21 +2459,21 @@ function rangeDialog(e,done,from,pre){
   const shr=q("#rshr");
   if(shr)shr.onclick=()=>{const x=readRange().find(y=>y.id===e.id)||e;shareLink(`Range log: ${rangeName(x)}  ·  ${x.cartridge}`,shareURL({t:"r",x}));};
   const dl=q("#rdl");
-  if(dl)dl.onclick=()=>{if(!confirm("Delete this range entry?"))return;writeRange(readRange().filter(x=>x.id!==e.id));close();done(null);};
+  if(dl)dl.onclick=async()=>{if(!await ask("Delete this range entry?","Delete"))return;writeRange(readRange().filter(x=>x.id!==e.id));close();done(null);};
   q("#rsv").onclick=()=>{
-    const num=(id,label,lo,hi)=>{const s=q("#"+id).value.trim();if(!s)return null;const v=Number(s);if(!isFinite(v)||v<lo||v>hi)throw new Error(`${label} must be between ${g(lo)} and ${g(hi)}.`);return v;};
+    const num=(id,label,lo,hi)=>{const s=q("#"+id).value.trim();if(!s)return null;const v=Number(s);if(!isFinite(v)||v<lo||v>hi)throw fieldErr(`${label} must be between ${g(lo)} and ${g(hi)}.`,id);return v;};
     let n;
     try{
-      if(!pk)throw new Error("Choose a cartridge.");
-      if(!ld)throw new Error("Choose a load, or type one that isn't listed.");
+      if(!pk)throw fieldErr("Choose a cartridge.","rcb");
+      if(!ld)throw fieldErr("Choose a load, or type one that isn't listed.","rlb");
       n={cartridge:pk.cart,category:pk.cat?pk.cat.title:"",key:ld.it?pickKey(pk.cat,ld.it):"",load:ld.it?ld.it.label:ld.name,
         date:q("#rdt").value||new Date().toISOString().slice(0,10),dist:num("rds","The distance",1,3000),gun:q("#rgn").value.trim(),
         barrel_in:num("rbr","The barrel length",1,60),shots:q("#rsh").value.trim(),groups:q("#rgp").value.trim(),group_shots:num("rgs","Shots per group",2,100),notes:q("#rno").value.trim()};
-    }catch(err){alert(err.message);return;}
+    }catch(err){showErr(m,err);return;}
     const all=readRange();
     if(edit){const i=all.findIndex(x=>x.id===e.id);n=Object.assign({},all[i]||e,n);if(i>=0)all[i]=n;else all.push(n);}
     else{n.id="r"+Date.now()+Math.random().toString(36).slice(2,6);all.push(n);}
-    if(!writeRange(all)){alert("Couldn't save: browser storage isn't available.");return;}
+    if(!writeRange(all)){showErr(m,new Error("Couldn't save: browser storage isn't available."));return;}
     close();done(n);
   };
   if(!touch)(pk?lb:cb).focus();
@@ -2522,7 +2536,7 @@ function pickSheet(items,o,anchor){
     if(anchor){at=shown.length?(first?Math.max(0,shown.indexOf(c)):0):-1;mark();}
   };
   const close=()=>{m.remove();document.body.style.overflow=under?"hidden":"";if(openModalClose===close)openModalClose=under;if(anchor)anchor.input.focus();};
-  const choose=x=>{const t=sq.value.trim();close();if(x===ADD)o.add.pick(t);else o.pick(x);};
+  const choose=x=>{const t=sq.value.trim();close();if(x===ADD)o.add.pick(t);else o.pick(x);nameBoxes();};
   if(anchor)sq.value=anchor.typed;
   draw(true);
   m.onclick=e=>{
@@ -2611,12 +2625,12 @@ function openLoads(cat,pane){
     <div class="chips" id="lp" role="group" aria-label="Purpose"></div>
     <div class="chips hidden" id="lsrc" role="group" aria-label="Source"></div>
     <div class="links"><button class="link m${GRADES?"":" hidden"}" id="lwt">▸&nbsp; Scoring weights</button><span class="lright">${cat.grain_style?'<button class="link" id="hadd">Your handloads ›</button>':""}</span></div>
-    <div class="weights hidden" id="lwb"><div class="wrow">${MKEYS.map(k=>`<div class="${keysOf(cat).includes(k)?"":"hidden"}"><label>${METRICS[k][0]}</label><input id="lw_${k}" inputmode="numeric"></div>`).join("")}</div>
+    <div class="weights hidden" id="lwb"><div class="wrow">${MKEYS.map(k=>`<div class="${keysOf(cat).includes(k)?"":"hidden"}"><label for="lw_${k}">${METRICS[k][0]}</label><input id="lw_${k}" inputmode="numeric"></div>`).join("")}</div>
       <div class="help">Higher = matters more. 0 ignores that factor.</div></div>
   </div>
   <!-- the brand / load filter and sort sit right above the list (issue #26) -->
-  <div class="sortrow above"><input id="lf" type="search" placeholder="Filter by brand or load, e.g. hornady" autocomplete="off">
-      <select id="ls">${GRADES?'<option value="score">Sort: best value</option>':""}<option value="brandl">Sort: brand (product line)</option><option value="brand">Sort: brand (grain weight)</option>${cat.grain_style?'<option value="grain">Sort: heaviest bullet</option><option value="grainl">Sort: lightest bullet</option>':'<option value="shot">Sort: shot size</option>'}<option value="cost">Sort: lowest price</option><option value="velocity">Sort: fastest</option><option value="energy">Sort: most energy</option>${cat.terminal?'<option value="taylor">Sort: highest Taylor KO</option><option value="hits">Sort: highest HITS</option>':""}<option value="recoil">Sort: least recoil</option></select></div>
+  <div class="sortrow above"><input id="lf" type="search" placeholder="Filter by brand or load, e.g. hornady" autocomplete="off" aria-label="Filter by brand or load">
+      <select id="ls" aria-label="Sort the loads">${GRADES?'<option value="score">Sort: best value</option>':""}<option value="brandl">Sort: brand (product line)</option><option value="brand">Sort: brand (grain weight)</option>${cat.grain_style?'<option value="grain">Sort: heaviest bullet</option><option value="grainl">Sort: lightest bullet</option>':'<option value="shot">Sort: shot size</option>'}<option value="cost">Sort: lowest price</option><option value="velocity">Sort: fastest</option><option value="energy">Sort: most energy</option>${cat.terminal?'<option value="taylor">Sort: highest Taylor KO</option><option value="hits">Sort: highest HITS</option>':""}<option value="recoil">Sort: least recoil</option></select></div>
   <div class="pchk hidden" id="lpr" role="group" aria-label="Show +P loads"></div>
   <div class="cnt" id="lcnt"></div><div class="lgrid" id="lres"></div>
   <div class="note" id="lnote"></div>`;
@@ -2732,11 +2746,11 @@ function openLoads(cat,pane){
       const it=r.it,open=L.open===keyOf(it), edited=!it.handload&&typeof L.prices[priceKey(cat,it)]==="number";
       const fb=k=>GRADES&&r.sc[k]!=null?fbadge(r.sc[k]):`<span style="width:32px"></span>`;
       const payload=cat.show_oz?`${it.bullet_gr.toFixed(0)} gr (${(it.bullet_gr/GRAINS_PER_OZ).toFixed(2)} oz)`:`${g(it.bullet_gr)} gr`;
-      return `<div class="lc ${open?"open":""} ${it.handload?"hl":""}" data-i="${esc(keyOf(it))}"><div class="top">${GRADES?`<span class="rk">#${r.rank}</span>`:""}
+      return `<div class="lc ${open?"open":""} ${it.handload?"hl":""}" data-i="${esc(keyOf(it))}"><div ${ROWBTN(open,"top")}>${GRADES?`<span class="rk">#${r.rank}</span>`:""}
         <div class="nm">${open?`<small class="ct">${esc(it.cartridge||$$("#lc").value)}</small>`:""}${esc(it.load)}${cat.grain_style?` · <span class="wt">${g(it.bullet_gr)} gr</span>`:""}${it.handload?`<span class="chip">${it.peek?"Shared handload":"Handload"}</span>`:""}${purposeOf(it)&&L.purpose==="All"&&!it.handload?`<span class="chip">${esc(purposeOf(it))}</span>`:""}${warn(it)}</div>
         ${GRADES?`<div class="sc">${badge(r.grade)}<span class="n">${r.overall.toFixed(0)}</span></div>`:""}${it.peek?"":favBtn(pickKey(cat,it))}</div>
         ${open?"":`<div class="mfig">${fmt0(r.st.velocity)} fps · ${fmt0(r.st.energy)} ft-lbs · ${money(r.st.cost)}</div>`}
-        <div class="trow">${tcols.map(c=>`<span${c[0]==="Load"?' class="ln"':c[0]==="#"?' class="rk"':""}>${c[2](r)}</span>`).join("")}</div>
+        <div ${ROWBTN(open,"trow")}>${tcols.map(c=>`<span${c[0]==="Load"?' class="ln"':c[0]==="#"?' class="rk"':""}>${c[2](r)}</span>`).join("")}</div>
         ${open?`<div class="det">
           <div class="pdet"><div class="psub">${esc([it.cartridge||$$("#lc").value,it.handload?"":payload,cat.grain_style?(out.barrel?`estimated figures for your ${g(out.barrel)} in barrel`:testBarrelText(it)):"",it.sg?`stability ${it.sg.toFixed(2)} in a 1:${g(it.twist)} twist: ${stabilityText(it.sg)}`:""].filter(Boolean).join("  ·  "))}</div>
           <div class="tiles">${[["Velocity",fmt0(r.st.velocity)+" fps","velocity"],["Energy",fmt0(r.st.energy)+" ft-lbs","energy"],["Recoil",r.st.recoil.toFixed(1)+" ft-lbs","recoil"],["Price",money(r.st.cost)+(edited?" ✎":""),"cost"]]
@@ -2775,9 +2789,10 @@ function openLoads(cat,pane){
       $$("#ls").value=k==="brand"?(cur==="brand"?"brandl":cur==="brandl"&&GRADES?"score":"brand")
         :k==="grain"&&cur==="grain"?"grainl":k===cur||k==="grain"&&cur==="grainl"?DEFAULT_SORT():k;render();});
     wireFavs(box);
+    const byKey=new Map();for(const x of groups.get($$("#lc").value)||[])if(!byKey.has(keyOf(x)))byKey.set(keyOf(x),x);
     box.querySelectorAll(".lc").forEach(c=>{
       const lab=c.dataset.i;
-      const it=all.find(x=>keyOf(x)===lab&&x.cartridge===$$("#lc").value);
+      const it=byKey.get(lab);
       c.onclick=e=>{if(e.target.closest(".prow,.hbtns,.btab"))return;L.open=L.open===lab?null:lab;render();if(L.open)cueT3(cat,it);};
       const bt=c.querySelector("details.btab:not(.srcd)"),sd=c.querySelector("details.srcd");
       if(bt){bt.addEventListener("toggle",()=>{L.btOpen=bt.open;});bt.onclick=e=>e.stopPropagation();}
@@ -2810,16 +2825,22 @@ function openLoads(cat,pane){
         return;
       }
       const sp=c.querySelector(".setp"),cl=c.querySelector(".clrp");
-      if(sp)sp.onclick=()=>{const v=parseFloat(c.querySelector(".pin").value);if(!(v>=0)){alert("Enter a price, e.g. 0.45");return;}L.prices[priceKey(cat,it)]=v;writePrices(L.prices);render();};
+      if(sp)sp.onclick=()=>{
+        const pin=c.querySelector(".pin"),v=parseFloat(pin.value);
+        if(!(v>=0)){if(!c.querySelector(".ferr"))c.querySelector(".prow").insertAdjacentHTML("beforeend",'<span class="ferr" role="alert">Enter a price, e.g. 0.45</span>');pin.classList.add("bad");pin.focus();return;}
+        L.prices[priceKey(cat,it)]=v;writePrices(L.prices);render();};
       if(cl)cl.onclick=()=>{delete L.prices[priceKey(cat,it)];writePrices(L.prices);render();};
     });
     $$("#lnote").textContent=(GRADES?`Grades compare loads of this cartridge${L.purpose!=="All"?" and purpose ("+L.purpose+")":""}; the average scores about ${REL_CENTER}. `:"")+"Prices are estimates."+(cat.note?" "+cat.note:"");
   }
+  rowKeys($$("#lres"),"i");
   if(cat.grain_style)$$("#hadd").onclick=()=>navigate("hand");
   $$("#lc").onchange=()=>{
     const nw=typicalGun(cat,$$("#lc").value);if(parseFloat($$("#lg").value)===L.gunAuto||isNaN(parseFloat($$("#lg").value)))$$("#lg").value=g(nw);L.gunAuto=nw;
     L.open=null;buildChips();render();};
-  ["#ld","#lg","#lf"].concat(cat.barrel_in?["#lb","#lt"]:[],MKEYS.map(k=>"#lw_"+k)).forEach(id=>$$(id).addEventListener("input",render));
+  // the filter redraws once you pause, not on every letter (12 Gauge has 685 loads)
+  let ft=0;$$("#lf").addEventListener("input",()=>{clearTimeout(ft);ft=setTimeout(()=>{if($$("#lres"))render();},120);});
+  ["#ld","#lg"].concat(cat.barrel_in?["#lb","#lt"]:[],MKEYS.map(k=>"#lw_"+k)).forEach(id=>$$(id).addEventListener("input",render));
   $$("#lfb").onclick=()=>{L.fireOpen=!L.fireOpen;styleFire();};
   // back to the listed figures: no barrel length or twist, the cartridge's usual gun
   $$("#lfr").onclick=()=>{if(cat.barrel_in){$$("#lb").value="";$$("#lt").value="";}L.gunAuto=typicalGun(cat,$$("#lc").value);$$("#lg").value=g(L.gunAuto);render();};
@@ -2897,7 +2918,8 @@ function h2hDownrange(picked){
 }
 // how far behind the leader: "+45%", or "35x" once it is ten times or more (h2h_gap)
 const h2hGap=gap=>{const t=1+gap/100;return t>=10?Math.round(t).toLocaleString("en-US")+"x":(gap>=0?"+":"−")+Math.abs(gap).toFixed(0)+"%";};
-const fmt0=v=>Math.round(v).toLocaleString("en-US");
+const NF0=new Intl.NumberFormat("en-US",{maximumFractionDigits:0});   // one shared formatter: toLocaleString per figure made long lists slow
+const fmt0=v=>NF0.format(Math.round(v));
 const h2hValue=(k,v)=>({velocity:`${fmt0(v)} fps`,energy:`${fmt0(v)} ft-lbs`,recoil:`${v.toFixed(1)} ft-lbs`,cost:`$${v.toFixed(2)}`,taylor:v.toFixed(1),hits:`${v.toFixed(0)} (${hitsClass(v)})`})[k];
 const H2HS={};   // what Head to Head had on screen when you left it (distance, gun weights)
 function openH2H(pane){
@@ -2926,7 +2948,7 @@ function openH2H(pane){
     <label class="l">LOADS TO COMPARE · ANY CATEGORY</label><div class="slots" id="hs"></div>
     <button class="link" id="hadd2">+&nbsp; Add a load (up to ${H2H_MAX})</button>
     <div class="gunrow">
-      <div><label class="l">DISTANCE (YD)</label><input id="hd" inputmode="decimal"></div>
+      <div><label class="l" for="hd">DISTANCE (YD)</label><input id="hd" inputmode="decimal"></div>
       <button class="link" id="hfire" aria-expanded="false"></button>
       <div class="hshr" id="hshr"></div>
     </div>
@@ -3163,14 +3185,110 @@ function openShared(hash){
   return true;
 }
 
-let openModalClose=null;   // the open dialog's close(), for the back button (popstate)
-function modal(inner,cls){   // cls "full": a form that fills the phone screen, Save pinned at the bottom
-  const m=el(`<div class="modal${cls?" "+cls:""}"><div class="card">${inner}</div></div>`);
+let openModalClose=null;   // asks the open dialog to close, for the back button (popstate)
+// A dialog. cls "full": a form that fills the phone screen, Save pinned at the bottom. A click outside, Esc and
+// the back button close it, but a form with something typed in it asks first (Zeke, Dec 29 2026: a stray click lost it
+// all). The returned close() closes without asking (Save, Cancel). onclose runs however it closed
+function modal(inner,cls,onclose){
+  const under=openModalClose,from=document.activeElement;   // a dialog over another gives the back button back to it
+  const m=el(`<div class="modal${cls?" "+cls:""}"><div class="card" role="dialog" aria-modal="true" tabindex="-1">${inner}</div></div>`),card=m.firstElementChild;
+  const typed=()=>[...m.querySelectorAll("input,select,textarea,.lcart")].map(e=>e.tagName==="SELECT"?(e.selectedOptions[0]||{}).textContent:e.tagName==="BUTTON"?e.textContent:e.value).join("\n");
+  let start=null;
   document.body.appendChild(m);document.body.style.overflow="hidden";
-  const close=()=>{m.remove();document.body.style.overflow="";if(openModalClose===close)openModalClose=null;};
-  openModalClose=close;
-  m.addEventListener("mousedown",e=>{if(e.target===m)close();});
+  const close=()=>{
+    if(!m.isConnected)return;
+    m.remove();document.body.style.overflow=under?"hidden":"";if(openModalClose===leave)openModalClose=under;
+    if(from&&from.isConnected)from.focus({preventScroll:true});
+    if(onclose)onclose();
+  };
+  const leave=()=>{
+    if(cls!=="full"||start===null||typed()===start)close();
+    else ask("Discard what you typed?","Discard","Keep editing").then(y=>{if(y)close();});
+  };
+  m.leave=openModalClose=leave;
+  m.addEventListener("mousedown",e=>{if(e.target===m&&e.clientX<m.clientWidth){e.preventDefault();leave();}});   // not its scrollbar
+  // once the caller has filled the dialog in
+  queueMicrotask(()=>{
+    if(!m.isConnected)return;
+    start=typed();linkLabels(m);
+    const h=m.querySelector("h3");if(h)card.setAttribute("aria-label",h.textContent);
+    if(!m.contains(document.activeElement))card.focus({preventScroll:true});
+  });
   return [m,close];
+}
+// Esc closes the dialog on top; Tab stays inside it (a pop-up list has its own keys: pickSheet)
+document.addEventListener("keydown",e=>{
+  if(e.isComposing||e.key!=="Escape"&&e.key!=="Tab")return;
+  const top=[...document.querySelectorAll(".modal,.sheetbg,.popbg")].pop();
+  if(!top||top.classList.contains("popbg"))return;
+  if(e.key==="Escape"){e.preventDefault();if(top.leave)top.leave();else top.querySelector(".sx").click();return;}
+  const f=[...top.querySelectorAll("button,input,select,textarea,summary,a[href]")].filter(x=>!x.disabled&&x.tabIndex>=0&&x.getClientRects().length);
+  if(!f.length)return;
+  const at=document.activeElement,first=f[0],last=f[f.length-1];
+  if(e.shiftKey?at===first||!f.includes(at):at===last||!top.contains(at)){e.preventDefault();(e.shiftKey?last:first).focus();}
+});
+// the app's own yes / no question and message, instead of the browser's pop-ups (Zeke, Dec 29 2026)
+function ask(text,yes,no="Cancel"){
+  return new Promise(done=>{
+    let ok=false;
+    const [m,close]=modal(`<p>${esc(text)}</p><div class="btns"><button class="btn d">${esc(yes)}</button><button class="btn">${esc(no)}</button></div>`,"ask",()=>done(ok));
+    const [y,n]=m.querySelectorAll(".btn"),c=m.firstElementChild;
+    c.setAttribute("role","alertdialog");c.setAttribute("aria-label",text);
+    y.onclick=()=>{ok=true;close();};n.onclick=close;n.focus();
+  });
+}
+function tell(text){
+  const [m,close]=modal(`<p>${esc(text)}</p><div class="btns"><button class="btn p">OK</button></div>`,"ask"),c=m.firstElementChild,b=m.querySelector(".btn");
+  c.setAttribute("role","alertdialog");c.setAttribute("aria-label",text);b.onclick=close;b.focus();
+}
+// a form's mistake: a red line under the box it is about (fieldErr's id), or over the buttons
+const fieldErr=(msg,id)=>Object.assign(new Error(msg),{field:id});
+function clearErr(m){
+  m.querySelectorAll(".ferr").forEach(x=>x.remove());m.querySelectorAll(".bad").forEach(x=>x.classList.remove("bad"));
+  m.querySelectorAll("[aria-invalid]").forEach(x=>{x.removeAttribute("aria-invalid");x.removeAttribute("aria-describedby");});
+}
+function showErr(m,e){
+  clearErr(m);
+  const f=e.field&&m.querySelector("#"+e.field),note=el(`<div class="ferr" id="ferr" role="alert">${esc(e.message)}</div>`);
+  if(!f){m.querySelector(".card>.btns").before(note);note.scrollIntoView({block:"center"});return;}
+  const d=f.closest("details"),cover=f.parentElement.querySelector(".selcover"),t=cover||f;
+  if(d)d.open=true;
+  (f.closest(".g2,.g3")||(cover?f.parentElement:f)).after(note);
+  f.classList.add("bad");t.setAttribute("aria-invalid","true");t.setAttribute("aria-describedby","ferr");
+  t.focus({preventScroll:true});f.scrollIntoView({block:"center"});
+  const gone=()=>{if(note.isConnected)clearErr(m);};
+  f.addEventListener("input",gone,{once:true});if(t.tagName==="BUTTON")t.addEventListener("click",gone,{once:true});
+}
+// ties each form label to its box: screen readers read it out and a click on it goes to the box. A box that opens
+// a list is a button, so it is named with its label and what is picked (nameBoxes, again after each pick)
+let labelId=0;
+function linkLabels(root){
+  root.querySelectorAll("label.l:not([for])").forEach(l=>{
+    let n=l.nextElementSibling;
+    if(n&&n.tagName==="DIV")n=n.querySelector(".selcover");
+    if(!n||!n.matches("input,select,textarea,.selcover,.lcart"))return;
+    if(!n.id)n.id="fld"+ ++labelId;
+    l.htmlFor=n.id;
+    if(n.tagName==="BUTTON")n.dataset.label=l.textContent.trim();
+  });
+  nameBoxes();
+}
+function nameBoxes(){
+  document.querySelectorAll("button[data-label]").forEach(b=>{
+    const s=b.classList.contains("selcover")&&b.parentElement.querySelector("select");
+    b.setAttribute("aria-label",`${b.dataset.label}: ${(s?s.value&&s.selectedOptions[0].textContent:b.textContent)||"nothing chosen"}`);
+  });
+}
+// a list row (its table line on PC, its card's top on phones) opens with Enter or Space, and keeps the focus
+// when the list is redrawn. key: the row's data attribute
+const ROWBTN=(open,cls)=>`class="${cls}" tabindex="0" role="button" aria-expanded="${!!open}"`;
+function rowKeys(box,key){
+  box.addEventListener("keydown",e=>{
+    if(e.key!=="Enter"&&e.key!==" "||!e.target.matches(".trow,.top"))return;
+    e.preventDefault();
+    const lc=e.target.closest(".lc"),k=lc.dataset[key],cls=e.target.classList[0];lc.click();
+    const now=[...box.querySelectorAll(".lc")].find(x=>x.dataset[key]===k);if(now)now.querySelector("."+cls).focus({preventScroll:true});
+  });
 }
 
 $("#ver").textContent=VERSION_TEXT;

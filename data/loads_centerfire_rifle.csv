@@ -20,7 +20,7 @@ cartridge,load,bullet_gr,muzzle_fps,bc_g1,powder_gr,default_cost,default,source,
 .22 ARC,Hornady Superformance CX,70,3125,0.399,28.8,2.56,,catalog,,24,Hunting
 .22 ARC,Hornady BLACK ELD Match,75,3075,0.476,29.8,1.78,yes,catalog,,24,Match
 .22 ARC,Federal American Eagle TMJ,75,2975,0.400,27.9,1.55,,published,,24,Target
-.22 ARC,Hornady Precision Hunter ELD-X,80,3010,0.494,30.5,2.22,,catalog,,24,Match
+.22 ARC,Hornady Precision Hunter ELD-X,80,3010,0.494,30.5,2.22,,catalog,,24,Hunting
 .22 ARC,Hornady Match ELD Match,88,2820,0.555,29.5,1.78,,catalog,,24,Match
 .22 Nosler,Nosler Varmageddon FB Tipped,53,3450,0.300,31.8,1.75,yes,catalog,,,Varmint
 .22 Nosler,Nosler Ballistic Tip Varmint,55,3500,0.264,34.0,1.90,,catalog,,,Varmint
@@ -31,7 +31,7 @@ cartridge,load,bullet_gr,muzzle_fps,bc_g1,powder_gr,default_cost,default,source,
 .22 Creedmoor,Hornady Superformance CX,65,3660,0.406,32.2,2.14,,partial,,24,Hunting
 .22 Creedmoor,Hornady ELD-VT,69,3550,0.431,36.6,1.78,,catalog,,24,Hunting
 .22 Creedmoor,Hornady Match ELD Match,80,3285,0.494,36.3,2.14,yes,catalog,,24,Match
-.22 Creedmoor,Hornady Precision Hunter ELD-X,80,3285,0.494,36.3,2.67,,catalog,,24,Match
+.22 Creedmoor,Hornady Precision Hunter ELD-X,80,3285,0.494,36.3,2.67,,catalog,,24,Hunting
 .22 Creedmoor,Nosler Trophy Grade AccuBond,70,3400,0.437,30.0,2.66,,partial,,24,Hunting
 .22 Creedmoor,Federal Fusion Soft Point,75,3300,0.298,34.3,2.40,,published,,,Hunting
 .22 Creedmoor,Federal American Eagle TMJ,75,3300,0.400,34.3,2.05,,published,,,Target
@@ -272,7 +272,7 @@ cartridge,load,bullet_gr,muzzle_fps,bc_g1,powder_gr,default_cost,default,source,
 .243 Winchester,Hornady Custom V-MAX,87,3240,0.407,42.9,1.70,,catalog,,24,Varmint
 .243 Winchester,Federal Premium Big Game ELD-X,90,3150,0.409,41.9,1.80,,catalog,,24,Hunting
 .243 Winchester,Fiocchi Hyperformance Hunt SCIROCCO,90,3100,0.419,40.6,1.25,,catalog,,,Hunting
-.243 Winchester,Hornady Precision Hunter ELD-X,90,3150,0.417,41.9,2.05,,catalog,,24,Match
+.243 Winchester,Hornady Precision Hunter ELD-X,90,3150,0.417,41.9,2.05,,catalog,,24,Hunting
 .243 Winchester,Remington Premier Swift Scirocco Bonded,90,3120,0.390,41.2,2.23,,catalog,,,Hunting
 .243 Winchester,SIG Sauer Platinum Hunter AccuBond,90,3110,0.376,40.8,2.74,,published,,24,Hunting
 .243 Winchester,Nosler Trophy Grade AccuBond,90,3100,0.409,40.6,3.28,,partial,,24,Hunting
@@ -304,7 +304,7 @@ cartridge,load,bullet_gr,muzzle_fps,bc_g1,powder_gr,default_cost,default,source,
 6mm ARC,Hornady ELD-VT,80,3020,0.418,27.9,1.61,,catalog,,24,Hunting
 6mm ARC,Hornady Custom CX,90,2975,0.419,30.4,2.42,,catalog,,24,Hunting
 6mm ARC,Black Hills Gold Dual Performance,90,2650,0.419,24.1,2.28,,partial,,18,Hunting
-6mm ARC,Hornady Precision Hunter ELD-X,103,2800,0.522,30.8,2.42,,catalog,,24,Match
+6mm ARC,Hornady Precision Hunter ELD-X,103,2800,0.522,30.8,2.42,,catalog,,24,Hunting
 6mm ARC,Black Hills Gold Hornady ELD-X,103,2550,0.522,25.5,2.28,,partial,,18,Hunting
 6mm ARC,Hornady BLACK BTHP,105,2750,0.540,30.3,1.93,,catalog,,24,Match
 6mm ARC,Hornady FMJ,105,2700,0.476,29.2,1.09,,catalog,,24,Target
@@ -317,7 +317,7 @@ cartridge,load,bullet_gr,muzzle_fps,bc_g1,powder_gr,default_cost,default,source,
 6mm Creedmoor,Hornady ELD-VT,80,3300,0.418,36.7,1.52,,catalog,,24,Hunting
 6mm Creedmoor,Hornady V-MAX,87,3210,0.407,37.7,2.05,,catalog,,24,Varmint
 6mm Creedmoor,Hornady Superformance CX,90,3325,0.426,41.9,2.61,,catalog,,24,Hunting
-6mm Creedmoor,Hornady Precision Hunter ELD-X,103,3050,0.527,40.3,2.27,yes,catalog,,24,Match
+6mm Creedmoor,Hornady Precision Hunter ELD-X,103,3050,0.527,40.3,2.27,yes,catalog,,24,Hunting
 6mm Creedmoor,Hornady BLACK BTHP,105,2960,0.541,38.7,1.82,,catalog,,24,Match
 6mm Creedmoor,Hornady Match ELD Match,108,2960,0.546,39.8,2.05,,catalog,,24,Match
 6mm Creedmoor,Fiocchi Hyperformance Hunt Barnes TTSX,80,3300,0.418,32.2,2.36,,partial,,,Hunting
@@ -338,10 +338,10 @@ cartridge,load,bullet_gr,muzzle_fps,bc_g1,powder_gr,default_cost,default,source,
 6mm Remington,Remington Core-Lokt Pointed Soft Point,100,3100,0.356,35.6,1.98,,catalog,,,Hunting
 .25 Creedmoor,Hornady ELD-VT,95,3250,0.453,42.2,1.95,,catalog,,24,Hunting
 .25 Creedmoor,Hornady Superformance CX,112,3150,0.523,46.8,3.37,,catalog,,24,Hunting
-.25 Creedmoor,Hornady Precision Hunter ELD-X,128,2850,0.644,43.8,2.93,yes,catalog,,24,Match
+.25 Creedmoor,Hornady Precision Hunter ELD-X,128,2850,0.644,43.8,2.93,yes,catalog,,24,Hunting
 .25 Creedmoor,Hornady Match ELD Match,134,2800,0.658,44.2,2.34,,catalog,,24,Match
 .25-06 Remington,Hornady Superformance CX,90,3350,0.278,42.5,2.59,,catalog,,24,Hunting
-.25-06 Remington,Hornady Precision Hunter ELD-X,110,3140,0.473,45.6,2.15,,catalog,,24,Match
+.25-06 Remington,Hornady Precision Hunter ELD-X,110,3140,0.473,45.6,2.15,,catalog,,24,Hunting
 .25-06 Remington,Hornady American Whitetail InterLock BTSP,117,2990,0.399,44.0,1.50,yes,catalog,,24,Hunting
 .25-06 Remington,Hornady Superformance SST,117,3110,0.397,47.6,2.15,,catalog,,24,Hunting
 .25-06 Remington,Winchester Ballistic Silvertip,85,3470,0.329,37.9,2.89,,catalog,,24,Hunting
@@ -469,7 +469,7 @@ cartridge,load,bullet_gr,muzzle_fps,bc_g1,powder_gr,default_cost,default,source,
 6.5 Creedmoor,Winchester Expedition Big Game Long Range Accubond LR,142,2700,0.625,40.7,2.35,,catalog,,24,Hunting
 6.5 Creedmoor,Sellier & Bellot HPBT Match,142,2625,0.611,38.5,0.88,,partial,,24,Match
 6.5 Creedmoor,Federal Premium Big Game ELD-X,143,2700,0.625,41,2.38,,catalog,,24,Hunting
-6.5 Creedmoor,Hornady Precision Hunter ELD-X,143,2700,0.632,41,2.20,,catalog,,24,Match
+6.5 Creedmoor,Hornady Precision Hunter ELD-X,143,2700,0.632,41,2.20,,catalog,,24,Hunting
 6.5 Creedmoor,Black Hills Gold Hornady ELD-X,143,2700,0.623,41.0,2.50,,partial,,22,Hunting
 6.5 Creedmoor,Hornady Match ELD Match,147,2695,0.711,42,2.05,,catalog,,24,Match
 6.5 Creedmoor,Black Hills Gold Hornady ELD Match,147,2700,0.711,42.2,3.29,,partial,,22,Match
@@ -514,7 +514,7 @@ cartridge,load,bullet_gr,muzzle_fps,bc_g1,powder_gr,default_cost,default,source,
 6.5 PRC,Nosler Trophy Grade AccuBond,140,2900,0.509,50.4,4.25,,partial,,24,Hunting
 6.5 PRC,Winchester Expedition Big Game Long Range Accubond LR,142,3020,0.625,55.5,2.00,,catalog,,24,Hunting
 6.5 PRC,Federal Premium Big Game ELD-X,143,2900,0.625,51.5,2.75,,catalog,,24,Hunting
-6.5 PRC,Hornady Precision Hunter ELD-X,143,2960,0.633,53.7,2.97,yes,catalog,,24,Match
+6.5 PRC,Hornady Precision Hunter ELD-X,143,2960,0.633,53.7,2.97,yes,catalog,,24,Hunting
 6.5 PRC,Black Hills Gold Hornady ELD-X,143,2900,0.623,51.5,3.22,,partial,,24,Hunting
 6.5 PRC,Barnes Harvest Collection Sierra Tipped GameKing,145,2910,0.634,52.6,2.20,,partial,,,Hunting
 6.5 PRC,Hornady Match ELD Match,147,2910,0.709,53.3,2.37,,catalog,,24,Match
@@ -597,7 +597,7 @@ cartridge,load,bullet_gr,muzzle_fps,bc_g1,powder_gr,default_cost,default,source,
 .270 Winchester,SIG Sauer Marksman Hunter GameKing,140,2950,0.337,55.4,2.04,,published,,24,Hunting
 .270 Winchester,Barnes Harvest Collection Sierra Tipped GameKing,140,2960,0.508,55.8,1.77,,published,,,Hunting
 .270 Winchester,Federal Premium Big Game ELD-X,145,2890,0.536,55,2.50,,catalog,,24,Hunting
-.270 Winchester,Hornady Precision Hunter ELD-X,145,2970,0.551,58.1,2.20,,catalog,,24,Match
+.270 Winchester,Hornady Precision Hunter ELD-X,145,2970,0.551,58.1,2.20,,catalog,,24,Hunting
 .270 Winchester,Federal Fusion,150,2850,0.479,55.4,2.00,,catalog,,24,Hunting
 .270 Winchester,Federal Fusion Tipped,150,2850,0.503,55.4,2.00,,catalog,,24,Hunting
 .270 Winchester,Federal Power-Shok SPRN,150,2830,0.265,54.6,1.50,,catalog,,24,Hunting
@@ -619,7 +619,7 @@ cartridge,load,bullet_gr,muzzle_fps,bc_g1,powder_gr,default_cost,default,source,
 .270 Weatherby Magnum,Weatherby Select Plus Nosler Ballistic Tip,140,3300,0.456,56.5,4.29,,published,,26,Hunting
 .270 Weatherby Magnum,Weatherby Select Plus Nosler Partition,150,3150,0.465,55.1,4.68,,published,,26,Hunting
 .270 WSM,Hornady Outfitter CX,130,3150,0.411,54.3,2.72,yes,catalog,,24,Hunting
-.270 WSM,Hornady Precision Hunter ELD-X,145,3100,0.546,58.6,2.72,,catalog,,24,Match
+.270 WSM,Hornady Precision Hunter ELD-X,145,3100,0.546,58.6,2.72,,catalog,,24,Hunting
 .270 WSM,Federal Power-Shok SP,130,3250,0.373,50.8,2.07,,catalog,,24,Hunting
 .270 WSM,Federal Premium Trophy Bonded Tip,130,3280,0.440,51.8,3.25,,catalog,,24,Hunting
 .270 WSM,Federal Premium Trophy Copper,130,3280,0.459,51.8,3.25,,catalog,,24,Hunting
@@ -656,11 +656,11 @@ cartridge,load,bullet_gr,muzzle_fps,bc_g1,powder_gr,default_cost,default,source,
 6.8mm SPC,Winchester USA Ready Open Tip,115,2625,0.318,29.3,1.11,,catalog,,24,Hunting
 6.8mm SPC,PPU FMJ Boat Tail,115,2625,0.384,29.4,0.92,,partial,,24,Target
 6.8mm SPC,PPU HPBT,115,2625,0.364,29.4,1.30,,partial,,24,Match
-.28 Nosler,Hornady Precision Hunter ELD-X,162,3175,0.643,68.7,4.33,yes,catalog,,24,Match
+.28 Nosler,Hornady Precision Hunter ELD-X,162,3175,0.643,68.7,4.33,yes,catalog,,24,Hunting
 .28 Nosler,Winchester Copper Impact Copper Extreme Point,150,3250,0.478,58.6,4.38,,catalog,,24,Hunting
 .28 Nosler,Federal Premium Terminal Ascent,155,3200,0.586,58.8,5.94,,catalog,,24,Hunting
 .28 Nosler,Nosler Trophy Grade AccuBond,160,3300,0.531,73.3,4.74,,partial,,26,Hunting
-.280 Remington,Hornady Precision Hunter ELD-X,150,2925,0.589,54.0,2.55,yes,catalog,,24,Match
+.280 Remington,Hornady Precision Hunter ELD-X,150,2925,0.589,54.0,2.55,yes,catalog,,24,Hunting
 .280 Remington,Barnes VOR-TX Tipped TSX BT,140,2985,0.486,46.2,3.29,,partial,,24,Hunting
 .280 Remington,Federal Fusion,140,2990,0.493,46.3,2.59,,catalog,,24,Hunting
 .280 Remington,Federal Premium Trophy Bonded Tip,140,2950,0.430,45.1,3.50,,catalog,,24,Hunting
@@ -691,7 +691,7 @@ cartridge,load,bullet_gr,muzzle_fps,bc_g1,powder_gr,default_cost,default,source,
 7mm Backcountry,Remington Premier Long Range Speer Impact,175,3125,0.549,71.6,3.00,,published,,24,Hunting
 7mm PRC,Hornady American Whitetail SST,154,3030,0.525,59.5,2.05,,catalog,,24,Hunting
 7mm PRC,Hornady Outfitter CX,160,3000,0.607,60.6,2.75,yes,catalog,,24,Hunting
-7mm PRC,Hornady Precision Hunter ELD-X,175,3000,0.702,66.3,2.70,,catalog,,24,Match
+7mm PRC,Hornady Precision Hunter ELD-X,175,3000,0.702,66.3,2.70,,catalog,,24,Hunting
 7mm PRC,Hornady Match ELD Match,180,2975,0.810,67.1,2.53,,catalog,,24,Match
 7mm PRC,Fiocchi Hyperformance Hunt Barnes TTSX,150,3110,0.511,53.7,3.00,,partial,,,Hunting
 7mm PRC,Federal Premium Terminal Ascent,155,3100,0.586,55.1,3.90,,catalog,,24,Hunting
@@ -753,7 +753,7 @@ cartridge,load,bullet_gr,muzzle_fps,bc_g1,powder_gr,default_cost,default,source,
 7mm Remington Magnum,PPU Pointed Soft Point Boat Tail,160,2887,0.458,64.8,1.50,,partial,,24,Hunting
 7mm Remington Magnum,Buffalo Bore Supercharged Barnes TSX (lead-free),160,3100,0.392,74.7,4.60,,partial,,,Hunting
 7mm Remington Magnum,Federal Premium Big Game ELD-X,162,2940,0.631,68,2.75,,catalog,,24,Hunting
-7mm Remington Magnum,Hornady Precision Hunter ELD-X,162,2975,0.650,69.6,2.87,,catalog,,24,Match
+7mm Remington Magnum,Hornady Precision Hunter ELD-X,162,2975,0.650,69.6,2.87,,catalog,,24,Hunting
 7mm Remington Magnum,Hornady Superformance SST,162,3030,0.561,72.2,2.75,yes,catalog,,24,Hunting
 7mm Remington Magnum,Sellier & Bellot PTS,162,2762,0.527,60.0,1.25,,partial,,24,Hunting
 7mm Remington Magnum,Federal Premium Big Game Berger Hybrid Hunter,168,2870,0.566,67.2,2.90,,catalog,,24,Hunting
@@ -779,9 +779,9 @@ cartridge,load,bullet_gr,muzzle_fps,bc_g1,powder_gr,default_cost,default,source,
 7mm Weatherby Magnum,Weatherby Select Plus Hornady InterLock,154,3225,0.433,59.3,3.90,,published,,26,Hunting
 7mm Weatherby Magnum,Weatherby Select Plus Nosler Partition,160,3200,0.475,60.7,4.68,yes,published,,26,Hunting
 7mm Weatherby Magnum,Weatherby Select Plus Hornady Spire Point,175,3070,0.462,61.1,3.58,,published,,26,Hunting
-7mm STW,Hornady Precision Hunter ELD-X,162,3050,0.642,63.4,3.82,yes,catalog,,24,Match
+7mm STW,Hornady Precision Hunter ELD-X,162,3050,0.642,63.4,3.82,yes,catalog,,24,Hunting
 7mm WSM,Hornady Outfitter CX,150,3050,0.464,58.7,3.69,yes,catalog,,24,Hunting
-7mm WSM,Hornady Precision Hunter ELD-X,162,3000,0.642,61.4,3.69,,catalog,,24,Match
+7mm WSM,Hornady Precision Hunter ELD-X,162,3000,0.642,61.4,3.69,,catalog,,24,Hunting
 7mm WSM,Winchester Ballistic Silvertip,140,3225,0.485,53.9,5.04,,catalog,,24,Hunting
 7mm WSM,Winchester Power-Point,150,3200,0.346,56.9,2.80,,catalog,,24,Hunting
 7mm-08 Remington,Federal Fusion,120,3000,0.341,44.3,1.85,,catalog,,24,Hunting
@@ -809,7 +809,7 @@ cartridge,load,bullet_gr,muzzle_fps,bc_g1,powder_gr,default_cost,default,source,
 7mm-08 Remington,Buffalo Bore Barnes TTSX (lead-free),140,2850,0.452,46.6,3.16,,partial,,,Hunting
 7mm-08 Remington,Nosler Whitetail Country Solid Base,140,2825,0.459,45.8,1.77,,published,,24,Hunting
 7mm-08 Remington,Federal Power-Shok SP,150,2650,0.420,43.2,1.75,,catalog,,24,Hunting
-7mm-08 Remington,Hornady Precision Hunter ELD-X,150,2770,0.586,47.2,2.25,,catalog,,24,Match
+7mm-08 Remington,Hornady Precision Hunter ELD-X,150,2770,0.586,47.2,2.25,,catalog,,24,Hunting
 7mm-08 Remington,Barnes Harvest Collection Sierra Tipped GameKing,150,2725,0.545,45.7,1.85,,partial,,,Hunting
 7x57mm Mauser,Federal Power-Shok SP,140,2660,0.430,38.6,1.60,,catalog,,24,Hunting
 7x57mm Mauser,Remington Core-Lokt Pointed Soft Point,140,2660,0.390,38.6,1.75,yes,catalog,,,Hunting
@@ -905,7 +905,7 @@ cartridge,load,bullet_gr,muzzle_fps,bc_g1,powder_gr,default_cost,default,source,
 .30-06 Springfield,SIG Sauer Elite Match Grade OTM,175,2700,0.496,53.7,1.93,,published,,24,Match
 .30-06 Springfield,PPU FMJ Boat Tail,175,2723,0.493,54.6,0.86,,partial,,24,Target
 .30-06 Springfield,Federal Premium Big Game ELD-X,178,2760,0.552,57,2.30,,catalog,,24,Hunting
-.30-06 Springfield,Hornady Precision Hunter ELD-X,178,2750,0.565,56.6,2.15,,catalog,,24,Match
+.30-06 Springfield,Hornady Precision Hunter ELD-X,178,2750,0.565,56.6,2.15,,catalog,,24,Hunting
 .30-06 Springfield,Black Hills Gold Hornady ELD-X,178,2700,0.552,54.5,2.19,,partial,,24,Hunting
 .30-06 Springfield,Federal Fusion,180,2700,0.505,55.2,1.85,,catalog,,24,Hunting
 .30-06 Springfield,Federal Fusion Tipped,180,2725,0.510,56.2,1.55,,catalog,,24,Hunting
@@ -1048,13 +1048,13 @@ cartridge,load,bullet_gr,muzzle_fps,bc_g1,powder_gr,default_cost,default,source,
 .300 PRC,Hornady Outfitter CX,190,3000,0.586,82.8,4.07,,catalog,,24,Hunting
 .300 PRC,Federal Premium Big Game Terminal Ascent,210,2850,0.663,82.6,4.14,,catalog,,24,Hunting
 .300 PRC,Federal Premium Big Game ELD-X,212,2860,0.663,84,4.14,,catalog,,24,Hunting
-.300 PRC,Hornady Precision Hunter ELD-X,212,2860,0.686,84,4.07,,catalog,,24,Match
+.300 PRC,Hornady Precision Hunter ELD-X,212,2860,0.686,84,4.07,,catalog,,24,Hunting
 .300 PRC,Black Hills Gold Hornady ELD-X,212,2850,0.663,83.4,5.08,,partial,,24,Hunting
 .300 PRC,Remington Speer Impact,215,2850,0.643,84.6,3.04,,catalog,,,Hunting
 .300 PRC,Hornady Match ELD Match,225,2810,0.791,86,3.26,yes,catalog,,24,Match
 .300 PRC,Black Hills Gold Hornady ELD Match,225,2800,0.791,85.4,5.18,,partial,,24,Match
 .300 Remington Ultra Mag,Hornady Outfitter CX,180,3200,0.478,77.6,4.84,yes,catalog,,24,Hunting
-.300 Remington Ultra Mag,Hornady Precision Hunter ELD-X,220,2910,0.662,78.4,4.84,,catalog,,24,Match
+.300 Remington Ultra Mag,Hornady Precision Hunter ELD-X,220,2910,0.662,78.4,4.84,,catalog,,24,Hunting
 .300 Remington Ultra Mag,Remington Premier Swift Scirocco Bonded,150,3450,0.435,66.1,7.32,,catalog,,24,Hunting
 .300 Remington Ultra Mag,Remington Core-Lokt Pointed Soft Point,180,3270,0.339,71.2,4.07,,catalog,,24,Hunting
 .300 Remington Ultra Mag,Remington Core-Lokt Tipped,180,3150,0.480,66.1,5.42,,catalog,,24,Hunting
@@ -1066,7 +1066,7 @@ cartridge,load,bullet_gr,muzzle_fps,bc_g1,powder_gr,default_cost,default,source,
 .300 Savage,Winchester Power-Point,150,2630,0.294,38.4,2.13,,catalog,,24,Hunting
 .300 Savage,Federal Power-Shok SP,180,2350,0.389,36.8,2.14,,catalog,,24,Hunting
 .300 Weatherby Magnum,Hornady Outfitter CX,180,3100,0.478,72.8,5.35,yes,catalog,,24,Hunting
-.300 Weatherby Magnum,Hornady Precision Hunter ELD-X,200,2960,0.615,73.8,5.35,,catalog,,24,Match
+.300 Weatherby Magnum,Hornady Precision Hunter ELD-X,200,2960,0.615,73.8,5.35,,catalog,,24,Hunting
 .300 Weatherby Magnum,Remington Core-Lokt Pointed Soft Point,180,3120,0.383,64.9,4.49,,catalog,,24,Hunting
 .300 Weatherby Magnum,Nosler Trophy Grade AccuBond,180,3175,0.507,76.4,5.64,,partial,,24,Hunting
 .300 Weatherby Magnum,Weatherby Select Plus Nosler Partition,150,3540,0.387,79.1,4.23,,published,,26,Hunting
@@ -1107,7 +1107,7 @@ cartridge,load,bullet_gr,muzzle_fps,bc_g1,powder_gr,default_cost,default,source,
 .300 Winchester Magnum,PPU Z-GROM,170,2871,0.354,68.0,1.53,,partial,,24,Hunting
 .300 Winchester Magnum,Federal Premium Big Game Terminal Ascent,175,3030,0.520,77.9,2.95,,catalog,,24,Hunting
 .300 Winchester Magnum,Hornady Match ELD Match,178,2960,0.558,75.6,2.75,,catalog,,24,Match
-.300 Winchester Magnum,Hornady Precision Hunter ELD-X,178,2960,0.563,75.6,2.85,,catalog,,24,Match
+.300 Winchester Magnum,Hornady Precision Hunter ELD-X,178,2960,0.563,75.6,2.85,,catalog,,24,Hunting
 .300 Winchester Magnum,Federal Fusion,180,2960,0.494,76.4,2.75,,catalog,,24,Hunting
 .300 Winchester Magnum,Federal Fusion Tipped,180,2950,0.509,75.9,2.75,,catalog,,24,Hunting
 .300 Winchester Magnum,Federal Power-Shok Copper HP,180,2960,0.356,76.4,2.55,,catalog,,24,Hunting
@@ -1157,7 +1157,7 @@ cartridge,load,bullet_gr,muzzle_fps,bc_g1,powder_gr,default_cost,default,source,
 .300 Winchester Magnum,Winchester Supreme Long Range BC Max,195,2900,0.569,79.5,2.94,,catalog,,24,Target
 .300 Winchester Magnum,Federal Premium Big Game ELD-X,200,2860,0.597,79.3,2.95,,catalog,,24,Hunting
 .300 Winchester Magnum,Federal Premium Big Game Terminal Ascent,200,2810,0.608,76.5,2.95,,catalog,,24,Hunting
-.300 Winchester Magnum,Hornady Precision Hunter ELD-X,200,2860,0.613,79.3,2.90,yes,catalog,,24,Match
+.300 Winchester Magnum,Hornady Precision Hunter ELD-X,200,2860,0.613,79.3,2.90,yes,catalog,,24,Hunting
 .300 Winchester Magnum,Black Hills Gold Hornady ELD-X,200,2800,0.597,76.0,4.00,,partial,,24,Hunting
 .300 Winchester Magnum,Nosler Trophy Grade Partition,200,2750,0.481,73.3,4.16,,partial,,24,Hunting
 .300 Winchester Magnum,Buffalo Bore Supercharged Barnes TSX (lead-free),200,2900,0.396,81.5,4.60,,partial,,,Hunting
@@ -1165,7 +1165,7 @@ cartridge,load,bullet_gr,muzzle_fps,bc_g1,powder_gr,default_cost,default,source,
 .300 Winchester Magnum,Sellier & Bellot HPBT Match,220,2713,0.671,78.5,1.25,,partial,,24,Match
 .300 WSM,Hornady American Whitetail InterLock,165,3130,0.444,68.0,1.90,,catalog,,24,Hunting
 .300 WSM,Hornady Outfitter CX,180,2900,0.478,63.7,2.83,yes,catalog,,24,Hunting
-.300 WSM,Hornady Precision Hunter ELD-X,200,2820,0.609,66.9,2.83,,catalog,,24,Match
+.300 WSM,Hornady Precision Hunter ELD-X,200,2820,0.609,66.9,2.83,,catalog,,24,Hunting
 .300 WSM,Federal Fusion,150,3250,0.417,58.6,2.88,,catalog,,24,Hunting
 .300 WSM,Remington Core-Lokt Pointed Soft Point,150,3320,0.294,61.2,2.50,,catalog,,24,Hunting
 .300 WSM,Remington Core-Lokt Tipped,150,3340,0.415,61.9,2.50,,catalog,,24,Hunting
@@ -1325,7 +1325,7 @@ cartridge,load,bullet_gr,muzzle_fps,bc_g1,powder_gr,default_cost,default,source,
 .308 Winchester,Winchester Supreme Long Range BC Max,175,2650,0.505,43.1,2.35,,published,,24,Target
 .308 Winchester,Federal Premium Big Game ELD-X,178,2610,0.552,42.6,2.35,,catalog,,24,Hunting
 .308 Winchester,Hornady Match BTHP,178,2600,0.540,42.2,1.95,,catalog,,24,Match
-.308 Winchester,Hornady Precision Hunter ELD-X,178,2600,0.564,42.2,2.15,,catalog,,24,Match
+.308 Winchester,Hornady Precision Hunter ELD-X,178,2600,0.564,42.2,2.15,,catalog,,24,Hunting
 .308 Winchester,Black Hills Gold Hornady ELD-X,178,2600,0.552,42.3,2.60,,partial,,24,Hunting
 .308 Winchester,Federal Fusion,180,2600,0.511,42.7,1.90,,catalog,,24,Hunting
 .308 Winchester,Federal Fusion Tipped,180,2600,0.509,42.7,1.55,,catalog,,24,Hunting
@@ -1447,7 +1447,7 @@ cartridge,load,bullet_gr,muzzle_fps,bc_g1,powder_gr,default_cost,default,source,
 .338 Lapua Magnum,Hornady Custom CX,240,2900,0.622,85.0,5.95,,catalog,,24,Hunting
 .338 Lapua Magnum,PPU Match Solid,240,2986,0.653,90.1,4.40,,partial,,24,Match
 .338 Lapua Magnum,Hornady Match BTHP,250,2860,0.680,86.1,5.33,,catalog,,24,Match
-.338 Lapua Magnum,Hornady Precision Hunter ELD-X,270,2800,0.773,89.1,6.75,yes,catalog,,24,Match
+.338 Lapua Magnum,Hornady Precision Hunter ELD-X,270,2800,0.773,89.1,6.75,yes,catalog,,24,Hunting
 .338 Lapua Magnum,Hornady Match ELD Match,285,2745,0.846,90.4,6.75,,catalog,,24,Match
 .338 Lapua Magnum,Federal Gold Medal Sierra MatchKing BTHP,250,2950,0.587,80.5,5.50,,catalog,,24,Match
 .338 Lapua Magnum,Federal Premium Trophy Copper,250,2850,0.625,75.2,5.88,,catalog,,24,Hunting
@@ -1468,7 +1468,7 @@ cartridge,load,bullet_gr,muzzle_fps,bc_g1,powder_gr,default_cost,default,source,
 .338 Winchester Magnum,Hornady Superformance SST,200,3030,0.463,77.3,3.48,,catalog,,24,Hunting
 .338 Winchester Magnum,Hornady Outfitter CX,225,2800,0.499,74.2,3.95,,catalog,,24,Hunting
 .338 Winchester Magnum,Hornady Superformance SST,225,2840,0.525,76.4,3.48,yes,catalog,,24,Hunting
-.338 Winchester Magnum,Hornady Precision Hunter ELD-X,230,2810,0.629,76.4,3.95,,catalog,,24,Match
+.338 Winchester Magnum,Hornady Precision Hunter ELD-X,230,2810,0.629,76.4,3.95,,catalog,,24,Hunting
 .338 Winchester Magnum,Winchester Power-Point,200,2960,0.308,64.9,2.82,,catalog,,24,Hunting
 .338 Winchester Magnum,Buffalo Bore Supercharged Barnes TTSX (lead-free),210,3000,0.446,79.6,4.74,,partial,,,Hunting
 .338 Winchester Magnum,Remington Core-Lokt Pointed Soft Point,225,2780,0.435,64.4,3.12,,catalog,,24,Hunting
