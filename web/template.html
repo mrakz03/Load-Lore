@@ -313,6 +313,9 @@ hr{border:0;border-top:1px solid var(--border);margin:10px 0}
 .blab .bf{font-size:.75em;color:#555;margin-top:.04in;display:flex;justify-content:space-between}
 .blpv{display:flex;justify-content:center;margin:14px 0;padding:14px;border-radius:10px;background:var(--surface2,var(--border));overflow:hidden}
 .blopt{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-end}.blopt .btn.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.bll{max-height:min(46vh,380px);overflow:auto;border:1px solid var(--border);border-radius:10px;padding:4px 12px}
+.bll .blh{font-size:.72rem;font-weight:700;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;margin:10px 0 2px}
+.blr{display:flex;align-items:center;gap:10px;margin:0;padding:3px 0}.blr label{flex:1;min-width:0;font-weight:600}.blr label span{overflow-wrap:anywhere}.blr select{width:auto;flex:none}.blr select:disabled{opacity:.35}
 #printsheet{display:none}
 @media print{
   @page{margin:.35in}   /* two labels across on Letter and A4 */
@@ -1441,7 +1444,7 @@ function showHand(openId){
   app.classList.remove("dict","h2hp","handp","home","picker");app.classList.add("wide","handp");
   const H={open:openId||null,q:"",cat:"All"};
   app.innerHTML=`<div class="hpage"><div class="phead"><button class="link lback" id="hgob">‹ My Bench</button><h2>${toolTitle("hand")}</h2><p class="sub">Build and save your own reloads. They show up in the Load Dictionary and can go head to head.</p></div>
-    <div class="htools"><button class="btn p" id="hnew">+&nbsp; New handload</button><button class="btn" id="hsync">Sync</button><span class="muted" id="hsyt" style="font-size:.88rem"></span></div>
+    <div class="htools"><button class="btn p" id="hnew">+&nbsp; New handload</button><button class="btn" id="hprints">Print labels</button><button class="btn" id="hsync">Sync</button><span class="muted" id="hsyt" style="font-size:.88rem"></span></div>
     <div id="hsearch" style="margin-top:12px"><input id="hq" type="search" placeholder="Search: name, cartridge, bullet or powder" autocomplete="off" aria-label="Search your handloads"></div>
     <div class="chips" id="hcats" role="group" aria-label="Category"></div>
     <div id="hlist"></div>
@@ -1454,6 +1457,7 @@ function showHand(openId){
   function draw(){
     const all=items(),rows=readHand();
     $("#hsearch").classList.toggle("hidden",!all.length);
+    $("#hprints").classList.toggle("hidden",!all.length);
     const cats=[...new Set(all.map(([c])=>c.title))];
     if(!cats.includes(H.cat))H.cat="All";
     $("#hcats").innerHTML=cats.length>1?[["All",all.length],...cats.map(t=>[t,all.filter(([c])=>c.title===t).length])].map(([t,n])=>`<button data-c="${esc(t)}" class="${H.cat===t?"on":""}" aria-pressed="${H.cat===t}">${esc(t)}<small>${n}</small></button>`).join(""):"";
@@ -1508,7 +1512,7 @@ function showHand(openId){
       menu.addEventListener("click",()=>hideHandMenus());
       el.querySelector(".hedit").onclick=()=>handDialog(rows.find(x=>x.id===id),r=>{H.open=r.id;draw();});
       el.querySelector(".hinfo").onclick=()=>handInfo(c,it,()=>handDialog(rows.find(x=>x.id===id),r=>{H.open=r.id;draw();}));
-      el.querySelector(".hprint").onclick=()=>labelDialog(c,it);
+      el.querySelector(".hprint").onclick=()=>labelDialog(it.rec.id);
       el.querySelector(".hdup").onclick=()=>{const all2=readHand(),n=Object.assign({},it.rec,{id:newHid(),name:(it.rec.name||it.load)+" (copy)"});all2.push(n);writeHand(all2);H.open=n.id;draw();};
       el.querySelector(".hdel").onclick=()=>{if(!confirm(`Delete "${it.label}"?`))return;writeHand(readHand().filter(x=>x.id!==id));const k=pickKey(c,it),i=H2H.indexOf(k);if(i>=0)H2H.splice(0,H2H.length,...H2H.filter(x=>x!==k));H.open=null;draw();};
       if(!it.recipe){
@@ -1528,6 +1532,7 @@ function showHand(openId){
   // dialog as Settings > Data, with a short status beside the button once this device is synced
   const hsyt=()=>{const el=$("#hsyt"),st=syncState();if(el)el.textContent=st?(st.err?"Sync: not up to date":st.at?`Synced ${syncAgo(st.at)}`:"Sync on"):"";};
   $("#hsync").onclick=()=>syncDialog(hsyt);hsyt();
+  $("#hprints").onclick=()=>labelDialog();
   $("#hgob").onclick=()=>navigate("bench");
   draw();
 }
@@ -1558,7 +1563,7 @@ function handInfo(c,it,edit){
 }
 // a printable label to tape on an ammo box (Zeke, Dec 8 2026): the recipe from All details, with lines to write the
 // date loaded, the count and the brass on; Small 3.5 x 2 in (business card) or Large 3.75 x 3 in, two across a Letter / A4 page
-const LABEL={size:"sm",copies:1};
+const LABEL={size:"sm"};
 function boxLabel(c,it,size){
   const rec=it.rec,n=(v,u,d)=>+v?`${d!=null?(+v).toFixed(d):g(+v)} ${u}`:"";
   const row=(l,v)=>v?`<b>${l}</b><span title="${esc(v)}">${esc(v)}</span>`:"";
@@ -1572,32 +1577,57 @@ function boxLabel(c,it,size){
     <div class="bw"><span>Date<i></i></span><span>Qty<i></i></span>${size==="lg"?"<span>Brass<i></i></span>":""}</div>
     <div class="bf"><span>Handload. Not factory ammunition.</span><span>Load Lore</span></div></div>`;
 }
-function labelDialog(c,it){
-  // the handload as saved now, not as it was when All details opened (Zeke: an edit showed old data)
-  const now=()=>{const r=readHand().find(x=>x.id===it.rec.id),c2=r&&CATEGORIES.find(x=>x.title===r.category);return r&&c2?[c2,handItem(r,c2)]:[c,it];};
-  const [m,close]=modal(`<h3 style="margin:0">Print box label</h3><p class="muted" style="margin:4px 0 0;font-size:.85rem">${esc(it.load)}</p>
+// one dialog for one or many labels (Zeke, Dec 29 2026: several handloads on one sheet to save paper): tick the
+// handloads, set copies for each; opened from a handload's More menu with that one ticked, or from the Handloads page
+const LABEL_PER={sm:10,lg:6};   // two across, 5 / 3 down on a Letter or A4 page
+function labelDialog(startId){
+  const log=readRange();
+  // the handloads as saved now (Zeke: an edit showed old data), A-Z by cartridge then name
+  const all=()=>readHand().map(r=>{const c=CATEGORIES.find(x=>x.title===r.category);return c?[c,handItem(r,c,log)]:null;}).filter(Boolean)
+    .sort((x,y)=>x[1].cartridge.localeCompare(y[1].cartridge)||x[1].load.localeCompare(y[1].load));
+  const picks=new Map(startId?[[startId,1]]:[]);   // handload id -> copies
+  const many=all().length>1;
+  const [m,close]=modal(`<h3 style="margin:0">Print box labels</h3>
     <div class="blpv" id="blpv"></div>
-    <div class="blopt"><div><label class="l">SIZE</label><div class="btns" style="margin:0"><button class="btn" data-sz="sm">Small 3.5 × 2 in</button><button class="btn" data-sz="lg">Large 3.75 × 3 in</button></div></div>
-      <div><label class="l" for="blcp">COPIES</label><select id="blcp" style="width:auto">${[1,2,3,4,5,6,7,8,9,10].map(i=>`<option${i===LABEL.copies?" selected":""}>${i}</option>`).join("")}</select></div></div>
-    <div class="note">Print at actual size (100%, not "fit to page"), then cut on the dashed line.</div>
-    <div class="btns"><button class="btn p" id="blgo">Print</button><button class="btn" id="blclose">Close</button></div>`);
+    <div class="blopt"><div><label class="l">SIZE</label><div class="btns" style="margin:0"><button class="btn" data-sz="sm">Small 3.5 × 2 in</button><button class="btn" data-sz="lg">Large 3.75 × 3 in</button></div></div></div>
+    <label class="l" style="margin-top:16px">${many?"HANDLOADS AND COPIES":"COPIES"}</label>
+    ${all().length>8?`<input id="blq" type="search" placeholder="Search your handloads" autocomplete="off" style="margin-bottom:8px" aria-label="Search your handloads">`:""}
+    <div class="bll" id="bll"></div>
+    <div class="note" id="blsum"></div>
+    <div class="btns"><button class="btn p" id="blgo">Print</button><button class="btn" id="blclose">Close</button></div>`,"full");
+  let q="";
+  const chosen=()=>all().filter(([,it])=>picks.has(it.rec.id));
+  const list=()=>{
+    const words=q.toLowerCase().split(/\s+/).filter(Boolean);let last="";
+    $("#bll",m).innerHTML=all().filter(([,it])=>words.every(w=>(it.cartridge+" "+it.load).toLowerCase().includes(w))).map(([,it])=>{
+      const id=it.rec.id,on=picks.has(id),head=it.cartridge!==last?`<div class="blh">${esc(it.cartridge)}</div>`:"";last=it.cartridge;
+      return `${head}<div class="blr pchk"><label><input type="checkbox" data-id="${esc(id)}"${on?" checked":""}><span>${esc(it.load)}</span></label>
+        <select data-cp="${esc(id)}" aria-label="Copies"${on?"":" disabled"}>${[1,2,3,4,5,6,7,8,9,10].map(i=>`<option${i===(picks.get(id)||1)?" selected":""}>${i}</option>`).join("")}</select></div>`;}).join("")||`<div class="muted">No handloads match.</div>`;
+    m.querySelectorAll("#bll input[data-id]").forEach(x=>x.onchange=()=>{const id=x.dataset.id;if(x.checked)picks.set(id,+m.querySelector(`select[data-cp="${CSS.escape(id)}"]`).value||1);else picks.delete(id);list();draw();});
+    m.querySelectorAll("#bll select[data-cp]").forEach(x=>x.onchange=()=>{picks.set(x.dataset.cp,+x.value||1);draw();});
+  };
   const draw=()=>{
-    const pv=$("#blpv",m);pv.innerHTML=boxLabel(...now(),LABEL.size);
-    const lab=pv.firstElementChild,room=pv.clientWidth-28;lab.style.zoom=lab.offsetWidth>room?(room/lab.offsetWidth).toFixed(3):"";
+    const ch=chosen(),n=ch.reduce((t,[,it])=>t+picks.get(it.rec.id),0),per=LABEL_PER[LABEL.size],pages=Math.ceil(n/per);
+    const pv=$("#blpv",m);
+    pv.innerHTML=ch.length?boxLabel(...ch[0],LABEL.size):`<div class="muted" style="align-self:center">Tick a handload below to see its label.</div>`;
+    const lab=pv.querySelector(".blab"),room=pv.clientWidth-28;if(lab)lab.style.zoom=lab.offsetWidth>room?(room/lab.offsetWidth).toFixed(3):"";
     m.querySelectorAll("[data-sz]").forEach(b=>b.classList.toggle("on",b.dataset.sz===LABEL.size));
+    $("#blsum",m).textContent=(n?`${n} label${n>1?"s":""}, ${pages} page${pages>1?"s":""} (${per} fit on a page). `:"")+`Print at actual size (100%), then cut on the dashed lines.`;
+    $("#blgo",m).disabled=!n;
   };
   m.querySelectorAll("[data-sz]").forEach(b=>b.onclick=()=>{LABEL.size=b.dataset.sz;draw();});
-  $("#blcp",m).onchange=e=>{LABEL.copies=+e.target.value||1;};
+  const qb=$("#blq",m);if(qb)qb.oninput=()=>{q=qb.value;list();};
   $("#blclose",m).onclick=close;
   $("#blgo",m).onclick=()=>{
+    const html=chosen().map(([c,it])=>boxLabel(c,it,LABEL.size).repeat(picks.get(it.rec.id))).join("");if(!html)return;
     const old=$("#printsheet");if(old)old.remove();
-    const sh=el(`<div id="printsheet">${boxLabel(...now(),LABEL.size).repeat(LABEL.copies)}</div>`);
+    const sh=el(`<div id="printsheet">${html}</div>`);
     document.body.appendChild(sh);document.body.classList.add("printing");
     const done=()=>{sh.remove();document.body.classList.remove("printing");window.removeEventListener("afterprint",done);};
     window.addEventListener("afterprint",done);
     window.print();   // phones return before printing ends: the sheet stays (hidden on screen) until afterprint
   };
-  draw();
+  list();draw();
 }
 // Restore still reads a handloads CSV (my_handloads.csv from older backups)
 function parseCSV(text){

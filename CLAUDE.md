@@ -271,7 +271,9 @@ into web/www.
 - Box labels (Dec 8 2026, Zeke): an opened handload's More menu has "Print box label" first (Zeke, Dec 8 2026: moved there from All details) (labelDialog / boxLabel): a label to
   tape on an ammo box: cartridge, load name, bullet, powder, primer, C.O.L., velocity (or Untested), write-in Date /
   Qty lines (Large adds purpose, notes and Brass); an untested load gets a write-in Velocity line. Small 3.5 x 2 in or Large 3.75 x 3 in (two across Letter and A4 at
-  @page .35 in), 1-10 copies. Printing puts #printsheet in body and body.printing hides everything else in @media print.
+  @page .35 in). One dialog prints any number (Zeke, Dec 29 2026: save paper): tick handloads, 1-10 copies each, all on
+  one sheet (10 small / 6 large a page); opened from the More menu with that handload ticked, or from the Handloads page's
+  "Print labels" button with none ticked. Printing puts #printsheet in body and body.printing hides everything else in @media print.
   The label is black on white (paper), the one place colours are fixed.
 - Sync between devices (Nov 16 2026, Zeke; web only): Settings > Data > "Sync" (syncDialog)
   links devices with a 12-character code (no 0/O, 1/I/L, U; shown XXXX-XXXX-XXXX), no accounts.
