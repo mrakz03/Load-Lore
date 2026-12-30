@@ -33,7 +33,7 @@ HANDLOAD_NOTE = ("Not reloading data. The app DOES NOT check pressure or safety.
 HANDLOAD_FIELDS = ["id", "category", "cartridge", "name", "bullet_maker", "bullet", "bullet_gr",
                    "diameter_in", "bc_g1", "powder", "powder_gr", "muzzle_fps", "barrel_in",
                    "purpose", "cost", "bullet_cost", "powder_cost_lb", "primer_cost",
-                   "brass_cost", "brass_reuse", "notes", "col_in", "primer"]
+                   "brass_cost", "brass_reuse", "notes", "col_in", "primer", "brass"]
 
 # Handload powders by maker (Zeke, Nov 16 2026: the web form lists them under brand headings).
 # Names are what saved handloads hold, so keep an old name when a list changes.
@@ -100,6 +100,16 @@ PRIMER_BRANDS = {
 }
 
 PRIMERS = [p for b in sorted(PRIMER_BRANDS, key=str.lower) for p in PRIMER_BRANDS[b]]
+
+# Handload brass (Dec 29 2026, Zeke: optional brass maker / source): the form's Brass box lists makers of
+# reloading brass, then common sources; any other text can be typed ("Lapua, 3rd firing"). Saved as text.
+BRASS_BRANDS = {
+    "Makers": ["ADG", "Alpha Munitions", "Federal", "Fiocchi", "Hornady", "Lapua", "Norma", "Nosler", "Peterson",
+               "PPU", "Remington", "Sellier & Bellot", "Starline", "Winchester"],
+    "Used or mixed": ["Once-fired", "Range pickup", "Mixed headstamps"],
+}
+
+BRASS = [p for ps in BRASS_BRANDS.values() for p in ps]
 
 # Default scoring weights: velocity / energy / recoil / cost / Taylor KO / HITS.
 # 3 / 3 / 1 / 3 / 3 / 3 -> about 19% each, recoil 6%. Shotshells have no Taylor KO / HITS
@@ -246,7 +256,8 @@ LINE_PREFIXES = sorted(
 THEMES = {
     "Classic": dict(bg="#0e1014", surface="#171a21", surface_2="#222732", border="#2d333f",
                     text="#e8eaee", muted="#8a93a3", accent="#4c8dff", accent_hover="#6aa0ff",
-                    on_accent="#ffffff", side="#12151b", danger="#e5534b", hand="#5fd1b4", scheme="dark"),
+                    on_accent="#ffffff", side="#12151b", danger="#e5534b", hand="#5fd1b4", scheme="dark",
+                    fill="#2f6be0", fill_hover="#346fe0"),   # white text on the accent itself is only 3.2:1
     "Light": dict(bg="#f3f5f8", surface="#ffffff", surface_2="#e9edf3", border="#d3d9e2",
                   text="#161b24", muted="#5b6576", accent="#2563eb", accent_hover="#3b82f6",
                   on_accent="#ffffff", side="#ffffff", danger="#c62828", hand="#0f8a6c", scheme="light"),
